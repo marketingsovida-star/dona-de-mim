@@ -1,0 +1,873 @@
+/* MIV Dona de Mim; estrutura da referência Elunary. */
+:root {
+  --ivory: #f5ebdd;
+  --moss: #64365e;
+  --paper: #fcf7f1;
+  --coffee: #64365e;
+  --light-olive: #ceb4db;
+  --olive: #647043;
+  --terracotta: #64365e;
+  --line: #64365e26;
+  --serif: "Italiana", Georgia, serif;
+  --sans: "DM Sans", sans-serif;
+  color: #64365e;
+  background: #f5ebdd;
+}
+.header {
+  background: #fcf7f1;
+  position: relative;
+  z-index: 20;
+}
+.header-inner {
+  height: 94px;
+  max-width: 1328px;
+  padding: 0 36px;
+}
+.brand img {
+  width: 164px;
+  height: 76px;
+  object-fit: contain;
+}
+.desktop-nav {
+  gap: 30px;
+}
+.desktop-nav a {
+  font-size: 14px;
+  font-weight: 500;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.nav-soon {
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border: 1px solid #64365e40;
+  border-radius: 20px;
+  padding: 4px 6px;
+}
+.mobile-nav {
+  background: #fcf7f1;
+  top: 94px;
+}
+.mobile-nav a {
+  min-height: 54px;
+}
+.skip-link:focus {
+  background: #64365e;
+  color: #fff;
+}
+.ritual-action {
+  background: linear-gradient(180deg, #805274, #64365e);
+  border-color: #64365e;
+  color: #fffaf6;
+  box-shadow:
+    inset 0 1px 0 #ffffff45,
+    inset 0 -2px 0 #3a173b44,
+    0 4px 12px #64365e20;
+  font-weight: 500;
+}
+.ritual-action:hover {
+  background: #78456f;
+  color: white;
+  box-shadow: 0 7px 18px #64365e28;
+}
+.ritual-action:disabled,
+.ritual-action:disabled:hover {
+  background: #e6dce7;
+  border-color: #cbb6cc;
+  color: #704b6b;
+}
+.ritual-secondary {
+  border-color: #ab94be;
+  color: #64365e;
+}
+.ritual-secondary:hover {
+  background: #eee0ec;
+}
+.dona-hero-scene {
+  position: relative;
+  min-height: calc(100svh - 148px);
+  height: calc(100svh - 148px);
+  max-height: 920px;
+  overflow: hidden;
+  background: #f5ebdd;
+}
+.dona-hero-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 54%;
+}
+.dona-hero-content {
+  position: relative;
+  max-width: 1328px;
+  margin: auto;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 44px 36px;
+}
+.dona-eyebrow {
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 500;
+  margin: 0 0 24px;
+}
+.dona-hero h1 {
+  font-family: var(--serif);
+  font-size: clamp(52px, 5.1vw, 80px);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  margin: 0;
+  max-width: 650px;
+}
+.dona-hero .hero__lead {
+  font-size: 19px;
+  line-height: 1.65;
+  margin: 24px 0 28px;
+  max-width: 400px;
+}
+.dona-hero strong {
+  font-weight: 500;
+}
+.dona-hero .ritual-action {
+  min-width: 244px;
+}
+.hero-fact {
+  font-size: 12px;
+  margin: 18px 0 0;
+  letter-spacing: 0.03em;
+}
+.dona-ribbon {
+  min-height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 90px;
+  background: #64365e;
+  color: #f5ebdd;
+  padding: 10px 24px;
+}
+.dona-ribbon span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  letter-spacing: 0.035em;
+}
+.dona-ribbon svg {
+  width: 19px;
+  height: 19px;
+  stroke-width: 1.4;
+}
+.ritual-product-intro {
+  --intro-ink: #64365e;
+  --intro-muted: #775f71;
+  --intro-line: #64365e26;
+  --intro-surface: #fffaf55e;
+  background: #f5ebdd;
+}
+.ritual-product-intro--night {
+  --intro-ink: #64365e;
+  --intro-muted: #6f4c69;
+  --intro-line: #64365e30;
+  --intro-surface: #f9f1f24d;
+  background: #e5d4e8;
+}
+.ritual-intro-product {
+  background: #f3e6dc;
+  border-color: #64365e20;
+  border-radius: 120px 16px 16px 16px;
+}
+.ritual-product-intro--night .ritual-intro-product {
+  background: #ceb4db;
+  border-radius: 16px 120px 16px 16px;
+}
+.ritual-product-meta svg,
+.ritual-product-intro--night .ritual-product-meta svg {
+  color: #647043;
+}
+.ritual-intro-copy h2 {
+  font-size: 74px;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+.ritual-intro-tagline {
+  font-size: 24px;
+  font-weight: 400;
+}
+.ritual-intro-description {
+  font-size: 16px;
+}
+.ritual-intro-product img {
+  object-position: center;
+}
+.ritual-active-card {
+  background: #fff9f366;
+}
+.ritual-active-icon,
+.ritual-product-intro--night .ritual-active-icon {
+  color: #647043;
+}
+.ritual-active-card h3 {
+  font-family: var(--sans);
+}
+.ritual-gallery-photo {
+  background: #f2e7e8;
+  border-color: #64365e18;
+}
+.ritual-gallery-label {
+  color: #64365e;
+  background: #fff9f2d9;
+  font-size: 12px;
+  max-width: 90%;
+}
+.pack-group {
+  width: 100%;
+  height: 100%;
+  padding: 64px 20px 30px;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+.pack-pair {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 26%;
+  height: 75%;
+  min-width: 0;
+}
+.pack-group--kit .pack-pair {
+  width: 28%;
+}
+.pack-bottle {
+  position: relative;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  mix-blend-mode: multiply;
+}
+.pack-bottle img {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  height: 100% !important;
+  width: auto !important;
+  max-width: none;
+  transform: translate(-50%, -50%) scale(1.08);
+  object-fit: contain !important;
+}
+.pack-group[data-quantity="1"] .pack-pair {
+  width: 58%;
+  height: 92%;
+}
+.pack-group--kit[data-quantity="1"] .pack-pair {
+  width: 76%;
+  gap: 6px;
+}
+.pack-group--kit[data-quantity="3"] .pack-pair {
+  width: 28%;
+  height: 61%;
+}
+.pack-group--single[data-quantity="5"] .pack-pair {
+  width: 17%;
+  height: 56%;
+}
+.pack-group--kit[data-quantity="5"] .pack-pair {
+  width: 27%;
+  height: 42%;
+}
+.ritual-gallery-thumbs button {
+  background: #fcf7f1;
+}
+.ritual-gallery-thumbs img {
+  object-fit: contain !important;
+  mix-blend-mode: multiply;
+}
+.ritual-buy-heading h1,
+.ritual-buy-heading h2 {
+  font-family: var(--serif);
+  font-weight: 400;
+}
+.ritual-quantity-option.is-selected {
+  background: #efe2ef;
+  border-color: #64365e;
+}
+.ritual-radio {
+  border-color: #a38a9f;
+}
+.is-selected .ritual-radio {
+  background: #64365e;
+  border-color: #64365e;
+}
+.ritual-selection-summary,
+.ritual-option-copy > span,
+.ritual-launch-note,
+.ritual-offer-trust,
+.ritual-tab-panels {
+  color: #735d6e;
+}
+.ritual-option-price small {
+  color: #735d6e;
+}
+.ritual-quantity-option {
+  border-color: #d2c0cd;
+}
+.ritual-offer-shell {
+  background: #fcf7f1;
+}
+.ritual-tab-panels {
+  background: #fcf7f1;
+}
+.ritual-product-assurances {
+  background: #ede1ed;
+  color: #64365e;
+}
+.fresh-section {
+  padding: 88px 56px;
+  background: #e7ebdf;
+  scroll-margin-top: 24px;
+}
+.fresh-inner {
+  max-width: 1216px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 90px;
+  align-items: center;
+}
+.fresh-image {
+  height: 570px;
+  overflow: hidden;
+  border-radius: 16px 100px 16px 16px;
+}
+.fresh-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.fresh-copy {
+  max-width: 480px;
+}
+.fresh-copy h2 {
+  font-family: var(--serif);
+  font-size: 80px;
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  font-weight: 400;
+  text-transform: uppercase;
+  margin: 0 0 15px;
+}
+.fresh-category {
+  font-size: 16px;
+  font-weight: 500;
+}
+.fresh-tagline {
+  font-size: 27px;
+  line-height: 1.4;
+  margin: 32px 0 18px;
+}
+.fresh-copy > p:last-of-type {
+  font-size: 16px;
+  line-height: 1.8;
+  color: #6b5b61;
+}
+.fresh-status {
+  display: inline-flex;
+  margin-top: 22px;
+  padding: 10px 18px;
+  border: 1px solid #64704366;
+  border-radius: 40px;
+  color: #4e5c39;
+  font-size: 13px;
+}
+.ritual-care {
+  background: #f5ebdd;
+}
+.ritual-care li {
+  background: #fcf7f1;
+  border-color: #64365e20;
+}
+.ritual-care-icon {
+  color: #647043;
+  background: #e7ebdf;
+}
+.ritual-faq {
+  background: #fcf7f1;
+}
+.ritual-faq details,
+.ritual-faq summary {
+  border-color: #64365e30;
+}
+.ritual-footer {
+  background: #64365e;
+  color: #f5ebdd;
+}
+.ritual-footer-brand {
+  align-items: center;
+  gap: 28px;
+}
+.ritual-footer-brand img {
+  width: 200px;
+  height: 100px;
+  object-fit: contain;
+  filter: brightness(0) invert(94%) sepia(13%) saturate(305%) hue-rotate(339deg)
+    brightness(101%);
+}
+.ritual-footer-brand > p {
+  font-family: var(--serif);
+  font-size: 28px;
+  color: #f5ebdd;
+}
+.ritual-footer-warning {
+  color: #e5d5df;
+}
+.ritual-footer-bottom {
+  border-color: #f5ebdd30;
+}
+.ritual-footer-bottom a {
+  color: #f5ebdd;
+}
+.composition-dialog {
+  background: #fcf7f1;
+  color: #64365e;
+}
+.composition-table th,
+.composition-table td {
+  border-color: #64365e24;
+}
+.support-page {
+  background: #fcf7f1;
+}
+.support-intro img {
+  max-height: 90px;
+}
+.support-intro h1 {
+  font-family: var(--serif);
+}
+.support-form input,
+.support-form textarea,
+.support-form select {
+  border-color: #bda6b8;
+  background: #fffaf7;
+  color: #64365e;
+}
+.ritual-product-details {
+  background: #f5ebdd;
+}
+.ritual-use-note {
+  color: #735d6e;
+}
+@media (min-width: 1600px) {
+  .dona-hero-content {
+    max-width: 1450px;
+  }
+  .dona-hero-image {
+    object-position: center 55%;
+  }
+}
+@media (max-width: 1023px) {
+  .header-inner {
+    padding: 0 28px;
+  }
+  .desktop-nav {
+    gap: 18px;
+  }
+  .dona-hero-scene {
+    min-height: 720px;
+    height: calc(100svh - 148px);
+  }
+  .dona-hero-image {
+    object-position: 54% center;
+  }
+  .dona-hero-content {
+    padding: 40px 32px;
+  }
+  .dona-hero h1 {
+    font-size: 64px;
+  }
+  .dona-hero .hero__lead {
+    font-size: 17px;
+    max-width: 320px;
+  }
+  .dona-ribbon {
+    gap: 36px;
+  }
+  .fresh-inner {
+    gap: 44px;
+  }
+  .fresh-image {
+    height: 480px;
+  }
+  .fresh-copy h2 {
+    font-size: 64px;
+  }
+  .fresh-section {
+    padding: 64px 36px;
+  }
+  .ritual-intro-copy h2 {
+    font-size: 64px;
+  }
+}
+@media (max-width: 700px) {
+  .header-inner {
+    height: 80px;
+    padding: 0 22px;
+  }
+  .brand img {
+    width: 142px;
+    height: 68px;
+  }
+  .desktop-nav {
+    display: none;
+  }
+  .menu-button {
+    display: flex;
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .mobile-nav {
+    top: 80px;
+    position: absolute;
+    inset-inline: 0;
+    min-height: calc(100svh - 80px);
+    padding: 24px;
+    background: #fcf7f1;
+  }
+  .mobile-nav a {
+    font-size: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .dona-hero-scene {
+    height: calc(100svh - 126px);
+    min-height: 695px;
+    max-height: 950px;
+    display: flex;
+    flex-direction: column;
+  }
+  .dona-hero-image {
+    object-position: center bottom;
+    object-fit: cover;
+  }
+  .dona-hero-content {
+    padding: 32px 24px 0;
+    height: auto;
+    width: 100%;
+    justify-content: flex-start;
+    z-index: 1;
+  }
+  .dona-eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.13em;
+    margin-bottom: 18px;
+  }
+  .dona-hero h1 {
+    font-size: clamp(43px, 12.6vw, 64px);
+    line-height: 1.02;
+  }
+  .dona-hero .hero__lead {
+    font-size: 15px;
+    line-height: 1.55;
+    margin: 16px 0 20px;
+  }
+  .dona-hero .ritual-action {
+    min-height: 48px;
+    padding: 12px 24px;
+    min-width: 224px;
+    width: auto;
+    font-size: 15px;
+  }
+  .hero-fact {
+    font-size: 10px;
+    margin-top: 12px;
+  }
+  .dona-ribbon {
+    min-height: 46px;
+    padding: 10px 12px;
+    gap: 16px;
+  }
+  .dona-ribbon span {
+    font-size: 10px;
+    gap: 7px;
+  }
+  .dona-ribbon span:last-child {
+    display: none;
+  }
+  .dona-ribbon svg {
+    width: 16px;
+    height: 16px;
+  }
+  .ritual-intro-copy h2 {
+    font-size: 58px;
+  }
+  .ritual-intro-tagline {
+    font-size: 22px;
+  }
+  .ritual-intro-product,
+  .ritual-product-intro--night .ritual-intro-product {
+    border-radius: 70px 12px 12px 12px;
+  }
+  .ritual-intro-product {
+    height: auto;
+    aspect-ratio: 1;
+  }
+  .ritual-product-intro--night .ritual-intro-product {
+    border-radius: 12px 70px 12px 12px;
+  }
+  .fresh-section {
+    padding: 56px 24px;
+  }
+  .fresh-inner {
+    grid-template-columns: 1fr;
+    gap: 34px;
+  }
+  .fresh-image {
+    height: auto;
+    aspect-ratio: 1;
+  }
+  .fresh-copy h2 {
+    font-size: 58px;
+  }
+  .fresh-tagline {
+    font-size: 24px;
+    margin-top: 24px;
+  }
+  .fresh-copy .dona-eyebrow {
+    margin-bottom: 14px;
+  }
+  .ritual-footer-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+  .ritual-footer-brand > p {
+    margin: 0;
+  }
+  .pack-group {
+    padding: 60px 10px 20px;
+    gap: 6px;
+  }
+  .pack-group--kit[data-quantity="3"] .pack-pair {
+    width: 29%;
+    height: 70%;
+  }
+  .ritual-gallery-label {
+    font-size: 10px;
+    line-height: 1.4;
+  }
+  .ritual-product-assurances {
+    gap: 14px;
+    flex-wrap: wrap;
+    padding: 16px 22px;
+  }
+  .ritual-product-assurances span {
+    font-size: 11px;
+  }
+  .ritual-intro-facts {
+    gap: 28px;
+  }
+  .ritual-offer-shell {
+    padding-top: 36px;
+  }
+  .ritual-intro-product img {
+    max-height: none;
+  }
+  .ritual-care li p {
+    color: #735d6e;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:before,
+  *:after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .hero [data-enter] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.ritual-care {
+  color: #64365e;
+}
+.ritual-care-heading p,
+.ritual-care li p {
+  color: #735d6e;
+}
+.composition-button,
+.ritual-ingredients-heading .composition-button,
+.ritual-composition-row .composition-button {
+  color: #64365e;
+  background: #fcf7f1;
+  border-color: #ab94be;
+}
+.ritual-help-link.button {
+  color: #64365e;
+  background: #ede1ed;
+  border-color: #ab94be;
+}
+.ritual-help-link.button:hover {
+  background: #e2cfe5;
+}
+.ritual-commercial-tabs [role="tab"] {
+  background: #fcf7f1;
+  color: #64365e;
+  border-color: #cdb9cd;
+}
+.ritual-commercial-tabs [role="tab"][aria-selected="true"],
+.ritual-commercial-tabs [role="tab"]:hover {
+  background: #eadbea;
+  border-color: #ab94be;
+}
+.ritual-tab-panels > div {
+  background: #f3eaf0;
+  color: #735d6e;
+  border-color: #d6c5d4;
+}
+.ritual-faq details,
+.ritual-faq details[open] {
+  background: #f7eef4;
+  border-color: #d6c5d4;
+}
+.ritual-faq details p {
+  color: #735d6e;
+}
+.ritual-faq summary span {
+  border-color: #cdb9cd;
+}
+.ritual-active-item > span,
+.ritual-product-intro--night .ritual-active-item > span {
+  color: #647043;
+}
+
+@media (max-width: 700px) {
+  .dona-hero-content {
+    margin: 0 auto;
+  }
+  .dona-hero-image {
+    object-position: center bottom;
+  }
+}
+
+.ritual-product-intro,
+.ritual-product-intro--night {
+  --intro-muted: #513149;
+}
+.ritual-intro-description,
+.ritual-tab-panels > div,
+.fresh-copy > p:last-of-type,
+.ritual-care li p,
+.ritual-care-heading p,
+.ritual-faq details p {
+  color: #513149;
+}
+.ritual-ingredients-heading .composition-button {
+  font-weight: 500;
+}
+.ritual-active-item svg,
+.ritual-product-intro--night .ritual-active-item svg {
+  color: #647043;
+}
+
+.support-form .button,
+.support-confirmation .button {
+  background: linear-gradient(180deg, #805274, #64365e);
+  color: #fffaf6;
+  border-color: #64365e;
+  box-shadow:
+    inset 0 1px 0 #ffffff45,
+    0 4px 12px #64365e20;
+}
+.support-form .button:hover,
+.support-confirmation .button:hover {
+  background: #78456f;
+  color: #fff;
+}
+.support-page-heading > span {
+  color: #513149;
+}
+.support-fields input:not([type="radio"]):not([type="file"]),
+.support-fields select,
+.support-fields textarea {
+  border-color: #cdb9cd;
+  color: #64365e;
+  background: #fffbf8;
+}
+.support-form {
+  border-color: #d6c5d4;
+}
+.support-fields input::placeholder,
+.support-fields textarea::placeholder {
+  color: #7e6b79;
+}
+.return-options label:has(input:checked) {
+  background: #eadbea;
+  border-color: #ab94be;
+}
+.support-attachments {
+  border-color: #cdb9cd;
+  background: #f7eef4;
+}
+.attachment-button {
+  border-color: #ab94be;
+}
+.ritual-use-row {
+  background: #e7ebdf;
+  border-color: #b5bea5;
+}
+.ritual-composition-row {
+  background: #efe2ef;
+  border-color: #cdb9cd;
+}
+
+.thumb-packs {
+  width: 100%;
+  height: 118px;
+  overflow: hidden;
+  background: #f2e7e8;
+}
+.thumb-packs .pack-group {
+  padding: 6px;
+  gap: 3px;
+}
+.thumb-packs .pack-pair {
+  height: 92%;
+}
+.thumb-packs .pack-group--kit[data-quantity="5"] .pack-pair {
+  height: 46%;
+}
+.thumb-packs .pack-bottle img {
+  height: 100% !important;
+  min-height: 0;
+  max-height: none;
+}
+@media (max-width: 700px) {
+  .thumb-packs {
+    height: 96px;
+  }
+  .thumb-packs .pack-group {
+    padding: 4px;
+    gap: 2px;
+  }
+  .thumb-packs .pack-group--kit[data-quantity="3"] .pack-pair {
+    height: 75%;
+  }
+}

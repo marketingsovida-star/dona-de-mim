@@ -1,0 +1,54 @@
+
+perf /127.0.0.1:5193/ @ 1440px
+  PASS  host CPU load (before/after)               15/30 %
+  PASS  total transfer                             885.1 KiB      html 6.9K  css 26.9K  js 102.7K  font 266.2K  img 474.1K  other 8.2K
+  PASS  requests                                   20             16 by load
+  PASS  images bytes                               474.1 KiB      7 files
+  PASS  largest image                              131.4 KiB      images/intro-balance.webp
+  PASS  JS parsed                                  311.4 KiB      5 files, 102.7K gz
+  PASS  CSS                                        26.9 KiB       3 files
+  PASS  font families                              2              Italiana, DM Sans
+  PASS  font files                                 2              266.2K
+  WARN  font bytes                                 266.2 KiB
+  PASS  images without width+height                0
+  WARN  below-fold images not lazy                 1              logo.svg
+  FAIL  oversized images (natural > 2.2x shown)    26             logo.svg 600px for 164; balance-official.webp 1254px for 279; hydra-official.webp 1254px for 279
+  PASS  WebGL live at load                         0
+  PASS  WebGL live at bottom                       0
+  PASS  WebGL peak live                            0              0 contexts made in all
+  PASS  long tasks                                 1              runs 3, 0..1, max 67ms
+  PASS  blocking time                              3 ms           runs 3, 0..17 ms; at load 3ms
+  PASS  FCP (CPU, relative)                        180 ms         runs 3, 172..240
+  PASS  LCP (CPU, relative)                        180 ms         runs 3, 172..240, img.dona-hero-image
+  PASS  layout shift                               0.000          runs 3, 0.000..0.000; at load 0.000
+  PASS  modules loaded, never mounted              0
+  PASS  broken requests                            0
+  PASS  page height                                6.9 screens    DOM 609 nodes
+
+perf /127.0.0.1:5193/ @ 390px
+  PASS  host CPU load (before/after)               15/30 %
+  PASS  total transfer                             683.1 KiB      html 6.9K  css 26.9K  js 102.7K  font 266.2K  img 273.3K  other 6.9K
+  PASS  requests                                   19             15 by load
+  PASS  images bytes                               273.3 KiB      7 files
+  PASS  largest image                              95.6 KiB       images/hero-mobile.webp
+  PASS  JS parsed                                  311.4 KiB      5 files, 102.7K gz
+  PASS  CSS                                        26.9 KiB       3 files
+  PASS  font families                              2              Italiana, DM Sans
+  PASS  font files                                 2              266.2K
+  WARN  font bytes                                 266.2 KiB
+  PASS  images without width+height                0
+  WARN  below-fold images not lazy                 1              logo.svg
+  FAIL  oversized images (natural > 2.2x shown)    28             logo.svg 600px for 142; hero-mobile.webp 941px for 390; balance-official.webp 1254px for 184
+  PASS  WebGL live at load                         0
+  PASS  WebGL live at bottom                       0
+  PASS  WebGL peak live                            0              0 contexts made in all
+  PASS  long tasks                                 1              runs 3, 0..1, max 111ms
+  PASS  blocking time                              18 ms          runs 3, 0..61 ms; at load 18ms
+  PASS  FCP (CPU, relative)                        236 ms         runs 3, 160..240
+  PASS  LCP (CPU, relative)                        236 ms         runs 3, 160..240, img.dona-hero-image
+  PASS  layout shift                               0.000          runs 3, 0.000..0.000; at load 0.000
+  PASS  modules loaded, never mounted              0
+  PASS  broken requests                            0
+  PASS  page height                                8.9 screens    DOM 609 nodes
+
+SUMMARY /127.0.0.1:5193/: 2 FAIL, 4 WARN  -> FAIL

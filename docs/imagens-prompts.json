@@ -1,0 +1,27 @@
+{
+  "tool": "image_gen (built-in)",
+  "date": "2026-12-09",
+  "assets": [
+    {
+      "file": "public/images/hero.webp",
+      "prompt": "Use case: compositing, product-mockup. Create a premium photographic website hero for Brazilian intimate care brand Dona de Mim. The attached Balance.png and Hydra.png are exact product identity references: preserve both white bottles, their pump/cap silhouettes, all packaging typography, floral logos, label colors, product names BALANCE and HYDRA, 150 ml and 120 g. Do not redesign packaging. Landscape 16:9 image, high resolution. Two actual products standing upright close together occupying the right 45% of the image, whole bottles visible, Balance taller left and Hydra on right. Elegant real photography, warm ivory bathroom stone slab and seamless warm ivory wall #F5EBDD, a softly draped cream linen corner, very subtle mauve botanical shadows, small natural pink rose branch to far right. Soft diffused morning side lighting, authentic contact shadows, refined tactile still life, restful feminine warmth, no glitter, no floating ingredients, no extraneous jars. Keep the left 50% an uncluttered light ivory wall with ample negative space for live website text. No added text, badges or advertising slogans anywhere. The camera view is front-on, labels sharp and legible, photographic realistic not CGI.",
+      "source": "exec-cd123187-e1e8-4983-9953-f4b88d45e040.png"
+    },
+    {
+      "file": "public/images/intro-balance.webp",
+      "prompt": "Create a square 1:1 premium editorial product photograph for Dona de Mim brand website. Reference image is the EXACT BALANCE 150 ml white foaming pump bottle: preserve all lettering, floral logo, pink and cream label, clear cap, dimensions, exact product identity. Show ONE bottle fully visible, large centered, occupying 78% image height, resting on a warm ivory limestone plinth, muted ivory #F5EBDD wall and subtle lilac #CEB4DB linen at lower right, softly cast botanical shadows, tiny natural pink rose branch at edge, diffused daylight. Sophisticated feminine cosmetics campaign. Photorealistic tactile materials, gentle contrast. No additional text, no badges, no other products, no floating objects.",
+      "source": "exec-a015083b-d6e8-4e4e-a3dc-ca776c30c0a4.png"
+    },
+    {
+      "file": "public/images/intro-hydra.webp",
+      "prompt": "Create a square 1:1 premium editorial product photograph for Dona de Mim brand website. Reference image is the EXACT HYDRA 120 g white lotion pump bottle: preserve all lettering, floral logo, cream and pink label, proportions and pump, exact product identity. Show ONE bottle fully visible, large centered, occupying 76% image height, resting on warm ivory stone with soft lilac #CEB4DB and mauve #AB94BE wall, a small folded ivory linen at lower left and softly out of focus pale pink rose on right edge. Diffused side daylight, botanical shadows, subtle dimensional contact shadows, feminine premium cosmetic photography, calm composition. No extra text, no badges, no other products, no floating objects.",
+      "source": "exec-92946680-6e57-4ffa-8df3-0a147d1111bb.png"
+    },
+    {
+      "file": "public/images/hero-mobile.webp",
+      "prompt": "Create a PORTRAIT 9:16 mobile website hero photograph for Dona de Mim intimate care, based on the two exact official product references. Preserve BALANCE 150 ml white foaming bottle with cap, HYDRA 120 g white pump bottle, their exact packaging, floral logos and all text. Minimal warm ivory bathroom stone surface #F5EBDD, tiny soft pink rose at right lower corner and cream linen. THE ENTIRE TOP 55% MUST BE CLEAR UNCLUTTERED WARM IVORY WALL WITH NO OBJECTS so live website text can be overlaid. Both products stand side by side only in LOWER 42%, full bottles visible, natural large size, grounded on ivory stone slab. Balance taller than Hydra. Camera front-on, diffused natural daylight, quiet botanical shadow at very edge. Strong sharp product labels, warm and feminine premium photographic campaign, not CGI. No added copy, no decorative text, no badges.",
+      "source": "exec-b1a06136-8d8d-4b6d-9b03-a1d0412f998f.png"
+    }
+  ],
+  "notes": "Ambientações geradas dos mockups oficiais. Originais Balance.png e Hydra.png mantidos em WebP nas galerias. Arquivo fresh-miv.webp extraído do MIV; substituir quando o novo mockup for aprovado. Apenas otimização e conversão de formato em Pillow."
+}

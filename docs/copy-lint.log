@@ -1,0 +1,21 @@
+
+== dist/index.html  (763 words)  0 FAIL, 0 WARN
+  INFO copy-rhythm          54 sentences, mean 10.4 words, spread 7.9, 9% of 4 words or fewer
+
+== dist/balance/index.html  (296 words)  0 FAIL, 0 WARN
+  INFO copy-rhythm          15 sentences, mean 14.3 words, spread 14.1, 7% of 4 words or fewer
+
+== dist/hydra/index.html  (288 words)  0 FAIL, 0 WARN
+  INFO copy-rhythm          16 sentences, mean 13.6 words, spread 13.6, 6% of 4 words or fewer
+
+== dist/sac/index.html  (133 words)  0 FAIL, 0 WARN
+
+== across files: the first headings side by side
+  index.html: Cuidado íntimo, no seu tempo.
+  balance/index.html: Balance
+  hydra/index.html: Hydra
+  sac/index.html: Como podemos ajudar?
+== heading phrases shared across files
+  "modo de uso" in 3 files: index.html, balance/index.html, hydra/index.html
+  "conhea a composio" in 2 files: balance/index.html, hydra/index.html
+  "o cuidado continua" in 2 files: balance/index.html, hydra/index.html

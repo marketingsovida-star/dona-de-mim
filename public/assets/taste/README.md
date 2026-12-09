@@ -1,0 +1,3 @@
+Selected modules from [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill), installed as Design Taste Frontend 2.5.1 on 2026-12-08. MIT license in LICENSE.txt. Source files copied unchanged from the installed skill: motion/motion.css, motion/motion.js, moments/moments.js, moments/lib.js and moments/picture-develops/*.
+
+The React integration calls the public motion refresh and moment mount/destroy APIs after hydration. The selected film effect runs once on the kit offer image and respects reduced motion. No WebGL or perpetual animations are used. All images and copy are Elunary assets, not kit samples.
