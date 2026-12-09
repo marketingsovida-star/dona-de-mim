@@ -42,6 +42,6 @@ Testes de sucesso e falha são interceptados no navegador. Não foi enviado cham
 
 Repositório: [marketingsovida-star/dona-de-mim](https://github.com/marketingsovida-star/dona-de-mim).
 
-O workflow `.github/workflows/pages.yml` executa testes, build e publicação na branch `codex/site-dona-de-mim`, usando `VITE_BASE_PATH=/dona-de-mim/`. O domínio impresso nos rótulos é `usedonademim.com.br`; sua ligação ao site depende da configuração DNS. Para usar esse domínio, alterar o base path para `/`, definir `SITE_ORIGIN=https://usedonademim.com.br`, cadastrar o domínio em Pages e configurar o DNS.
+O workflow `.github/workflows/pages.yml` executa testes, build e publicação na branch `codex/site-dona-de-mim`, usando `VITE_BASE_PATH=/` e `SITE_ORIGIN=https://usedonademim.com.br`. O domínio `usedonademim.com.br` já está cadastrado no GitHub Pages. O site usa caminhos na raiz e metadados com o domínio próprio; a configuração DNS na Cloudflare e a validação final do certificado continuam pendentes. Nenhuma alteração na Cloudflare faz parte desta atualização.
 
 Ver [docs/plano.md](docs/plano.md) para as decisões de conteúdo e as pendências do Fresh. O relatório de validação registra separadamente os testes funcionais e os avisos do verificador genérico de design.
