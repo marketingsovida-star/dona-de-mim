@@ -15,7 +15,7 @@ Prévia local em `http://127.0.0.1:5193/`. O build gera a homepage, Balance, Hyd
 
 ## Conteúdo e identidade
 
-- Página inicial: banner com fotografia de fundo em toda a largura e versões próprias para computador, tablet e celular, apresentações de Balance e Hydra, ingredientes, Kit Balance + Hydra, Fresh, informações da linha e dúvidas.
+- Página inicial: banner com fotografia de fundo e faixa na primeira tela, título/descrição/botão alinhados como na última Elunary, e cabeçalho que aparece após o banner, apresentações de Balance e Hydra, ingredientes, Kit Balance + Hydra, Fresh, informações da linha e dúvidas.
 - `/balance`: espuma de limpeza íntima de 150 ml; opções de 1, 3 e 5 frascos.
 - `/hydra`: gel hidratante íntimo de 120 g; opções de 1, 3 e 5 frascos.
 - Kit na homepage: 1, 3 e 5 kits, com dois produtos por kit.

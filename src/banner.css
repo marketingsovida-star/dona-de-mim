@@ -1,0 +1,401 @@
+/* Mesma organização da última abertura Elunary; identidade e fatos Dona de Mim. */
+.header--after-banner {
+  position: fixed;
+  inset: 0 0 auto;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-100%);
+  transition:
+    opacity 0.2s,
+    transform 0.2s,
+    visibility 0.2s;
+  box-shadow: 0 3px 16px #5131490d;
+}
+.header--after-banner.header--visible {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+}
+.header--after-banner ~ main section[id] {
+  scroll-margin-top: 112px;
+}
+.dona-banner {
+  height: 100svh;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) 60px;
+  background: #f5ebdd;
+  overflow: clip;
+}
+.dona-banner-scene {
+  position: relative;
+  isolation: isolate;
+  min-height: 0;
+  overflow: hidden;
+}
+.dona-banner-ambient {
+  position: absolute;
+  inset: 0;
+  background-image: url("/images/hero-background-desktop.webp");
+  background-size: auto 350%;
+  background-position: left top;
+}
+.dona-banner-background {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+.dona-banner-image {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.dona-banner-copy {
+  position: relative;
+  z-index: 1;
+  width: var(--page);
+  height: 100%;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  padding-block: 32px;
+}
+.dona-banner-message {
+  display: grid;
+  width: max-content;
+  max-width: 50%;
+  transform: scale(0.95);
+  transform-origin: left center;
+}
+.dona-banner h1 {
+  margin: 0;
+  font: 400 clamp(72px, 6.1vw, 96px)/1.05 var(--serif);
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+}
+.dona-banner-description {
+  container: dona-banner-description / inline-size;
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  margin: 24px 0 0;
+  font: 450 24px/1.45 var(--sans);
+  color: #513149;
+  text-align: justify;
+  text-align-last: left;
+  text-wrap: pretty;
+}
+.dona-banner-description-full,
+.dona-banner-description-medium {
+  display: none;
+}
+.dona-banner-description-compact {
+  display: block;
+  text-align-last: left;
+  text-wrap: pretty;
+}
+@container dona-banner-description (min-width:17.5em) {
+  .dona-banner-description-medium {
+    display: inline;
+  }
+  .dona-banner-description-compact {
+    display: none;
+  }
+}
+@container dona-banner-description (min-width:21em) {
+  .dona-banner-description-full {
+    display: inline;
+  }
+  .dona-banner-description-medium {
+    display: none;
+  }
+}
+.dona-banner-description strong {
+  font-weight: 600;
+  white-space: nowrap;
+}
+.dona-banner .dona-banner-cta {
+  width: 100%;
+  min-width: 0;
+  min-height: 60px;
+  margin-top: 28px;
+  padding: 15px 30px;
+  justify-content: center;
+  border-radius: 100px;
+  background: #64365e;
+  border: 1px solid #64365e;
+  color: #fcf8f2;
+  font: 600 22px/1.25 var(--sans);
+  box-shadow:
+    inset 0 1px 0 #ffffff24,
+    0 4px 12px #5131491c;
+}
+.dona-banner .dona-banner-cta:hover {
+  background: #512a4c;
+  border-color: #512a4c;
+  box-shadow:
+    inset 0 1px 0 #ffffff24,
+    0 6px 16px #51314928;
+}
+.dona-banner-ribbon {
+  min-height: 0;
+  background: #64365e;
+  color: #f5ebdd;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 64px;
+  padding: 0 24px;
+}
+.dona-banner-ribbon span {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font: 500 16px/1.35 var(--sans);
+  white-space: nowrap;
+}
+.dona-banner-ribbon svg {
+  flex: none;
+  color: #d8dfc8;
+}
+@media (min-width: 1000px) and (max-height: 800px) {
+  .dona-banner h1 {
+    font-size: clamp(68px, 5.9vw, 92px);
+  }
+  .dona-banner-description {
+    font-size: 23px;
+    margin-top: 22px;
+  }
+  .dona-banner .dona-banner-cta {
+    margin-top: 25px;
+  }
+}
+@media (min-width: 1000px) and (max-width: 1100px) {
+  .dona-banner-image {
+    inset: auto 0 0 auto;
+    width: auto;
+    max-width: none;
+    height: min(100%, 61vw);
+    object-fit: contain;
+    mask-image:
+      linear-gradient(to right, transparent, #000 22%),
+      linear-gradient(to bottom, transparent, #000 9%);
+    mask-composite: intersect;
+  }
+  .dona-banner-message {
+    max-width: 44%;
+  }
+  .dona-banner h1 {
+    font-size: clamp(60px, 6.65vw, 68px);
+  }
+  .dona-banner-description {
+    font-size: 22px;
+  }
+}
+@media (min-width: 1101px) and (min-aspect-ratio: 23/10) {
+  .dona-banner-image {
+    inset: 0 0 auto auto;
+    width: auto;
+    max-width: none;
+    height: 100%;
+    object-fit: contain;
+    mask-image: linear-gradient(to right, transparent, #000 22%);
+  }
+}
+@media (max-width: 999px) {
+  .dona-banner {
+    grid-template-rows: minmax(0, 1fr) 54px;
+  }
+  .dona-banner-ambient {
+    background-image: url("/images/hero-background-tablet.webp");
+  }
+  .dona-banner-copy {
+    height: 42%;
+    padding-block: 16px;
+  }
+  .dona-banner-message {
+    max-width: 100%;
+  }
+  .dona-banner h1 {
+    font-size: clamp(52px, 8.2vw, 72px);
+  }
+  .dona-banner-description {
+    font-size: 22px;
+    margin-top: 21px;
+  }
+  .dona-banner .dona-banner-cta {
+    min-height: 58px;
+    font-size: 21px;
+    margin-top: 24px;
+  }
+  .dona-banner-ribbon {
+    gap: 32px;
+  }
+  .dona-banner-ribbon span {
+    font-size: 14px;
+    gap: 9px;
+  }
+  .header--after-banner ~ main section[id] {
+    scroll-margin-top: 104px;
+  }
+}
+@media (min-width: 601px) and (max-width: 999px) and (min-aspect-ratio: 19/20) {
+  .dona-banner-image {
+    inset: 0 auto auto 50%;
+    width: auto;
+    max-width: none;
+    height: 100%;
+    transform: translateX(-50%);
+    object-fit: contain;
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 10%,
+      #000 90%,
+      transparent
+    );
+  }
+}
+@media (max-width: 600px) {
+  .dona-banner {
+    grid-template-rows: minmax(0, 1fr) 48px;
+  }
+  .dona-banner-ambient {
+    background-image: url("/images/hero-background-mobile.webp");
+  }
+  .dona-banner-copy {
+    height: 44%;
+    padding-block: 16px;
+  }
+  .dona-banner h1 {
+    font-size: clamp(42px, 12.4vw, 52px);
+  }
+  .dona-banner-description {
+    font-size: 20px;
+    line-height: 1.4;
+    margin-top: 19px;
+  }
+  .dona-banner .dona-banner-cta {
+    margin-top: 23px;
+  }
+  .dona-banner-ribbon {
+    gap: 20px;
+    padding-inline: 16px;
+  }
+  .dona-banner-ribbon span {
+    font-size: 13px;
+    gap: 8px;
+  }
+  .dona-banner-ribbon span:last-child {
+    display: none;
+  }
+  .dona-banner-ribbon svg {
+    width: 18px;
+    height: 18px;
+  }
+  .header--after-banner ~ main section[id] {
+    scroll-margin-top: 100px;
+  }
+}
+@media (max-width: 999px) and (max-height: 750px) {
+  .dona-banner-copy {
+    padding-block: 12px;
+  }
+  .dona-banner h1 {
+    font-size: clamp(42px, 12vw, 46px);
+  }
+  .dona-banner-description {
+    font-size: 18px;
+    margin-top: 16px;
+    line-height: 1.4;
+  }
+  .dona-banner .dona-banner-cta {
+    min-height: 56px;
+    margin-top: 21px;
+    font-size: 20px;
+  }
+}
+@media (max-width: 600px) and (min-height: 751px) {
+  .dona-banner h1 {
+    font-size: clamp(48px, 14vw, 60px);
+  }
+}
+@media (max-width: 600px) and (max-height: 600px) {
+  .dona-banner-copy {
+    height: 58%;
+  }
+  .dona-banner-image {
+    inset: auto auto 0 50%;
+    width: auto;
+    max-width: none;
+    height: 75%;
+    transform: translateX(-50%);
+    object-fit: contain;
+    mask-image:
+      linear-gradient(to right, transparent, #000 10%, #000 90%, transparent),
+      linear-gradient(to bottom, transparent, #000 16%);
+    mask-composite: intersect;
+  }
+}
+@media (min-width: 480px) and (max-width: 1100px) and (max-height: 550px) {
+  .dona-banner-ambient {
+    background-image: url("/images/hero-background-desktop.webp");
+  }
+  .dona-banner-image {
+    inset: 0 0 auto auto;
+    width: auto;
+    max-width: none;
+    height: 100%;
+    transform: none;
+    object-fit: contain;
+    mask-image: linear-gradient(to right, transparent, #000 22%);
+  }
+  .dona-banner-copy {
+    height: 100%;
+    padding-block: 12px;
+  }
+  .dona-banner-message {
+    max-width: 46%;
+  }
+  .dona-banner h1 {
+    font-size: 40px;
+  }
+  .dona-banner-description {
+    font-size: 16px;
+    margin-top: 12px;
+  }
+  .dona-banner .dona-banner-cta {
+    min-height: 48px;
+    margin-top: 16px;
+    font-size: 19px;
+    padding-block: 10px;
+  }
+}
+
+@media (max-width: 350px) and (min-height: 751px) {
+  .dona-banner h1 {
+    font-size: 44px;
+  }
+  .dona-banner-description {
+    font-size: 18px;
+    line-height: 1.4;
+  }
+}
+@media (min-width: 480px) and (max-width: 600px) and (max-height: 550px) {
+  .dona-banner h1 {
+    font-size: 35px;
+  }
+  .dona-banner-description {
+    font-size: 15.5px;
+  }
+  .dona-banner .dona-banner-cta {
+    min-height: 44px;
+    font-size: 18px;
+    margin-top: 14px;
+  }
+}

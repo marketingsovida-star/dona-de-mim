@@ -197,100 +197,11 @@ section[id] {
   color: #647043;
 }
 /* Hero: continuous full-width photograph with responsive art direction. */
-.dona-hero {
-  background: #f5ebdd;
-}
-
-.dona-hero-content {
-  height: auto;
-  width: 100%;
-  min-width: 0;
-  padding: 0;
-  position: relative;
-  z-index: 1;
-}
 .dona-eyebrow {
   font: 500 11px/1.5 var(--sans);
   letter-spacing: 0.08em;
   text-transform: none;
   margin: 0 0 22px;
-}
-.dona-hero h1 {
-  font: 400 clamp(56px, 5.25vw, 84px)/1.04 var(--serif);
-  letter-spacing: -0.04em;
-  margin: 0;
-  max-width: 650px;
-}
-.hero__lead {
-  font: 400 17px/1.75 var(--sans);
-  color: #513149;
-  max-width: 410px;
-  margin: 25px 0 28px;
-}
-.hero-actions {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-  flex-wrap: wrap;
-}
-.hero-secondary {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  font-size: 13px;
-  border-bottom: 1px solid #64365e50;
-  transition: border-color 0.2s;
-}
-.hero-secondary:hover {
-  border-color: var(--moss);
-}
-.hero-fact {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  font-size: 11px;
-  letter-spacing: 0.02em;
-  margin-top: 17px;
-  color: #69445f;
-}
-.hero-fact span {
-  color: #68425f;
-}
-.hero-signature {
-  margin-top: 38px;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  color: #48233f;
-}
-.hero-signature img {
-  width: 35px;
-  height: 42px;
-}
-.hero-signature span {
-  font: 400 13px/1.55 var(--sans);
-}
-
-.dona-ribbon {
-  background: #64365e;
-  color: #f5ebdd;
-  min-height: 76px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 92px;
-  padding: 12px 20px;
-}
-.dona-ribbon span {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font: 400 12px/1.4 var(--sans);
-}
-.dona-ribbon svg {
-  width: 19px;
-  height: 19px;
-  stroke-width: 1.3;
 }
 /* Product chapters, with a clear change of light for Hydra. */
 .ritual-product-intro {
@@ -1181,11 +1092,6 @@ section[id] {
 .not-found {
   min-height: 60vh;
 }
-@media (min-width: 1600px) {
-  .dona-hero h1 {
-    font-size: 88px;
-  }
-}
 @media (max-width: 1150px) {
   :root {
     --page: min(1280px, calc(100% - 72px));
@@ -1195,13 +1101,6 @@ section[id] {
   }
   .brand img {
     width: 200px;
-  }
-
-  .dona-hero h1 {
-    font-size: 64px;
-  }
-  .hero-signature {
-    margin-top: 28px;
   }
   .ritual-intro-main {
     gap: 50px;
@@ -1255,32 +1154,6 @@ section[id] {
   .mobile-nav {
     top: 80px;
     min-height: calc(100svh - 80px);
-  }
-
-  .dona-hero h1 {
-    font-size: 57px;
-  }
-  .hero__lead {
-    font-size: 15px;
-  }
-  .hero-actions {
-    gap: 12px;
-  }
-  .hero-signature {
-    margin-top: 24px;
-  }
-  .hero-signature img {
-    width: 30px;
-    height: 36px;
-  }
-  .hero-signature span {
-    font-size: 11px;
-  }
-  .dona-ribbon {
-    gap: 30px;
-  }
-  .dona-ribbon span {
-    font-size: 11px;
   }
   .ritual-intro-main {
     gap: 35px;
@@ -1347,67 +1220,10 @@ section[id] {
     min-height: calc(100svh - 76px);
     padding: 20px;
   }
-
-  .dona-hero-content {
-    padding: 0;
-  }
   .dona-eyebrow {
     font-size: 10px;
     letter-spacing: 0.06em;
     margin-bottom: 18px;
-  }
-  .dona-hero h1 {
-    font-size: clamp(47px, 12.2vw, 68px);
-    line-height: 1.05;
-    max-width: none;
-  }
-  .hero__lead {
-    font-size: 14px;
-    line-height: 1.75;
-    margin: 18px 0 22px;
-  }
-  .hero-actions {
-    gap: 19px;
-    flex-wrap: nowrap;
-  }
-  .hero-actions > .ritual-action {
-    min-width: 0;
-    width: auto;
-    min-height: 50px;
-    padding: 13px 19px;
-    font-size: 13px;
-    gap: 12px;
-  }
-  .hero-secondary {
-    font-size: 11px;
-    white-space: nowrap;
-  }
-  .hero-fact {
-    font-size: 10px;
-    margin-top: 13px;
-    gap: 12px;
-  }
-  .hero-signature {
-    display: none;
-  }
-
-  .dona-ribbon {
-    gap: 14px;
-    justify-content: space-around;
-    padding: 13px 12px;
-    min-height: 50px;
-  }
-  .dona-ribbon span {
-    font-size: 9px;
-    gap: 7px;
-    line-height: 1.5;
-  }
-  .dona-ribbon span:last-child {
-    display: none;
-  }
-  .dona-ribbon svg {
-    width: 17px;
-    height: 17px;
   }
   .ritual-product-intro {
     padding: 52px 0;
@@ -1851,20 +1667,6 @@ section[id] {
   }
 }
 @media (max-width: 350px) {
-  .hero-actions {
-    gap: 12px;
-  }
-  .hero-actions > .ritual-action {
-    padding: 12px 14px;
-    font-size: 12px;
-    gap: 9px;
-  }
-  .hero-secondary {
-    font-size: 10px;
-  }
-  .dona-hero h1 {
-    font-size: 46px;
-  }
   .brand img {
     width: 186px;
   }
@@ -1892,113 +1694,9 @@ section[id] {
     transition: none !important;
     scroll-behavior: auto !important;
   }
-  .dona-hero [data-enter] {
-    opacity: 1;
-    transform: none;
-  }
   .ritual-intro-product:hover img {
     transform: none;
   }
 }
 
 /* Full-bleed hero: image fills the complete stage, copy sits over its calm wall. */
-.dona-hero-scene {
-  position: relative;
-  isolation: isolate;
-  width: 100%;
-  margin: 0;
-  height: min(calc(100svh - 164px), 64vw);
-  min-height: max(580px, 43.5vw);
-  max-height: 900px;
-  display: grid;
-  align-items: center;
-  padding: 56px 0;
-  overflow: hidden;
-}
-.dona-hero-background {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  display: block;
-}
-.dona-hero-image {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-}
-.dona-hero-inner {
-  width: var(--page);
-  margin-inline: auto;
-}
-.dona-hero-content {
-  width: 48%;
-  max-width: 650px;
-}
-@media (min-width: 2000px) {
-  .dona-hero-scene {
-    max-height: none;
-    height: 43.5vw;
-  }
-}
-@media (min-width: 601px) and (max-width: 999px) {
-  .dona-hero-scene {
-    display: block;
-    height: max(900px, 115vw);
-    min-height: 0;
-    max-height: none;
-    padding: 42px 0;
-  }
-  .dona-hero-content {
-    width: 100%;
-    max-width: 650px;
-  }
-  .dona-hero h1 {
-    font-size: clamp(52px, 7vw, 64px);
-    line-height: 1.04;
-  }
-  .dona-hero .dona-eyebrow {
-    font-size: 10px;
-    margin-bottom: 18px;
-  }
-  .dona-hero .hero__lead {
-    font-size: 14px;
-    line-height: 1.7;
-    margin: 18px 0 22px;
-  }
-  .dona-hero .hero-actions > .ritual-action {
-    min-height: 50px;
-    font-size: 13px;
-    padding: 13px 20px;
-  }
-  .dona-hero .hero-fact {
-    font-size: 10px;
-    margin-top: 13px;
-  }
-  .dona-hero .hero-signature {
-    display: none;
-  }
-}
-@media (max-width: 600px) {
-  .dona-hero-scene {
-    display: block;
-    height: max(820px, 170vw);
-    min-height: 0;
-    max-height: none;
-    padding: 34px 0;
-  }
-  .dona-hero-content {
-    width: 100%;
-    max-width: none;
-  }
-  .dona-hero h1 {
-    font-size: clamp(44px, 11.7vw, 52px);
-    line-height: 1.05;
-  }
-  .dona-hero .hero__lead {
-    font-size: 13.5px;
-    line-height: 1.7;
-    margin: 18px 0 22px;
-  }
-}

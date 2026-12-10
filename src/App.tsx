@@ -7,7 +7,8 @@ import {
   Routes,
   useLocation,
 } from "react-router-dom";
-import { Menu, X, Flower2, ArrowUpRight, Leaf, Droplets } from "lucide-react";
+import { Menu, X, Flower2 } from "lucide-react";
+import { BannerHero } from "./banner";
 import { products, fresh } from "./data";
 import { assetUrl } from "./paths";
 import { SupportPage } from "./support-page";
@@ -49,7 +50,7 @@ function Meta({
   return null;
 }
 function Navigation() {
-  const { pathname, hash } = useLocation();
+  const { pathname, hash, key } = useLocation();
   useEffect(() => {
     if (hash) {
       const frame = requestAnimationFrame(() =>
@@ -58,7 +59,7 @@ function Navigation() {
       return () => cancelAnimationFrame(frame);
     }
     window.scrollTo({ top: 0, behavior: "instant" });
-  }, [pathname, hash]);
+  }, [pathname, hash, key]);
   return null;
 }
 function Motion() {
@@ -93,6 +94,29 @@ function Motion() {
 function Header() {
   const [open, setOpen] = useState(false);
   const location = useLocation();
+  const home = location.pathname === "/";
+  const [afterBanner, setAfterBanner] = useState(false);
+  useEffect(() => {
+    setAfterBanner(false);
+    if (!home) return;
+    const banner = document.querySelector(".dona-banner");
+    if (!banner) return;
+    const update = () => {
+      const passed = banner.getBoundingClientRect().bottom <= 0;
+      setAfterBanner(passed);
+      if (!passed) setOpen(false);
+    };
+    const observer = new IntersectionObserver(update, {
+      threshold: [0, 0.001],
+    });
+    observer.observe(banner);
+    window.addEventListener("resize", update);
+    update();
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", update);
+    };
+  }, [home]);
   const trigger = useRef<HTMLButtonElement>(null);
   const menu = useRef<HTMLElement>(null);
   useEffect(() => setOpen(false), [location.pathname, location.hash]);
@@ -135,7 +159,11 @@ function Header() {
       <a className="skip-link" href="#conteudo">
         Pular para o conteúdo
       </a>
-      <header className="header">
+      <header
+        className={`header${home ? ` header--after-banner${afterBanner ? " header--visible" : ""}` : ""}`}
+        inert={home && !afterBanner}
+        aria-hidden={home && !afterBanner ? true : undefined}
+      >
         <div className="header-inner">
           <Link to="/" className="brand" aria-label="Dona de Mim, início">
             <img
@@ -205,90 +233,6 @@ function Footer() {
     </footer>
   );
 }
-function Hero() {
-  return (
-    <section
-      className="dona-hero hero"
-      data-enter
-      data-product="Balance e Hydra"
-      aria-labelledby="hero-title"
-    >
-      <div className="dona-hero-scene">
-        <picture className="dona-hero-background">
-          <source
-            media="(max-width: 600px)"
-            srcSet={assetUrl("/images/hero-background-mobile.webp")}
-          />
-          <source
-            media="(max-width: 999px)"
-            srcSet={assetUrl("/images/hero-background-tablet.webp")}
-          />
-          <img
-            className="dona-hero-image"
-            src={assetUrl("/images/hero-background-desktop.webp")}
-            alt="Balance e Hydra sobre pedra clara, com rosas e linho lilás"
-            width="1774"
-            height="887"
-            fetchPriority="high"
-          />
-        </picture>
-        <div className="dona-hero-inner">
-          <div className="dona-hero-content">
-            <p className="dona-eyebrow">Dona de Mim · De corpo inteiro.</p>
-            <h1 id="hero-title">
-              Cuidado íntimo,
-              <br />
-              no seu tempo.
-            </h1>
-            <p className="hero__lead">
-              Balance para limpar. Hydra para hidratar.
-              <br />O cuidado que cabe na sua rotina.
-            </p>
-            <div className="hero-actions">
-              <Link to="/#rituais" className="ritual-action">
-                Conhecer o kit <ArrowUpRight size={18} />
-              </Link>
-              <a href="#produtos" className="hero-secondary">
-                Ver os produtos
-              </a>
-            </div>
-            <p className="hero-fact">
-              Balance 150 ml <span>+</span> Hydra 120 g
-            </p>
-            <div className="hero-signature" aria-hidden="true">
-              <img
-                src={assetUrl("/brand/symbol.svg")}
-                alt=""
-                width="48"
-                height="55"
-              />
-              <span>
-                A liberdade de cuidar
-                <br />
-                do que é seu.
-              </span>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div className="dona-ribbon">
-        <span>
-          <Flower2 />
-          Limpeza com Balance
-        </span>
-        <span>
-          <Droplets />
-          Hidratação com Hydra
-        </span>
-        <span>
-          <Leaf />
-          Cuidado no seu tempo
-        </span>
-      </div>
-    </section>
-  );
-}
-
 function Fresh() {
   return (
     <section id="fresh" className="fresh-section" aria-labelledby="fresh-title">
@@ -319,7 +263,7 @@ function Home() {
     <>
       <Meta />
       <Motion />
-      <Hero />
+      <BannerHero />
       <RitualProductSection id="balance" />
       <RitualProductSection id="hydra" />
       <RitualOffer id="kit" />
