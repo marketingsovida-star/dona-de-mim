@@ -56,24 +56,11 @@ const actives: Record<FormulaId, Active[]> = {
 
 export function RitualProductSection({ id }: { id: FormulaId }) {
   const product = products[id];
-  const day = id === "balance";
-  const track = useRef<HTMLDivElement>(null);
-  const [current, setCurrent] = useState(0);
-  const move = (index: number) => {
-    const element = track.current;
-    const card = element?.firstElementChild as HTMLElement | null;
-    if (!element || !card) return;
-    element.scrollTo({
-      left: Math.max(0, Math.min(4, index)) * (card.offsetWidth + 16),
-      behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
-        ? "instant"
-        : "smooth",
-    });
-  };
+  const balance = id === "balance";
   return (
     <section
-      className={`ritual-product-intro ritual-product-intro--${day ? "day" : "night"}`}
-      id={day ? "produtos" : "hydra-ativos"}
+      className={`ritual-product-intro ritual-product-intro--${balance ? "day" : "night"}`}
+      id={balance ? "produtos" : "hydra-ativos"}
       data-product={id}
       aria-labelledby={`${id}-intro-title`}
     >
@@ -81,7 +68,9 @@ export function RitualProductSection({ id }: { id: FormulaId }) {
         <div className="ritual-intro-main">
           <div className="ritual-intro-copy">
             <p className="ritual-product-meta">
-              {day ? <Flower2 size={16} /> : <Droplets size={16} />}
+              <span className="product-step">
+                {balance ? "Limpar" : "Hidratar"}
+              </span>
               {product.moment}
             </p>
             <h2 id={`${id}-intro-title`}>{product.name}</h2>
@@ -90,7 +79,7 @@ export function RitualProductSection({ id }: { id: FormulaId }) {
             <dl className="ritual-intro-facts">
               <div>
                 <dt>Cuidado</dt>
-                <dd>{day ? "Limpeza" : "Hidratação"}</dd>
+                <dd>{balance ? "Limpeza" : "Hidratação"}</dd>
               </div>
               <div>
                 <dt>Conteúdo</dt>
@@ -98,7 +87,8 @@ export function RitualProductSection({ id }: { id: FormulaId }) {
               </div>
             </dl>
             <Link to={`/${id}`} className="ritual-action">
-              Adquirir {product.name}
+              Conhecer {product.name}
+              <Plus size={17} />
             </Link>
           </div>
           <Link
@@ -109,8 +99,8 @@ export function RitualProductSection({ id }: { id: FormulaId }) {
             <img
               src={assetUrl(`/images/intro-${id}.webp`)}
               srcSet={`${assetUrl(`/images/intro-${id}-560.webp`)} 560w, ${assetUrl(`/images/intro-${id}.webp`)} 1120w`}
-              sizes="(max-width: 639px) calc(100vw - 40px), (max-width: 1023px) 520px, 600px"
-              alt={day ? products[id].imageAlt : products[id].imageAlt}
+              sizes="(max-width: 760px) calc(100vw - 40px), 45vw"
+              alt={product.imageAlt}
               width="1120"
               height="1120"
               loading="lazy"
@@ -118,59 +108,21 @@ export function RitualProductSection({ id }: { id: FormulaId }) {
           </Link>
         </div>
         <div className="ritual-ingredients-heading">
-          <p>Ingredientes em destaque</p>
+          <p>Na composição de {product.name}</p>
           <CompositionButton id={id} />
         </div>
         <div
           className="ritual-active-track"
-          ref={track}
-          role="region"
-          tabIndex={0}
           aria-label={`Ingredientes de ${product.name}`}
-          onKeyDown={(event) => {
-            if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
-            event.preventDefault();
-            move(current + (event.key === "ArrowRight" ? 1 : -1));
-          }}
-          onScroll={() => {
-            const el = track.current;
-            const first = el?.firstElementChild as HTMLElement | null;
-            if (el && first)
-              setCurrent(
-                Math.max(
-                  0,
-                  Math.min(
-                    4,
-                    Math.round(el.scrollLeft / (first.offsetWidth + 16)),
-                  ),
-                ),
-              );
-          }}
         >
           {actives[id].map(({ name, text, Icon }) => (
             <article className="ritual-active-card" key={name}>
-              <Icon size={28} strokeWidth={1.35} aria-hidden="true" />
+              <Icon size={21} strokeWidth={1.3} aria-hidden="true" />
               <div>
                 <h3>{name}</h3>
                 <p>{text}</p>
               </div>
             </article>
-          ))}
-        </div>
-        <div
-          className="ritual-active-pages"
-          aria-label={`Navegar pelos ingredientes de ${product.name}`}
-        >
-          {actives[id].map(({ name }, index) => (
-            <button
-              type="button"
-              key={name}
-              aria-label={`Ver ${name}`}
-              aria-pressed={current === index}
-              onClick={() => move(index)}
-            >
-              <span />
-            </button>
           ))}
         </div>
       </div>
@@ -195,7 +147,7 @@ export const commercialInfo = [
     id: "envio",
     label: "Entrega",
     Icon: Truck,
-    text: "Entregamos para todo o Brasil. As opções de 3 e 5 unidades ou kits têm frete grátis. Na opção de 1, o frete e o prazo são calculados pelo CEP no checkout.",
+    text: "O frete e o prazo serão informados no checkout conforme seu CEP, quando as vendas forem liberadas.",
   },
 ] as const;
 
@@ -299,17 +251,13 @@ const galleryItems = (id: ProductId) => [
         ? `Embalagem de ${products[id].name}, ${products[id].size}, com rótulo oficial`
         : `${offerContents(id, q).description}, sobre pedra clara sob luz natural`,
   })),
-  ...(id === "kit"
-    ? []
-    : [
-        {
-          key: "rotina",
-          quantity: null,
-          label: "Na rotina",
-          src: products[id].image,
-          alt: products[id].imageAlt,
-        },
-      ]),
+  {
+    key: "rotina",
+    quantity: null,
+    label: id === "kit" ? "O kit" : "Na rotina",
+    src: id === "kit" ? "/images/kit-refined.webp" : products[id].image,
+    alt: products[id].imageAlt,
+  },
 ];
 
 function PackGroup({ id, quantity }: { id: ProductId; quantity: Quantity }) {
@@ -348,8 +296,8 @@ export function RitualOffer({
   productPage?: boolean;
 }) {
   const product = products[id];
-  const [quantity, setQuantity] = useState<Quantity>(3);
-  const [view, setView] = useState("3");
+  const [quantity, setQuantity] = useState<Quantity>(1);
+  const [view, setView] = useState("rotina");
   const touch = useRef<{ x: number; y: number } | null>(null);
   const gallery = galleryItems(id);
   const selectedImage = gallery.find((item) => item.key === view) ?? gallery[1];
@@ -414,9 +362,11 @@ export function RitualOffer({
             ) : (
               <img
                 src={assetUrl(selectedImage.src)}
+                srcSet={`${assetUrl(id === "kit" ? "/images/kit-refined-640.webp" : `/images/intro-${id}-560.webp`)} ${id === "kit" ? 640 : 560}w, ${assetUrl(selectedImage.src)} ${id === "kit" ? 1254 : 1120}w`}
+                sizes="(max-width: 760px) calc(100vw - 40px), 47vw"
                 alt={selectedImage.alt}
-                width="1120"
-                height="1120"
+                width={id === "kit" ? 1254 : 1120}
+                height={id === "kit" ? 1254 : 1120}
                 loading="lazy"
               />
             )}
@@ -441,7 +391,11 @@ export function RitualOffer({
                   </div>
                 ) : (
                   <img
-                    src={assetUrl(item.src)}
+                    src={assetUrl(
+                      id === "kit"
+                        ? "/images/kit-refined-640.webp"
+                        : `/images/intro-${id}-560.webp`,
+                    )}
                     alt=""
                     width="180"
                     height="180"
@@ -473,6 +427,7 @@ export function RitualOffer({
                 <label
                   key={q}
                   className={`ritual-quantity-option ${quantity === q ? "is-selected" : ""}`}
+                  onClick={() => choose(q)}
                 >
                   <input
                     type="radio"
@@ -554,50 +509,40 @@ export function RitualOffer({
 
 const careItems = [
   {
-    title: "Composição à vista",
-    text: "Ingredientes e concentrações de Balance e Hydra disponíveis para você consultar.",
+    title: "Você conhece a fórmula",
+    text: "Consulte os ingredientes e as concentrações de cada produto.",
     Icon: Eye,
   },
   {
-    title: "Limpeza com Balance",
-    text: "Espuma de limpeza íntima em frasco de 150 ml.",
-    Icon: Flower2,
-  },
-  {
-    title: "Hidratação com Hydra",
-    text: "Gel hidratante íntimo em frasco de 120 g.",
-    Icon: Droplets,
-  },
-  {
-    title: "Seu cuidado, sua escolha",
-    text: "Conheça os produtos separadamente ou juntos no Kit Balance + Hydra.",
+    title: "Você escolhe o cuidado",
+    text: "Balance e Hydra separados ou juntos, no mesmo kit.",
     Icon: HeartHandshake,
   },
   {
-    title: "Uma linha que cresce",
-    text: "Fresh, o desodorante íntimo em roll-on, chega em breve.",
-    Icon: Leaf,
-  },
-  {
-    title: "Atendimento da marca",
-    text: "Fale com a equipe sobre os produtos, seu pedido ou orientações da embalagem.",
+    title: "A gente conversa",
+    text: "Um canal da marca para dúvidas sobre produtos e pedidos.",
     Icon: Headphones,
   },
 ];
-
 export function RitualCare() {
   return (
     <section className="ritual-care" aria-labelledby="ritual-care-title">
       <div className="ritual-care-inner">
         <div className="ritual-care-heading">
-          <h2 id="ritual-care-title">O cuidado Dona de Mim</h2>
-          <p>Conheça os produtos e escolha seu cuidado.</p>
+          <img
+            src={assetUrl("/brand/symbol.svg")}
+            width="58"
+            height="66"
+            alt=""
+          />
+          <h2 id="ritual-care-title">De corpo inteiro.</h2>
+          <p>O cuidado íntimo faz parte do seu dia.</p>
         </div>
         <ul>
           {careItems.map(({ title, text, Icon }) => (
             <li key={title}>
               <span className="ritual-care-icon">
-                <Icon size={24} strokeWidth={1.45} />
+                <Icon size={23} strokeWidth={1.4} />
               </span>
               <h3>{title}</h3>
               <p>{text}</p>
@@ -645,7 +590,18 @@ export function RitualFAQ() {
       aria-labelledby="ritual-faq-title"
     >
       <div className="ritual-faq-inner">
-        <h2 id="ritual-faq-title">Perguntas frequentes</h2>
+        <div className="faq-heading">
+          <p className="dona-eyebrow">Vamos conversar</p>
+          <h2 id="ritual-faq-title">
+            Suas dúvidas,
+            <br />
+            com clareza.
+          </h2>
+          <p>Encontre as informações sobre a linha e o seu pedido.</p>
+          <Link to="/sac" className="faq-contact">
+            Falar com a equipe <Headphones size={17} />
+          </Link>
+        </div>
         <div className="ritual-faq-list">
           {questions.map(([question, answer], index) => (
             <details key={question} open={open === index}>
@@ -666,7 +622,7 @@ export function RitualFAQ() {
         </div>
         <Link to="/sac" className="ritual-help-link button">
           <Headphones size={18} />
-          Ainda tem dúvidas? Fale com a nossa equipe
+          Falar com a equipe
         </Link>
       </div>
     </section>
@@ -702,7 +658,7 @@ export function RitualProductDetails({ id }: { id: FormulaId }) {
     >
       <div className="ritual-use-row">
         <span className="ritual-detail-icon">
-          {day ? <Sun size={24} /> : <Moon size={24} />}
+          {day ? <Flower2 size={24} /> : <Droplets size={24} />}
         </span>
         <div>
           <h2>Modo de uso</h2>

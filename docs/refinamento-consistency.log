@@ -1,0 +1,800 @@
+consistency  http://127.0.0.1:5193/
+
+1440x900  8 screens  48 FAIL  13 WARN
+  FAIL no-visual       main#conteudo > section.ritual-care  "De corpo inteiro."
+       no picture, effect or mock in this section; a feature section needs a visual  [1440-15-no-visual.jpg]
+       fix: give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits
+  FAIL text-only       section#duvidas  "Suas dúvidas, com clareza."
+       the closing section is only text: no picture, icon, mock or effect in it  [1440-16-text-only.jpg]
+       fix: give the section a visual: a photograph that fits, the real icons, or a UI fragment on a ground
+  FAIL card-layout     section#rituais > div.ritual-offer-grid > div.ritual-gallery > div.ritual-gallery-thumbs  "1 kit"
+       4 of 4 cards drawn one way (one panel, ground, placement and fragment): copies of one card  [1440-11-card-layout.jpg]
+       fix: a card layout at most twice on a page: build the other sections another way
+  FAIL button-styles   (the page)
+       3 button styles on the page: soft, fill #64365e, outline #64365e x2 ("Conhecer o kit"); soft, fill #f5ebdd, outline #f5ebdd x1 ("Conhecer Hydra"); soft, fill #e5dbe5, outline #d4c4d3 x1 ("Vendas em breve")  [1440-10-button-styles.jpg]
+       fix: one primary and one secondary button: one shape, one height per size, one label size
+  FAIL cta             section#duvidas  "Suas dúvidas, com clareza."
+       the last section before the footer ends with no button  [1440-18-cta.jpg]
+       fix: add the action: a button in the hero, one on every priced item, one in the closing section
+  FAIL copy-headings   div.ritual-active-track > article.ritual-active-card:nth-of-type(1) > div > h3  "Própolis"
+       "Própolis" names no product, part, place or section (15 headings like it; at most one brand line per page) (and 14 more like it: "Betaína", "Inulina", "Pantenol", "Beta-glucana", ...)  [1440-08-copy-headings.jpg]
+       fix: name the thing in every heading: the product, a part, the place or a section noun
+  FAIL heading-scale   h2#balance-intro-title  "Balance"
+       an h2 at 86.4px, as large as the h1 (75.6px) or larger (and 2 more like it: "Hydra", "Fresh")  [1440-04-heading-scale.jpg]
+       fix: size headings by level: the h1 largest, one size per level, each level below the one above
+  FAIL heading-scale   h2#balance-intro-title  "Balance"
+       h2 headings in 4 sizes, 48px ("De corpo inteiro.") to 86.4px (x1.80)  [1440-05-heading-scale.jpg]
+       fix: size headings by level: the h1 largest, one size per level, each level below the one above
+  FAIL product-shown   section.dona-hero.hero > div.dona-hero-scene > div.dona-hero-visual > img.dona-hero-image  "img: Balance e Hydra inteiros sobre pedr"
+       the hero's product is drawn 540 x 675px, 43% of the 1267px content width at 1440px (its img is 540px wide): a product page shows the product at 80% of the content width or more (under 60% FAILs)  [1440-01-product-shown.jpg]
+       fix: make the product the hero: the picture across the full content width (a stage as wide as the container, the product filling it, not a rounded box with the product at its middle); a render's still cropped to the product (data-product-fill up to 1.2, a wide view such as side), or the client's photograph at full width
+  WARN scroll-reveal   section#rituais > div.ritual-offer-grid > div.ritual-gallery > div.ritual-gallery-photo.mo-pd  "Balance 150 ml + Hydra 120 g"
+       starts "ritual-photo-in" (0.3 s) the moment it is scrolled into view (an IntersectionObserver) on img (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)  [1440-12-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  WARN copy-buttons    div.dona-hero-scene > div.dona-hero-content > div.hero-actions > a.ritual-action  "Conhecer o kit"
+       "Conhecer o kit" does not start with a verb (book, buy, try, start, get, see...) (and 3 more like it: "Conhecer Balance", "Conhecer Hydra", "Vendas em breve")  [1440-02-copy-buttons.jpg]
+       fix: label buttons with a verb and what the visitor gets ("Book a room", "Start free trial")
+  WARN copy-actions    (the page)
+       the main action "Conhecer o kit" does not read word for word the same in the closing section
+       fix: few actions, one wording: at most 2 in the hero, the main action word for word in nav, hero and close
+  WARN heading-scale   div.ritual-care-inner > ul > li:nth-of-type(1) > h3  "Você conhece a fórmula"
+       h3 headings in 2 sizes, 13px ("Própolis") to 15px (x1.15)  [1440-13-heading-scale.jpg]
+       fix: size headings by level: the h1 largest, one size per level, each level below the one above
+  WARN col-edge        section#duvidas > div.ritual-faq-inner > div.ritual-faq-list  "Qual a diferença entre Balance e Hydra? "
+       the second column starts at 5 places: 640px (section#duvidas), 651px (section.ritual-care), 762px (section#produtos, section#hydra-ativos, section#fresh), 770px (section#rituais), 820px (section.dona-hero.hero)  [1440-19-col-edge.jpg]
+       fix: start the second column of every split on the same one or two grid columns
+  WARN body-size       div.ritual-faq-inner > div.ritual-faq-list > details:nth-of-type(1) > p  "Balance é a espuma de limpeza íntima de "
+       4 of 5 paragraphs of running text are set under 16px (13, 15px)  [1440-17-body-size.jpg]
+       fix: set running text at 16px or more
+  WARN section-gaps    main#conteudo > section.dona-hero.hero / section#produtos
+       107px between these sections, -44% against the median 192px of gaps at a change of ground  [1440-06-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN section-gaps    main#conteudo > section.dona-hero.hero / section#produtos
+       uneven space at the edge of a band: 90px outside its edge, 17px inside it (the space on either side of a change of ground reads as one gap only when the two match)  [1440-07-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN link-styles     div.dona-hero-scene > div.dona-hero-content > div.hero-actions > a.hero-secondary  "Ver os produtos"
+       text links in 3 looks: border 1px, regular (2, like "Ver os produtos"); underline, regular (4, like "Atendimento"); underline, bold (2, like "Adquirir Balance")  [1440-03-link-styles.jpg]
+       fix: give text links one look wherever they sit: one underline, one weight
+  WARN grounds         section#hydra-ativos  "Hidratar Gel hidratante íntimo Hydra Hid"
+       4 flat grounds across the page (#f5ebdd section x2, #fcf8f2 section x3, #64365e section, #e8ecdf section): three at most (the base, a surface, an inverse)  [1440-09-grounds.jpg]
+       fix: three flat grounds at most (the base, one surface, one inverse): lay the other bands on one of them
+  WARN one-screen      section#fresh  "Fresh"
+       2 sections are shorter than the screen, so the next one's heading or picture shows with them: "Fresh" is 604px of the 900px under the nav, and "De corpo inteiro." shows below it ("De corpo inteiro.")  [1440-14-one-screen.jpg]
+       fix: give each section the screen (min-height: 100svh less the nav, its content centred), or join two short ones into one
+  WARN skip-link       div#root > a.skip-link  "Pular para o conteúdo"
+       the first Tab stop is "Pular para o conteúdo", not a skip link: a keyboard user tabs through the whole nav on every visit
+       fix: add the starter's skip link as the header's first child: <a class="skip-link" href="#top">Skip to content</a>
+  FAIL hero-screen     main#conteudo > section.dona-hero.hero > div.dona-ribbon > span:nth-of-type(1)  "Limpeza com Balance"
+       "Limpeza com Balance" ends at 883px, below the hero's content line at 876px (the 900px screen less 24px) (SR-1)  [1440-rhythm-01-hero-screen.jpg]
+       fix: keep the hero's content between the nav and 24px above the fold (and the action bar): shorten the picture or the text; a docked strip 96px at most
+  FAIL hero-screen     main#conteudo > section.dona-hero.hero > div.dona-ribbon > span:nth-of-type(2)  "Hidratação com Hydra"
+       "Hidratação com Hydra" ends at 883px, below the hero's content line at 876px (the 900px screen less 24px) (SR-1)  [1440-rhythm-02-hero-screen.jpg]
+       fix: keep the hero's content between the nav and 24px above the fold (and the action bar): shorten the picture or the text; a docked strip 96px at most
+  FAIL hero-screen     main#conteudo > section.dona-hero.hero > div.dona-ribbon > span:nth-of-type(3)  "Cuidado no seu tempo"
+       "Cuidado no seu tempo" ends at 883px, below the hero's content line at 876px (the 900px screen less 24px) (SR-1)  [1440-rhythm-03-hero-screen.jpg]
+       fix: keep the hero's content between the nav and 24px above the fold (and the action bar): shorten the picture or the text; a docked strip 96px at most
+  FAIL section-height  div#root > footer.ritual-footer  "De corpo inteiro.Siga as orientações da "
+       the section is 267px tall (0.3 screens), 633px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)  [1440-rhythm-04-section-height.jpg]
+       fix: set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit
+  FAIL section-height  main#conteudo > section.ritual-care  "De corpo inteiro.O cuidado íntimo faz pa"
+       the section is 440px tall (0.5 screens), 460px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)  [1440-rhythm-05-section-height.jpg]
+       fix: set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit
+  FAIL section-height  section#fresh  "Em breve na sua rotinaFreshDesodorante í"
+       the section is 604px tall (0.7 screens), 296px short of one screen (900px): every section after the hero is one screen or two, 2px either way (and 4 more like it: "Vamos conversarSuas dúvi", "Balance 150 ml + Hydra 1", "LimparEspuma de limpeza ") (SR-2)  [1440-rhythm-06-section-height.jpg]
+       fix: set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit
+  FAIL section-height  section#duvidas  "Vamos conversarSuas dúvidas,com clareza."
+       the section starts at 4949px, 449px below the screen grid (5 x 900px): sections start on whole screens (SR-2)  [1440-rhythm-07-section-height.jpg]
+       fix: make every section above it exactly one or two screens tall, so this one starts on a whole screen
+  FAIL section-height  section#fresh  "Em breve na sua rotinaFreshDesodorante í"
+       the section starts at 3906px, 306px below the screen grid (4 x 900px): sections start on whole screens (SR-2)  [1440-rhythm-08-section-height.jpg]
+       fix: make every section above it exactly one or two screens tall, so this one starts on a whole screen
+  FAIL section-height  div#root > footer.ritual-footer  "De corpo inteiro.Siga as orientações da "
+       the section starts at 5595px, 195px below the screen grid (6 x 900px): sections start on whole screens (and 4 more like it: "Balance 150 ml + Hydra 1", "Dona de Mim · De corpo i", "HidratarGel hidratante í") (SR-2)  [1440-rhythm-09-section-height.jpg]
+       fix: make every section above it exactly one or two screens tall, so this one starts on a whole screen
+  FAIL section-height  div#root > footer.ritual-footer  "De corpo inteiro.Siga as orientações da "
+       the section's content does not fit it: its lowest content ends 243px below its top, past 195px (the section less 72px of bottom padding) (SR-2)  [1440-rhythm-10-section-height.jpg]
+       fix: fit the content above the section's bottom padding (--padb), or make it two screens (.g2) in two groups
+  FAIL section-air     section#produtos > div.ritual-intro-inner > div.ritual-ingredients-heading  "Na composição de BalanceVer composição c"
+       a top border across 100% of the container, between the section's content: sections and their parts are told apart by air and ground, not lines (SR-3)  [1440-rhythm-11-section-air.jpg]
+       fix: take the rule out: sections and their parts are parted by their ground and the air between them
+  FAIL section-air     section#hydra-ativos > div.ritual-intro-inner > div.ritual-ingredients-heading  "Na composição de HydraVer composição com"
+       a top border across 100% of the container, between the section's content: sections and their parts are told apart by air and ground, not lines (SR-3)  [1440-rhythm-12-section-air.jpg]
+       fix: take the rule out: sections and their parts are parted by their ground and the air between them
+  FAIL section-air     section#rituais > div.ritual-separate  "Prefere adquirir apenas um produto?Adqui"
+       a top border across 100% of the container, between the section's content: sections and their parts are told apart by air and ground, not lines (SR-3)  [1440-rhythm-13-section-air.jpg]
+       fix: take the rule out: sections and their parts are parted by their ground and the air between them
+  WARN section-air     main#conteudo > section.ritual-care  "De corpo inteiro.O cuidado íntimo faz pa"
+       the content fills 54.8% of the section's height (241 of 440px): 55% or more (40% WARN) (SR-3)  [1440-rhythm-33-section-air.jpg]
+       fix: fill the section to 55%: more content, a picture or a background layer, or merge it into the section above as its last block
+  FAIL one-section     h2#ritual-care-title  "De corpo inteiro."
+       the screen at scroll 4500px (stride 5) shows 440px of section 6 and the heading of section 6 whole and the content of 2 sections, over 24px each beside section 7: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)  [1440-rhythm-14-one-section.jpg]
+       fix: make each section exactly one screen or two, so a screen shows one section and no neighbour peeks
+  FAIL one-section     h2#ritual-care-title  "De corpo inteiro."
+       the screen at scroll 3906px (the top of section 5) shows 296px of section 6 and the heading of section 6 whole and the content of 2 sections, over 24px each beside section 5: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)  [1440-rhythm-15-one-section.jpg]
+       fix: make each section exactly one screen or two, so a screen shows one section and no neighbour peeks
+  FAIL one-section     div#root > footer.ritual-footer  "De corpo inteiro.Siga as orientações da "
+       the screen at scroll 4949px (the top of section 7) shows 254px of section 8 and the content of 2 sections, over 24px each beside section 7: a screen shows one section (another may peek 8px, 24px WARN) (and 4 more like it: scroll 2700px, scroll 89px, scroll 1800px) (SR-4)  [1440-rhythm-16-one-section.jpg]
+       fix: make each section exactly one screen or two, so a screen shows one section and no neighbour peeks
+  FAIL one-heading     h2#ritual-care-title  "De corpo inteiro."
+       headings of two sections show whole on one screen at 12 of 100 scroll positions (12%; at scroll 3900, 3950, 4000, 4050px), here with "Fresh": at most 3% on a desktop (SR-5)  [1440-rhythm-17-one-heading.jpg]
+       fix: make the sections one screen tall so their headings sit a screen apart and two never share one
+  FAIL container-edges div#root  "Pular para o conteúdoBalanceHydraFresh e"
+       a <div> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (SR-6)  [1440-rhythm-18-container-edges.jpg]
+       fix: build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing
+  FAIL container-edges main#conteudo > section.dona-hero.hero  "Dona de Mim · De corpo inteiro.Cuidado í"
+       the section needs exactly one in-flow child .wrap (it has 2 in-flow children, 0 .wrap) (SR-6)  [1440-rhythm-19-container-edges.jpg]
+       fix: build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing
+  FAIL container-edges section#produtos  "LimparEspuma de limpeza íntimaBalanceCui"
+       the section needs exactly one in-flow child .wrap (it has 1 in-flow child, 0 .wrap) (and 6 more like it: "HidratarGel hidratante í", "Balance 150 ml + Hydra 1", "Em breve na sua rotinaFr") (SR-6)  [1440-rhythm-20-container-edges.jpg]
+       fix: build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing
+  FAIL container-edges main#conteudo > section.dona-hero.hero > div.dona-ribbon  "Limpeza com BalanceHidratação com HydraC"
+       a box runs 0-1440px, outside the container lines of section 1 at 80-1360px: full width is for background layers and grounds only (SR-6)  [1440-rhythm-21-container-edges.jpg]
+       fix: keep it inside the container lines (.wrap): full width is for background layers and grounds only
+  FAIL container-edges section#rituais > div.ritual-offer-grid > div.ritual-buy-panel > p.ritual-launch-note  "Preços e compra serão disponibilizados n"
+       1 text block starts on a left line at x 922, 842px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (SR-6)  [1440-rhythm-22-container-edges.jpg]
+       fix: start the text on the container's left, or on the one split line every split shares
+  FAIL container-edges div.ritual-offer-grid > div.ritual-buy-panel > fieldset.ritual-quantity-options > label.ritual-quantity-option:nth-of-type(1)  "1 kit1 Balance + 1 HydraEm breveFrete po"
+       3 text blocks start on a left line at x 794, 714px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (also "3 kits3 Balance + 3 HydraEm brev", "5 kits5 Balance + 5 HydraEm brev") (SR-6)  [1440-rhythm-23-container-edges.jpg]
+       fix: start the text on the container's left, or on the one split line every split shares
+  FAIL container-edges div.ritual-offer-grid > div.ritual-buy-panel > div.ritual-buy-heading > h2  "Kit Balance + Hydra"
+       4 text blocks start on a left line at x 770, 690px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (also "Limpeza e hidratação, no seu tem", "1 Balance + 1 Hydra · 2 frascos ", "Consulte a equipe para conhecer ") (and 7 more like it: "Kit Balance + Hydra", x 762, "Balance") (SR-6)  [1440-rhythm-24-container-edges.jpg]
+       fix: start the text on the container's left, or on the one split line every split shares
+  FAIL split-pair      main#conteudo > section.ritual-care > div.ritual-care-inner  "De corpo inteiro.O cuidado íntimo faz pa"
+       the two columns of the split start 135px apart at the top: a split's columns are top-aligned, 8px either way (SR-8)  [1440-rhythm-25-split-pair.jpg]
+       fix: top-align both columns of the split (align-items: start)
+  FAIL split-pair      main#conteudo > section.dona-hero.hero > div.dona-hero-scene  "Dona de Mim · De corpo inteiro.Cuidado í"
+       the two columns of the split start 100px apart at the top (centred on each other): a split's columns are top-aligned, 8px either way (and 4 more like it: "HidratarGel hidratante í", "LimparEspuma de limpeza ", "Em breve na sua rotinaFr") (SR-8)  [1440-rhythm-26-split-pair.jpg]
+       fix: top-align both columns of the split (align-items: start)
+  FAIL split-pair      section#produtos > div.ritual-intro-inner > div.ritual-intro-main  "LimparEspuma de limpeza íntimaBalanceCui"
+       the split's left column starts with a picture or a box, not text: text left, the visual right, on every split (SR-8)  [1440-rhythm-27-split-pair.jpg]
+       fix: put the text in the left column and the visual in the right, on every split
+  FAIL split-pair      section#rituais > div.ritual-offer-grid  "Balance 150 ml + Hydra 120 g1 kit3 kits5"
+       the split's left column starts with a picture or a box, not text: text left, the visual right, on every split (and 1 more like it: "Em breve na sua rotinaFr") (SR-8)  [1440-rhythm-28-split-pair.jpg]
+       fix: put the text in the left column and the visual in the right, on every split
+  FAIL split-pair      section#rituais > div.ritual-offer-grid  "Balance 150 ml + Hydra 120 g1 kit3 kits5"
+       the split's columns are off the page's one pair of lines: its right column starts at x 770, the first split's at 820; its right column starts at x 770, on none of the split lines 623 (k=5), 732 (k=6), 841 (k=7) (SR-8)  [1440-rhythm-29-split-pair.jpg]
+       fix: start every split's right column on one shared line (wrap.left + k x (width + 24) / 12, k 5, 6 or 7; 6 on a place page) and end the left one 24px before it
+  FAIL split-pair      section#produtos > div.ritual-intro-inner > div.ritual-intro-main  "LimparEspuma de limpeza íntimaBalanceCui"
+       the split's columns are off the page's one pair of lines: its right column starts at x 762, the first split's at 820; its right column starts at x 762, on none of the split lines 623 (k=5), 732 (k=6), 841 (k=7) (and 5 more like it: "HidratarGel hidratante í", "Em breve na sua rotinaFr", "De corpo inteiro.O cuida") (SR-8)  [1440-rhythm-30-split-pair.jpg]
+       fix: start every split's right column on one shared line (wrap.left + k x (width + 24) / 12, k 5, 6 or 7; 6 on a place page) and end the left one 24px before it
+  FAIL split-pair      section#fresh > div.fresh-inner  "Em breve na sua rotinaFreshDesodorante í"
+       the split does not run edge to edge on the container: its left column starts at 159px, the container's left at 80px; its right column ends at 1232px, the container's right at 1360px (SR-8)  [1440-rhythm-31-split-pair.jpg]
+       fix: run the split from the container's left line to its right line
+  FAIL split-pair      section#produtos > div.ritual-intro-inner > div.ritual-intro-main  "LimparEspuma de limpeza íntimaBalanceCui"
+       the split does not run edge to edge on the container: its right column ends at 1242px, the container's right at 1360px (SR-8)  [1440-rhythm-32-split-pair.jpg]
+       fix: run the split from the container's left line to its right line
+  FAIL section-height  div#root > footer.ritual-footer  "De corpo inteiro.Siga as orientações da "
+       with every answer and tab open, the section's content does not fit it: its lowest content ends 243px below its top, past 195px (the section less 72px of bottom padding) (SR-2)  [1440-rhythm-34-section-height.jpg]
+       fix: show answers and panels open and size the section for its open content, or make it two screens (.g2)
+  FAIL section-height  section#duvidas  "Vamos conversarSuas dúvidas,com clareza."
+       with every answer and tab open, the section starts at 4949px, 449px below the screen grid (5 x 900px): sections start on whole screens (SR-2)  [1440-rhythm-35-section-height.jpg]
+       fix: size each section for its content with every answer and tab open, so the tops below stay on whole screens
+  FAIL section-height  div#root > footer.ritual-footer  "De corpo inteiro.Siga as orientações da "
+       with every answer and tab open, the section starts at 5955px, 345px above the screen grid (7 x 900px): sections start on whole screens (SR-2)  [1440-rhythm-36-section-height.jpg]
+       fix: size each section for its content with every answer and tab open, so the tops below stay on whole screens
+  FAIL section-height  section#fresh  "Em breve na sua rotinaFreshDesodorante í"
+       with every answer and tab open, the section starts at 3906px, 306px below the screen grid (4 x 900px): sections start on whole screens (and 4 more like it: "Balance 150 ml + Hydra 1", "Dona de Mim · De corpo i", "HidratarGel hidratante í") (SR-2)  [1440-rhythm-37-section-height.jpg]
+       fix: size each section for its content with every answer and tab open, so the tops below stay on whole screens
+  FAIL section-height  section#duvidas  "Vamos conversarSuas dúvidas,com clareza."
+       with every answer and tab open the section is 1006px tall, not 645px: nothing in a section may change its height after load (SR-2)  [1440-rhythm-38-section-height.jpg]
+       fix: show every answer and panel open from the start (no accordion, no tabs that resize), so nothing changes a section's height after load
+  FAIL section-height  div#root > footer.ritual-footer  "De corpo inteiro.Siga as orientações da "
+       with every answer and tab open the section is 267px tall, not 267px, and starts at 5955px, not 5595px: nothing in a section may change its height after load (SR-2)  [1440-rhythm-39-section-height.jpg]
+       fix: show every answer and panel open from the start (no accordion, no tabs that resize), so nothing changes a section's height after load
+  FAIL section-height  div.ritual-faq-inner > div.ritual-faq-list > details:nth-of-type(2) > summary  "O que vem no Kit Balance + Hyd"
+       opening "O que vem no Kit Balance + Hyd" changes section#duvidas from 645 to 718px: nothing in a section may change its height after load (and 4 more like it: "Como usar os produtos?", "O Fresh já está disponív", "As compras já estão disp") (SR-2)  [1440-rhythm-40-section-height.jpg]
+       fix: show every answer and panel open from the start (no accordion, no tabs that resize), so nothing changes a section's height after load
+
+1024x768  8 screens  8 FAIL  10 WARN
+  FAIL no-visual       main#conteudo > section.ritual-care  "De corpo inteiro."
+       no picture, effect or mock in this section; a feature section needs a visual  [1024-13-no-visual.jpg]
+       fix: give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits
+  FAIL text-only       section#duvidas  "Suas dúvidas, com clareza."
+       the closing section is only text: no picture, icon, mock or effect in it  [1024-16-text-only.jpg]
+       fix: give the section a visual: a photograph that fits, the real icons, or a UI fragment on a ground
+  FAIL button-styles   (the page)
+       3 button styles on the page: soft, fill #64365e, outline #64365e x2 ("Conhecer o kit"); soft, fill #f5ebdd, outline #f5ebdd x1 ("Conhecer Hydra"); soft, fill #e5dbe5, outline #d4c4d3 x1 ("Vendas em breve")  [1024-06-button-styles.jpg]
+       fix: one primary and one secondary button: one shape, one height per size, one label size
+  FAIL cta             section#duvidas  "Suas dúvidas, com clareza."
+       the last section before the footer ends with no button  [1024-17-cta.jpg]
+       fix: add the action: a button in the hero, one on every priced item, one in the closing section
+  FAIL heading-scale   h2#balance-intro-title  "Balance"
+       an h2 at 64px, as large as the h1 (64px) or larger (and 2 more like it: "Hydra", "Fresh")  [1024-03-heading-scale.jpg]
+       fix: size headings by level: the h1 largest, one size per level, each level below the one above
+  FAIL heading-scale   h2#fresh-title  "Fresh"
+       h2 headings in 4 sizes, 48px ("De corpo inteiro.") to 80px (x1.67)  [1024-10-heading-scale.jpg]
+       fix: size headings by level: the h1 largest, one size per level, each level below the one above
+  FAIL off-grid        section#fresh > div.fresh-inner > div.fresh-image
+       left edge at 40.5px, 4.5px off the page margin at 36px (29 elements)  [1024-11-off-grid.jpg]
+       fix: move it onto the page margin, or the column edge its section uses
+  FAIL product-shown   section.dona-hero.hero > div.dona-hero-scene > div.dona-hero-visual > img.dona-hero-image  "img: Balance e Hydra inteiros sobre pedr"
+       the hero's product is drawn 447 x 559px, 50% of the 901px content width at 1024px (its img is 447px wide): a product page shows the product at 80% of the content width or more (under 60% FAILs)  [1024-01-product-shown.jpg]
+       fix: make the product the hero: the picture across the full content width (a stage as wide as the container, the product filling it, not a rounded box with the product at its middle); a render's still cropped to the product (data-product-fill up to 1.2, a wide view such as side), or the client's photograph at full width
+  WARN scroll-reveal   section#rituais > div.ritual-offer-grid > div.ritual-gallery > div.ritual-gallery-photo.mo-pd  "Balance 150 ml + Hydra 120 g"
+       starts "ritual-photo-in" (0.3 s) the moment it is scrolled into view (an IntersectionObserver) on img (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)  [1024-08-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  WARN heading-scale   div.ritual-care-inner > ul > li:nth-of-type(1) > h3  "Você conhece a fórmula"
+       h3 headings in 2 sizes, 12px ("Própolis") to 15px (x1.25)  [1024-14-heading-scale.jpg]
+       fix: size headings by level: the h1 largest, one size per level, each level below the one above
+  WARN col-edge        section#duvidas > div.ritual-faq-inner > div.ritual-faq-list  "Qual a diferença entre Balance e Hydra? "
+       the second column starts at 3 places: 443px (section#duvidas), 455px (section.ritual-care), 541px (section.dona-hero.hero, section#produtos, section#hydra-ativos, section#rituais, section#fresh)  [1024-18-col-edge.jpg]
+       fix: start the second column of every split on the same one or two grid columns
+  WARN body-size       div.ritual-faq-inner > div.ritual-faq-list > details:nth-of-type(1) > p  "Balance é a espuma de limpeza íntima de "
+       4 of 5 paragraphs of running text are set under 16px (13, 15px)  [1024-15-body-size.jpg]
+       fix: set running text at 16px or more
+  WARN section-gaps    main#conteudo > section.dona-hero.hero / section#produtos
+       89px between these sections, -51% against the median 181px of gaps at a change of ground  [1024-04-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN section-gaps    main#conteudo > section.dona-hero.hero / section#produtos
+       uneven space at the edge of a band: 72px outside its edge, 17px inside it (the space on either side of a change of ground reads as one gap only when the two match)  [1024-05-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN link-styles     div.dona-hero-scene > div.dona-hero-content > div.hero-actions > a.hero-secondary  "Ver os produtos"
+       text links in 3 looks: border 1px, regular (2, like "Ver os produtos"); underline, regular (4, like "Atendimento"); underline, bold (2, like "Adquirir Balance")  [1024-02-link-styles.jpg]
+       fix: give text links one look wherever they sit: one underline, one weight
+  WARN grounds         section#hydra-ativos  "Hidratar Gel hidratante íntimo Hydra Hid"
+       4 flat grounds across the page (#f5ebdd section x2, #fcf8f2 section x3, #64365e section, #e8ecdf section): three at most (the base, a surface, an inverse)  [1024-07-grounds.jpg]
+       fix: three flat grounds at most (the base, one surface, one inverse): lay the other bands on one of them
+  WARN split-align     section#rituais > div.ritual-offer-grid  "Kit Balance + Hydra"
+       the splits sit two ways: 3 to the middle of the taller side ("Dona de Mim · De corpo", "Hydra", "Fresh"); 1 to the top of the taller side ("Kit Balance + Hydra")  [1024-09-split-align.jpg]
+       fix: set every split one way: the text to the top of its visual, or every one centred on it
+  WARN one-screen      section#fresh  "Fresh"
+       2 sections are shorter than the screen, so the next one's heading or picture shows with them: "Fresh" is 604px of the 768px under the nav, and "De corpo inteiro." shows below it ("De corpo inteiro.")  [1024-12-one-screen.jpg]
+       fix: give each section the screen (min-height: 100svh less the nav, its content centred), or join two short ones into one
+
+820x1180  6 screens  47 FAIL  11 WARN
+  FAIL no-visual       main#conteudo > section.ritual-care  "De corpo inteiro."
+       no picture, effect or mock in this section; a feature section needs a visual  [820-14-no-visual.jpg]
+       fix: give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits
+  FAIL text-only       section#duvidas  "Suas dúvidas, com clareza."
+       the closing section is only text: no picture, icon, mock or effect in it  [820-16-text-only.jpg]
+       fix: give the section a visual: a photograph that fits, the real icons, or a UI fragment on a ground
+  FAIL button-styles   (the page)
+       3 button styles on the page: soft, fill #64365e, outline #64365e x2 ("Conhecer o kit"); soft, fill #f5ebdd, outline #f5ebdd x1 ("Conhecer Hydra"); soft, fill #e5dbe5, outline #d4c4d3 x1 ("Vendas em breve")  [820-10-button-styles.jpg]
+       fix: one primary and one secondary button: one shape, one height per size, one label size
+  FAIL cta             section#duvidas  "Suas dúvidas, com clareza."
+       the last section before the footer ends with no button  [820-17-cta.jpg]
+       fix: add the action: a button in the hero, one on every priced item, one in the closing section
+  FAIL heading-scale   h2#balance-intro-title  "Balance"
+       an h2 at 68px, as large as the h1 (57px) or larger (and 2 more like it: "Hydra", "Fresh")  [820-04-heading-scale.jpg]
+       fix: size headings by level: the h1 largest, one size per level, each level below the one above
+  FAIL heading-scale   h2#balance-intro-title  "Balance"
+       h2 headings in 4 sizes, 40px ("De corpo inteiro.") to 68px (x1.70)  [820-05-heading-scale.jpg]
+       fix: size headings by level: the h1 largest, one size per level, each level below the one above
+  WARN nav             div#root > header.header > div.header-inner > button.menu-button
+       the nav is lopsided: its last item ends 10px inside the content's edge (796px), while its first starts on the other edge  [820-01-nav.jpg]
+       fix: start the nav's first item and end its last on the content's two edges
+  WARN scroll-reveal   section#rituais > div.ritual-offer-grid > div.ritual-gallery > div.ritual-gallery-photo.mo-pd  "Balance 150 ml + Hydra 120 g"
+       starts "ritual-photo-in" (0.3 s) the moment it is scrolled into view (an IntersectionObserver) on img (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)  [820-11-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  WARN heading-scale   div.ritual-care-inner > ul > li:nth-of-type(1) > h3  "Você conhece a fórmula"
+       h3 headings in 2 sizes, 12px ("Própolis") to 15px (x1.25)  [820-15-heading-scale.jpg]
+       fix: size headings by level: the h1 largest, one size per level, each level below the one above
+  WARN body-size       div.ritual-intro-inner > div.ritual-intro-main > div.ritual-intro-copy > p.ritual-intro-description  "Espuma de limpeza íntima com própolis, b"
+       5 of 5 paragraphs of running text are set under 16px (13, 15px)  [820-06-body-size.jpg]
+       fix: set running text at 16px or more
+  WARN section-gaps    main#conteudo > section.dona-hero.hero / section#produtos
+       89px between these sections, -51% against the median 181px of gaps at a change of ground  [820-07-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN section-gaps    main#conteudo > section.dona-hero.hero / section#produtos
+       uneven space at the edge of a band: 72px outside its edge, 17px inside it (the space on either side of a change of ground reads as one gap only when the two match)  [820-08-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN hole            section#rituais  "Kit Balance + Hydra"
+       an empty hole 336x350px inside the section (30% of the screen's height), with content above and below it  [820-13-hole.jpg]
+       fix: close the empty space: move the content together, or give the space the visual it lacks
+  WARN photo-set       div.ritual-intro-inner > div.ritual-intro-main > a.ritual-intro-product.m-zoom > img  "intro-balance-560.webp"
+       5 photographs in more than one look: lightness from 0.53 to 0.89; the odd one out is intro-balance-560.webp  [820-09-photo-set.jpg]
+       fix: grade the photographs to one look (light, colour, warmth), or replace the odd one out
+  WARN link-styles     div.dona-hero-scene > div.dona-hero-content > div.hero-actions > a.hero-secondary  "Ver os produtos"
+       text links in 3 looks: border 1px, regular (2, like "Ver os produtos"); underline, regular (4, like "Atendimento"); underline, bold (2, like "Adquirir Balance")  [820-02-link-styles.jpg]
+       fix: give text links one look wherever they sit: one underline, one weight
+  WARN grounds         section#hydra-ativos  "Hidratar Gel hidratante íntimo Hydra Hid"
+       4 flat grounds across the page (#f5ebdd section x2, #fcf8f2 section x3, #64365e section, #e8ecdf section): three at most (the base, a surface, an inverse)  [820-12-grounds.jpg]
+       fix: three flat grounds at most (the base, one surface, one inverse): lay the other bands on one of them
+  WARN empty-area      main#conteudo > section.dona-hero.hero  "Cuidado íntimo, no seu tempo."
+       46% of the section is empty: 272px above its first content, 240px of empty rows between its content, in its 1100px of rows (WARN over 35%, FAIL over 50%)  [820-03-empty-area.jpg]
+       fix: fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)
+  FAIL hero-screen     main#conteudo > section.dona-hero.hero > div.dona-ribbon > span:nth-of-type(1)  "Limpeza com Balance"
+       "Limpeza com Balance" ends at 1161px, below the hero's content line at 1156px (the 1180px screen less 24px) (SR-1)  [820-rhythm-01-hero-screen.jpg]
+       fix: keep the hero's content between the nav and 24px above the fold (and the action bar): shorten the picture or the text; a docked strip 96px at most
+  FAIL hero-screen     main#conteudo > section.dona-hero.hero > div.dona-ribbon > span:nth-of-type(2)  "Hidratação com Hydra"
+       "Hidratação com Hydra" ends at 1161px, below the hero's content line at 1156px (the 1180px screen less 24px) (SR-1)  [820-rhythm-02-hero-screen.jpg]
+       fix: keep the hero's content between the nav and 24px above the fold (and the action bar): shorten the picture or the text; a docked strip 96px at most
+  FAIL hero-screen     main#conteudo > section.dona-hero.hero > div.dona-ribbon > span:nth-of-type(3)  "Cuidado no seu tempo"
+       "Cuidado no seu tempo" ends at 1161px, below the hero's content line at 1156px (the 1180px screen less 24px) (SR-1)  [820-rhythm-03-hero-screen.jpg]
+       fix: keep the hero's content between the nav and 24px above the fold (and the action bar): shorten the picture or the text; a docked strip 96px at most
+  FAIL section-height  div#root > footer.ritual-footer  "De corpo inteiro.Siga as orientações da "
+       the section is 267px tall (0.2 screens), 913px short of one screen (1180px): every section after the hero is one screen or two, 2px either way (SR-2)  [820-rhythm-04-section-height.jpg]
+       fix: set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit
+  FAIL section-height  main#conteudo > section.ritual-care  "De corpo inteiro.O cuidado íntimo faz pa"
+       the section is 463px tall (0.4 screens), 717px short of one screen (1180px): every section after the hero is one screen or two, 2px either way (SR-2)  [820-rhythm-05-section-height.jpg]
+       fix: set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit
+  FAIL section-height  section#fresh  "Em breve na sua rotinaFreshDesodorante í"
+       the section is 523px tall (0.4 screens), 658px short of one screen (1180px): every section after the hero is one screen or two, 2px either way (and 4 more like it: "Vamos conversarSuas dúvi", "HidratarGel hidratante í", "LimparEspuma de limpeza ") (SR-2)  [820-rhythm-06-section-height.jpg]
+       fix: set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit
+  FAIL section-height  div#root > footer.ritual-footer  "De corpo inteiro.Siga as orientações da "
+       the section starts at 5362px, 538px above the screen grid (5 x 1180px): sections start on whole screens (SR-2)  [820-rhythm-07-section-height.jpg]
+       fix: make every section above it exactly one or two screens tall, so this one starts on a whole screen
+  FAIL section-height  main#conteudo > section.ritual-care  "De corpo inteiro.O cuidado íntimo faz pa"
+       the section starts at 4230px, 490px above the screen grid (4 x 1180px): sections start on whole screens (SR-2)  [820-rhythm-08-section-height.jpg]
+       fix: make every section above it exactly one or two screens tall, so this one starts on a whole screen
+  FAIL section-height  section#hydra-ativos  "HidratarGel hidratante íntimoHydraHidrat"
+       the section starts at 1940px, 420px above the screen grid (2 x 1180px): sections start on whole screens (and 4 more like it: "Balance 150 ml + Hydra 1", "Em breve na sua rotinaFr", "Dona de Mim · De corpo i") (SR-2)  [820-rhythm-09-section-height.jpg]
+       fix: make every section above it exactly one or two screens tall, so this one starts on a whole screen
+  FAIL section-height  div#root > footer.ritual-footer  "De corpo inteiro.Siga as orientações da "
+       the section's content does not fit it: its lowest content ends 243px below its top, past 195px (the section less 72px of bottom padding) (SR-2)  [820-rhythm-10-section-height.jpg]
+       fix: fit the content above the section's bottom padding (--padb), or make it two screens (.g2) in two groups
+  FAIL section-air     section#produtos > div.ritual-intro-inner > div.ritual-ingredients-heading  "Na composição de BalanceVer composição c"
+       a top border across 100% of the container, between the section's content: sections and their parts are told apart by air and ground, not lines (SR-3)  [820-rhythm-11-section-air.jpg]
+       fix: take the rule out: sections and their parts are parted by their ground and the air between them
+  FAIL section-air     section#hydra-ativos > div.ritual-intro-inner > div.ritual-ingredients-heading  "Na composição de HydraVer composição com"
+       a top border across 100% of the container, between the section's content: sections and their parts are told apart by air and ground, not lines (SR-3)  [820-rhythm-12-section-air.jpg]
+       fix: take the rule out: sections and their parts are parted by their ground and the air between them
+  FAIL section-air     section#rituais > div.ritual-separate  "Prefere adquirir apenas um produto?Adqui"
+       a top border across 100% of the container, between the section's content: sections and their parts are told apart by air and ground, not lines (SR-3)  [820-rhythm-13-section-air.jpg]
+       fix: take the rule out: sections and their parts are parted by their ground and the air between them
+  FAIL one-section     h2#ritual-care-title  "De corpo inteiro."
+       the screen at scroll 3540px (stride 3) shows 463px of section 6 and the heading of section 6 whole and the content of 3 sections, over 24px each beside section 5: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)  [820-rhythm-14-one-section.jpg]
+       fix: make each section exactly one screen or two, so a screen shows one section and no neighbour peeks
+  FAIL one-section     h2#ritual-care-title  "De corpo inteiro."
+       the screen at scroll 3707px (the top of section 5) shows 463px of section 6 and the heading of section 6 whole and the content of 3 sections, over 24px each beside section 5: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)  [820-rhythm-15-one-section.jpg]
+       fix: make each section exactly one screen or two, so a screen shows one section and no neighbour peeks
+  FAIL one-section     div.ritual-offer-grid > div.ritual-buy-panel > div.ritual-buy-heading > h2  "Kit Balance + Hydra"
+       the screen at scroll 1940px (the top of section 3) shows 452px of section 4 and the heading of section 4 whole and the content of 2 sections, over 24px each beside section 3: a screen shows one section (another may peek 8px, 24px WARN) (and 5 more like it: scroll 1181px, scroll 1180px, scroll 2360px) (SR-4)  [820-rhythm-16-one-section.jpg]
+       fix: make each section exactly one screen or two, so a screen shows one section and no neighbour peeks
+  FAIL one-heading     h2#hydra-intro-title  "Hydra"
+       headings of two sections show whole on one screen at 39 of 89 scroll positions (43.8%; at scroll 950, 1000, 1050, 1100px), here with "Balance": at most 3% on a desktop (SR-5)  [820-rhythm-17-one-heading.jpg]
+       fix: make the sections one screen tall so their headings sit a screen apart and two never share one
+  FAIL container-edges div#root > header.header  "BalanceHydraFresh em breveDúvidasAtendim"
+       the nav's content runs 24px from the left and 24px from the right (read from its outermost blocks: no .wrap): the margin is 64-120px at 820px (one container, equal margins, 2px either way) (SR-6)  [820-rhythm-18-container-edges.jpg]
+       fix: use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone
+  FAIL container-edges main#conteudo > section.dona-hero.hero  "Dona de Mim · De corpo inteiro.Cuidado í"
+       the content of section 1 runs 24px from the left and 24px from the right (read from its outermost blocks: no .wrap): the margin is 64-120px at 820px (one container, equal margins, 2px either way) (SR-6)  [820-rhythm-19-container-edges.jpg]
+       fix: use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone
+  FAIL container-edges section#produtos  "LimparEspuma de limpeza íntimaBalanceCui"
+       the content of section 2 runs 24px from the left and 24px from the right (read from its outermost blocks: no .wrap): the margin is 64-120px at 820px (one container, equal margins, 2px either way) (and 6 more like it: "HidratarGel hidratante í", "Balance 150 ml + Hydra 1", "Em breve na sua rotinaFr") (SR-6)  [820-rhythm-20-container-edges.jpg]
+       fix: use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone
+  FAIL container-edges div#root  "Pular para o conteúdoBalanceHydraFresh e"
+       a <div> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (SR-6)  [820-rhythm-21-container-edges.jpg]
+       fix: build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing
+  FAIL container-edges main#conteudo > section.dona-hero.hero  "Dona de Mim · De corpo inteiro.Cuidado í"
+       the section needs exactly one in-flow child .wrap (it has 2 in-flow children, 0 .wrap) (and 7 more like it: "LimparEspuma de limpeza ", "HidratarGel hidratante í", "Balance 150 ml + Hydra 1") (SR-6)  [820-rhythm-22-container-edges.jpg]
+       fix: build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing
+  FAIL container-edges main#conteudo > section.dona-hero.hero > div.dona-ribbon  "Limpeza com BalanceHidratação com HydraC"
+       a box runs 0-820px, outside the container lines of section 1 at 24-796px: full width is for background layers and grounds only (SR-6)  [820-rhythm-23-container-edges.jpg]
+       fix: keep it inside the container lines (.wrap): full width is for background layers and grounds only
+  FAIL container-edges section#rituais > div.ritual-offer-grid > div.ritual-buy-panel > p.ritual-launch-note  "Preços e compra serão disponibilizados n"
+       1 text block starts on a left line at x 473, 449px from the container's left: text starts on the container's left, or on one split line (x 356, 422, 488) (SR-6)  [820-rhythm-24-container-edges.jpg]
+       fix: start the text on the container's left, or on the one split line every split shares
+  FAIL container-edges div.ritual-offer-grid > div.ritual-buy-panel > fieldset.ritual-quantity-options > label.ritual-quantity-option:nth-of-type(1)  "1 kit1 Balance + 1 HydraEm breveFrete po"
+       3 text blocks start on a left line at x 458, 434px from the container's left: text starts on the container's left, or on one split line (x 356, 422, 488) (also "3 kits3 Balance + 3 HydraEm brev", "5 kits5 Balance + 5 HydraEm brev") (and 7 more like it: x 438, "Fresh", "Kit Balance + Hydra") (SR-6)  [820-rhythm-25-container-edges.jpg]
+       fix: start the text on the container's left, or on the one split line every split shares
+  FAIL row-lines       main#conteudo > section.dona-hero.hero > div.dona-ribbon  "Limpeza com BalanceHidratação com HydraC"
+       a row of 3 items: its first item starts at 162px, the container's left line at 24px; its last item ends at 658px, the container's right line at 796px (2px either way) (SR-7)  [820-rhythm-26-row-lines.jpg]
+       fix: start the row's first item on the container's left line and end its last on the right line, every item one height
+  FAIL split-pair      main#conteudo > section.ritual-care > div.ritual-care-inner  "De corpo inteiro.O cuidado íntimo faz pa"
+       the two columns of the split start 151px apart at the top: a split's columns are top-aligned, 8px either way (SR-8)  [820-rhythm-27-split-pair.jpg]
+       fix: top-align both columns of the split (align-items: start)
+  FAIL split-pair      section#produtos > div.ritual-intro-inner > div.ritual-intro-main  "LimparEspuma de limpeza íntimaBalanceCui"
+       the two columns of the split start 26px apart at the top (centred on each other): a split's columns are top-aligned, 8px either way (SR-8)  [820-rhythm-28-split-pair.jpg]
+       fix: top-align both columns of the split (align-items: start)
+  FAIL split-pair      main#conteudo > section.dona-hero.hero > div.dona-hero-scene  "Dona de Mim · De corpo inteiro.Cuidado í"
+       the two columns of the split start 22px apart at the top (centred on each other): a split's columns are top-aligned, 8px either way (and 3 more like it: "Vamos conversarSuas dúvi", "Em breve na sua rotinaFr", "HidratarGel hidratante í") (SR-8)  [820-rhythm-29-split-pair.jpg]
+       fix: top-align both columns of the split (align-items: start)
+  FAIL split-pair      section#produtos > div.ritual-intro-inner > div.ritual-intro-main  "LimparEspuma de limpeza íntimaBalanceCui"
+       the split's left column starts with a picture or a box, not text: text left, the visual right, on every split (SR-8)  [820-rhythm-30-split-pair.jpg]
+       fix: put the text in the left column and the visual in the right, on every split
+  FAIL split-pair      section#rituais > div.ritual-offer-grid  "Balance 150 ml + Hydra 120 g1 kit3 kits5"
+       the split's left column starts with a picture or a box, not text: text left, the visual right, on every split (SR-8)  [820-rhythm-31-split-pair.jpg]
+       fix: put the text in the left column and the visual in the right, on every split
+  FAIL split-pair      section#fresh > div.fresh-inner  "Em breve na sua rotinaFreshDesodorante í"
+       the split's left column starts with a picture or a box, not text: text left, the visual right, on every split (SR-8)  [820-rhythm-32-split-pair.jpg]
+       fix: put the text in the left column and the visual in the right, on every split
+  FAIL split-pair      section#fresh > div.fresh-inner  "Em breve na sua rotinaFreshDesodorante í"
+       the split's columns are off the page's one pair of lines: its right column starts at x 438, the first split's at 433; its right column starts at x 438, on none of the split lines 356 (k=5), 422 (k=6), 488 (k=7) (SR-8)  [820-rhythm-33-split-pair.jpg]
+       fix: start every split's right column on one shared line (wrap.left + k x (width + 24) / 12, k 5, 6 or 7; 6 on a place page) and end the left one 24px before it
+  FAIL split-pair      main#conteudo > section.ritual-care > div.ritual-care-inner  "De corpo inteiro.O cuidado íntimo faz pa"
+       the split's columns are off the page's one pair of lines: its right column starts at x 369, the first split's at 433; its right column starts at x 369, on none of the split lines 356 (k=5), 422 (k=6), 488 (k=7) (and 5 more like it: "Balance 150 ml + Hydra 1", "Dona de Mim · De corpo i", "Vamos conversarSuas dúvi") (SR-8)  [820-rhythm-34-split-pair.jpg]
+       fix: start every split's right column on one shared line (wrap.left + k x (width + 24) / 12, k 5, 6 or 7; 6 on a place page) and end the left one 24px before it
+  FAIL section-height  div#root > footer.ritual-footer  "De corpo inteiro.Siga as orientações da "
+       with every answer and tab open, the section's content does not fit it: its lowest content ends 243px below its top, past 195px (the section less 72px of bottom padding) (SR-2)  [820-rhythm-35-section-height.jpg]
+       fix: show answers and panels open and size the section for its open content, or make it two screens (.g2)
+  FAIL section-height  main#conteudo > section.ritual-care  "De corpo inteiro.O cuidado íntimo faz pa"
+       with every answer and tab open, the section starts at 4230px, 490px above the screen grid (4 x 1180px): sections start on whole screens (SR-2)  [820-rhythm-36-section-height.jpg]
+       fix: size each section for its content with every answer and tab open, so the tops below stay on whole screens
+  FAIL section-height  section#hydra-ativos  "HidratarGel hidratante íntimoHydraHidrat"
+       with every answer and tab open, the section starts at 1940px, 420px above the screen grid (2 x 1180px): sections start on whole screens (SR-2)  [820-rhythm-37-section-height.jpg]
+       fix: size each section for its content with every answer and tab open, so the tops below stay on whole screens
+  FAIL section-height  section#rituais  "Balance 150 ml + Hydra 120 g1 kit3 kits5"
+       with every answer and tab open, the section starts at 2668px, 308px below the screen grid (2 x 1180px): sections start on whole screens (and 4 more like it: "Em breve na sua rotinaFr", "Dona de Mim · De corpo i", "De corpo inteiro.Siga as") (SR-2)  [820-rhythm-38-section-height.jpg]
+       fix: size each section for its content with every answer and tab open, so the tops below stay on whole screens
+  FAIL section-height  section#duvidas  "Vamos conversarSuas dúvidas,com clareza."
+       with every answer and tab open the section is 1150px tall, not 670px: nothing in a section may change its height after load (SR-2)  [820-rhythm-39-section-height.jpg]
+       fix: show every answer and panel open from the start (no accordion, no tabs that resize), so nothing changes a section's height after load
+  FAIL section-height  div#root > footer.ritual-footer  "De corpo inteiro.Siga as orientações da "
+       with every answer and tab open the section is 267px tall, not 267px, and starts at 5843px, not 5362px: nothing in a section may change its height after load (SR-2)  [820-rhythm-40-section-height.jpg]
+       fix: show every answer and panel open from the start (no accordion, no tabs that resize), so nothing changes a section's height after load
+  FAIL section-height  div.ritual-faq-inner > div.ritual-faq-list > details:nth-of-type(2) > summary  "O que vem no Kit Balance + Hyd"
+       opening "O que vem no Kit Balance + Hyd" changes section#duvidas from 670 to 766px: nothing in a section may change its height after load (and 4 more like it: "Como usar os produtos?", "O Fresh já está disponív", "As compras já estão disp") (SR-2)
+       fix: show every answer and panel open from the start (no accordion, no tabs that resize), so nothing changes a section's height after load
+
+768x1024  7 screens  47 FAIL  11 WARN
+  FAIL no-visual       main#conteudo > section.ritual-care  "De corpo inteiro."
+       no picture, effect or mock in this section; a feature section needs a visual  [768-14-no-visual.jpg]
+       fix: give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits
+  FAIL text-only       section#duvidas  "Suas dúvidas, com clareza."
+       the closing section is only text: no picture, icon, mock or effect in it  [768-16-text-only.jpg]
+       fix: give the section a visual: a photograph that fits, the real icons, or a UI fragment on a ground
+  FAIL button-styles   (the page)
+       3 button styles on the page: soft, fill #64365e, outline #64365e x2 ("Conhecer o kit"); soft, fill #f5ebdd, outline #f5ebdd x1 ("Conhecer Hydra"); soft, fill #e5dbe5, outline #d4c4d3 x1 ("Vendas em breve")  [768-10-button-styles.jpg]
+       fix: one primary and one secondary button: one shape, one height per size, one label size
+  FAIL cta             section#duvidas  "Suas dúvidas, com clareza."
+       the last section before the footer ends with no button  [768-17-cta.jpg]
+       fix: add the action: a button in the hero, one on every priced item, one in the closing section
+  FAIL heading-scale   h2#balance-intro-title  "Balance"
+       an h2 at 68px, as large as the h1 (57px) or larger (and 2 more like it: "Hydra", "Fresh")  [768-04-heading-scale.jpg]
+       fix: size headings by level: the h1 largest, one size per level, each level below the one above
+  FAIL heading-scale   h2#balance-intro-title  "Balance"
+       h2 headings in 4 sizes, 40px ("De corpo inteiro.") to 68px (x1.70)  [768-05-heading-scale.jpg]
+       fix: size headings by level: the h1 largest, one size per level, each level below the one above
+  WARN nav             div#root > header.header > div.header-inner > button.menu-button
+       the nav is lopsided: its last item ends 10px inside the content's edge (744px), while its first starts on the other edge  [768-01-nav.jpg]
+       fix: start the nav's first item and end its last on the content's two edges
+  WARN scroll-reveal   section#rituais > div.ritual-offer-grid > div.ritual-gallery > div.ritual-gallery-photo.mo-pd  "Balance 150 ml + Hydra 120 g"
+       starts "ritual-photo-in" (0.3 s) the moment it is scrolled into view (an IntersectionObserver) on img (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)  [768-13-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  WARN heading-scale   div.ritual-care-inner > ul > li:nth-of-type(1) > h3  "Você conhece a fórmula"
+       h3 headings in 2 sizes, 12px ("Própolis") to 15px (x1.25)  [768-15-heading-scale.jpg]
+       fix: size headings by level: the h1 largest, one size per level, each level below the one above
+  WARN body-size       div.ritual-intro-inner > div.ritual-intro-main > div.ritual-intro-copy > p.ritual-intro-description  "Espuma de limpeza íntima com própolis, b"
+       5 of 5 paragraphs of running text are set under 16px (13, 15px)  [768-06-body-size.jpg]
+       fix: set running text at 16px or more
+  WARN section-gaps    main#conteudo > section.dona-hero.hero / section#produtos
+       89px between these sections, -52% against the median 185px of gaps at a change of ground  [768-07-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN section-gaps    main#conteudo > section.dona-hero.hero / section#produtos
+       uneven space at the edge of a band: 72px outside its edge, 17px inside it (the space on either side of a change of ground reads as one gap only when the two match)  [768-08-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN photo-set       div.ritual-intro-inner > div.ritual-intro-main > a.ritual-intro-product.m-zoom > img  "intro-balance-560.webp"
+       5 photographs in more than one look: lightness from 0.53 to 0.89; the odd one out is intro-balance-560.webp  [768-09-photo-set.jpg]
+       fix: grade the photographs to one look (light, colour, warmth), or replace the odd one out
+  WARN link-styles     div.dona-hero-scene > div.dona-hero-content > div.hero-actions > a.hero-secondary  "Ver os produtos"
+       text links in 3 looks: border 1px, regular (2, like "Ver os produtos"); underline, regular (4, like "Atendimento"); underline, bold (2, like "Adquirir Balance")  [768-02-link-styles.jpg]
+       fix: give text links one look wherever they sit: one underline, one weight
+  WARN orphan          div.ritual-intro-inner > div.ritual-intro-main > div.ritual-intro-copy > p.ritual-intro-tagline  "Hidratação delicada para sentir-se bem."
+       its last line holds only "bem." (and 1 more like it: "Um gesto prático para ac")  [768-11-orphan.jpg]
+       fix: rebalance the text (text-wrap: pretty, or a shorter line) so the last line holds more than one short word
+  WARN grounds         section#hydra-ativos  "Hidratar Gel hidratante íntimo Hydra Hid"
+       4 flat grounds across the page (#f5ebdd section x2, #fcf8f2 section x3, #64365e section, #e8ecdf section): three at most (the base, a surface, an inverse)  [768-12-grounds.jpg]
+       fix: three flat grounds at most (the base, one surface, one inverse): lay the other bands on one of them
+  WARN empty-area      main#conteudo > section.dona-hero.hero  "Cuidado íntimo, no seu tempo."
+       41% of the section is empty: 208px above its first content, 176px of empty rows between its content, in its 944px of rows (WARN over 35%, FAIL over 50%)  [768-03-empty-area.jpg]
+       fix: fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)
+  FAIL hero-screen     main#conteudo > section.dona-hero.hero > div.dona-ribbon > span:nth-of-type(1)  "Limpeza com Balance"
+       "Limpeza com Balance" ends at 1005px, below the hero's content line at 1000px (the 1024px screen less 24px) (SR-1)  [768-rhythm-01-hero-screen.jpg]
+       fix: keep the hero's content between the nav and 24px above the fold (and the action bar): shorten the picture or the text; a docked strip 96px at most
+  FAIL hero-screen     main#conteudo > section.dona-hero.hero > div.dona-ribbon > span:nth-of-type(2)  "Hidratação com Hydra"
+       "Hidratação com Hydra" ends at 1005px, below the hero's content line at 1000px (the 1024px screen less 24px) (SR-1)  [768-rhythm-02-hero-screen.jpg]
+       fix: keep the hero's content between the nav and 24px above the fold (and the action bar): shorten the picture or the text; a docked strip 96px at most
+  FAIL hero-screen     main#conteudo > section.dona-hero.hero > div.dona-ribbon > span:nth-of-type(3)  "Cuidado no seu tempo"
+       "Cuidado no seu tempo" ends at 1005px, below the hero's content line at 1000px (the 1024px screen less 24px) (SR-1)  [768-rhythm-03-hero-screen.jpg]
+       fix: keep the hero's content between the nav and 24px above the fold (and the action bar): shorten the picture or the text; a docked strip 96px at most
+  FAIL section-height  div#root > footer.ritual-footer  "De corpo inteiro.Siga as orientações da "
+       the section is 267px tall (0.3 screens), 757px short of one screen (1024px): every section after the hero is one screen or two, 2px either way (SR-2)  [768-rhythm-04-section-height.jpg]
+       fix: set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit
+  FAIL section-height  main#conteudo > section.ritual-care  "De corpo inteiro.O cuidado íntimo faz pa"
+       the section is 486px tall (0.5 screens), 538px short of one screen (1024px): every section after the hero is one screen or two, 2px either way (SR-2)  [768-rhythm-05-section-height.jpg]
+       fix: set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit
+  FAIL section-height  section#fresh  "Em breve na sua rotinaFreshDesodorante í"
+       the section is 516px tall (0.5 screens), 508px short of one screen (1024px): every section after the hero is one screen or two, 2px either way (and 4 more like it: "Vamos conversarSuas dúvi", "LimparEspuma de limpeza ", "HidratarGel hidratante í") (SR-2)  [768-rhythm-06-section-height.jpg]
+       fix: set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit
+  FAIL section-height  section#fresh  "Em breve na sua rotinaFreshDesodorante í"
+       the section starts at 3583px, 511px below the screen grid (3 x 1024px): sections start on whole screens (SR-2)  [768-rhythm-07-section-height.jpg]
+       fix: make every section above it exactly one or two screens tall, so this one starts on a whole screen
+  FAIL section-height  section#rituais  "Balance 150 ml + Hydra 120 g1 kit3 kits5"
+       the section starts at 2544px, 496px below the screen grid (2 x 1024px): sections start on whole screens (SR-2)  [768-rhythm-08-section-height.jpg]
+       fix: make every section above it exactly one or two screens tall, so this one starts on a whole screen
+  FAIL section-height  section#duvidas  "Vamos conversarSuas dúvidas,com clareza."
+       the section starts at 4586px, 490px below the screen grid (4 x 1024px): sections start on whole screens (and 4 more like it: "HidratarGel hidratante í", "De corpo inteiro.Siga as", "Dona de Mim · De corpo i") (SR-2)  [768-rhythm-09-section-height.jpg]
+       fix: make every section above it exactly one or two screens tall, so this one starts on a whole screen
+  FAIL section-height  div#root > footer.ritual-footer  "De corpo inteiro.Siga as orientações da "
+       the section's content does not fit it: its lowest content ends 243px below its top, past 195px (the section less 72px of bottom padding) (SR-2)  [768-rhythm-10-section-height.jpg]
+       fix: fit the content above the section's bottom padding (--padb), or make it two screens (.g2) in two groups
+  FAIL section-air     section#produtos > div.ritual-intro-inner > div.ritual-ingredients-heading  "Na composição de BalanceVer composição c"
+       a top border across 100% of the container, between the section's content: sections and their parts are told apart by air and ground, not lines (SR-3)  [768-rhythm-11-section-air.jpg]
+       fix: take the rule out: sections and their parts are parted by their ground and the air between them
+  FAIL section-air     section#hydra-ativos > div.ritual-intro-inner > div.ritual-ingredients-heading  "Na composição de HydraVer composição com"
+       a top border across 100% of the container, between the section's content: sections and their parts are told apart by air and ground, not lines (SR-3)  [768-rhythm-12-section-air.jpg]
+       fix: take the rule out: sections and their parts are parted by their ground and the air between them
+  FAIL section-air     section#rituais > div.ritual-separate  "Prefere adquirir apenas um produto?Adqui"
+       a top border across 100% of the container, between the section's content: sections and their parts are told apart by air and ground, not lines (SR-3)  [768-rhythm-13-section-air.jpg]
+       fix: take the rule out: sections and their parts are parted by their ground and the air between them
+  FAIL one-section     section#hydra-ativos  "HidratarGel hidratante íntimoHydraHidrat"
+       the screen at scroll 2048px (stride 2) shows 496px of section 3 and the content of 2 sections, over 24px each beside section 4: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)  [768-rhythm-14-one-section.jpg]
+       fix: make each section exactly one screen or two, so a screen shows one section and no neighbour peeks
+  FAIL one-section     h2#ritual-care-title  "De corpo inteiro."
+       the screen at scroll 3583px (the top of section 5) shows 486px of section 6 and the heading of section 6 whole and the content of 2 sections, over 24px each beside section 5: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)  [768-rhythm-15-one-section.jpg]
+       fix: make each section exactly one screen or two, so a screen shows one section and no neighbour peeks
+  FAIL one-section     h2#ritual-care-title  "De corpo inteiro."
+       the screen at scroll 4096px (stride 4) shows 486px of section 6 and the heading of section 6 whole and the content of 2 sections, over 24px each beside section 7: a screen shows one section (another may peek 8px, 24px WARN) (and 6 more like it: scroll 4498px, scroll 1025px, scroll 1784px) (SR-4)  [768-rhythm-16-one-section.jpg]
+       fix: make each section exactly one screen or two, so a screen shows one section and no neighbour peeks
+  FAIL one-heading     h2#hydra-intro-title  "Hydra"
+       headings of two sections show whole on one screen at 26 of 90 scroll positions (28.9%; at scroll 950, 1000, 1050, 1100px), here with "Balance": at most 3% on a desktop (SR-5)  [768-rhythm-17-one-heading.jpg]
+       fix: make the sections one screen tall so their headings sit a screen apart and two never share one
+  FAIL container-edges div#root > header.header  "BalanceHydraFresh em breveDúvidasAtendim"
+       the nav's content runs 24px from the left and 24px from the right (read from its outermost blocks: no .wrap): the margin is 64-120px at 768px (one container, equal margins, 2px either way) (SR-6)  [768-rhythm-18-container-edges.jpg]
+       fix: use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone
+  FAIL container-edges main#conteudo > section.dona-hero.hero  "Dona de Mim · De corpo inteiro.Cuidado í"
+       the content of section 1 runs 24px from the left and 24px from the right (read from its outermost blocks: no .wrap): the margin is 64-120px at 768px (one container, equal margins, 2px either way) (SR-6)  [768-rhythm-19-container-edges.jpg]
+       fix: use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone
+  FAIL container-edges section#produtos  "LimparEspuma de limpeza íntimaBalanceCui"
+       the content of section 2 runs 24px from the left and 24px from the right (read from its outermost blocks: no .wrap): the margin is 64-120px at 768px (one container, equal margins, 2px either way) (and 6 more like it: "HidratarGel hidratante í", "Balance 150 ml + Hydra 1", "Em breve na sua rotinaFr") (SR-6)  [768-rhythm-20-container-edges.jpg]
+       fix: use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone
+  FAIL container-edges div#root  "Pular para o conteúdoBalanceHydraFresh e"
+       a <div> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (SR-6)  [768-rhythm-21-container-edges.jpg]
+       fix: build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing
+  FAIL container-edges main#conteudo > section.dona-hero.hero  "Dona de Mim · De corpo inteiro.Cuidado í"
+       the section needs exactly one in-flow child .wrap (it has 2 in-flow children, 0 .wrap) (and 7 more like it: "LimparEspuma de limpeza ", "HidratarGel hidratante í", "Balance 150 ml + Hydra 1") (SR-6)  [768-rhythm-22-container-edges.jpg]
+       fix: build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing
+  FAIL container-edges main#conteudo > section.dona-hero.hero > div.dona-ribbon  "Limpeza com BalanceHidratação com HydraC"
+       a box runs 0-768px, outside the container lines of section 1 at 24-744px: full width is for background layers and grounds only (SR-6)  [768-rhythm-23-container-edges.jpg]
+       fix: keep it inside the container lines (.wrap): full width is for background layers and grounds only
+  FAIL container-edges div.ritual-offer-grid > div.ritual-buy-panel > fieldset.ritual-quantity-options > label.ritual-quantity-option:nth-of-type(1)  "1 kit1 Balance + 1 HydraEm breveFrete po"
+       4 text blocks start on a left line at x 431, 407px from the container's left: text starts on the container's left, or on one split line (x 334, 396, 458) (also "3 kits3 Balance + 3 HydraEm brev", "5 kits5 Balance + 5 HydraEm brev", "Preços e compra serão disponibil") (SR-6)  [768-rhythm-24-container-edges.jpg]
+       fix: start the text on the container's left, or on the one split line every split shares
+  FAIL container-edges section#fresh > div.fresh-inner > div.fresh-copy > p.dona-eyebrow  "Em breve na sua rotina"
+       5 text blocks start on a left line at x 412, 388px from the container's left: text starts on the container's left, or on one split line (x 334, 396, 458) (also "Fresh", "Desodorante íntimo em roll-on", "Frescor no seu próprio ritmo.") (and 7 more like it: "Fresh", x 407, "Kit Balance + Hydra") (SR-6)  [768-rhythm-25-container-edges.jpg]
+       fix: start the text on the container's left, or on the one split line every split shares
+  FAIL row-lines       main#conteudo > section.dona-hero.hero > div.dona-ribbon  "Limpeza com BalanceHidratação com HydraC"
+       a row of 3 items: its first item starts at 136px, the container's left line at 24px; its last item ends at 632px, the container's right line at 744px (2px either way) (SR-7)  [768-rhythm-26-row-lines.jpg]
+       fix: start the row's first item on the container's left line and end its last on the right line, every item one height
+  FAIL split-pair      main#conteudo > section.ritual-care > div.ritual-care-inner  "De corpo inteiro.O cuidado íntimo faz pa"
+       the two columns of the split start 163px apart at the top: a split's columns are top-aligned, 8px either way (SR-8)  [768-rhythm-27-split-pair.jpg]
+       fix: top-align both columns of the split (align-items: start)
+  FAIL split-pair      section#produtos > div.ritual-intro-inner > div.ritual-intro-main  "LimparEspuma de limpeza íntimaBalanceCui"
+       the two columns of the split start 39px apart at the top (centred on each other): a split's columns are top-aligned, 8px either way (SR-8)  [768-rhythm-28-split-pair.jpg]
+       fix: top-align both columns of the split (align-items: start)
+  FAIL split-pair      section#hydra-ativos > div.ritual-intro-inner > div.ritual-intro-main  "HidratarGel hidratante íntimoHydraHidrat"
+       the two columns of the split start 39px apart at the top (centred on each other): a split's columns are top-aligned, 8px either way (and 2 more like it: "Vamos conversarSuas dúvi", "Em breve na sua rotinaFr") (SR-8)  [768-rhythm-29-split-pair.jpg]
+       fix: top-align both columns of the split (align-items: start)
+  FAIL split-pair      section#produtos > div.ritual-intro-inner > div.ritual-intro-main  "LimparEspuma de limpeza íntimaBalanceCui"
+       the split's left column starts with a picture or a box, not text: text left, the visual right, on every split (SR-8)  [768-rhythm-30-split-pair.jpg]
+       fix: put the text in the left column and the visual in the right, on every split
+  FAIL split-pair      section#rituais > div.ritual-offer-grid  "Balance 150 ml + Hydra 120 g1 kit3 kits5"
+       the split's left column starts with a picture or a box, not text: text left, the visual right, on every split (SR-8)  [768-rhythm-31-split-pair.jpg]
+       fix: put the text in the left column and the visual in the right, on every split
+  FAIL split-pair      section#fresh > div.fresh-inner  "Em breve na sua rotinaFreshDesodorante í"
+       the split's left column starts with a picture or a box, not text: text left, the visual right, on every split (SR-8)  [768-rhythm-32-split-pair.jpg]
+       fix: put the text in the left column and the visual in the right, on every split
+  FAIL split-pair      section#fresh > div.fresh-inner  "Em breve na sua rotinaFreshDesodorante í"
+       the split's columns are off the page's one pair of lines: its right column starts at x 412, the first split's at 406; its right column starts at x 412, on none of the split lines 334 (k=5), 396 (k=6), 458 (k=7) (SR-8)  [768-rhythm-33-split-pair.jpg]
+       fix: start every split's right column on one shared line (wrap.left + k x (width + 24) / 12, k 5, 6 or 7; 6 on a place page) and end the left one 24px before it
+  FAIL split-pair      main#conteudo > section.ritual-care > div.ritual-care-inner  "De corpo inteiro.O cuidado íntimo faz pa"
+       the split's columns are off the page's one pair of lines: its right column starts at x 348, the first split's at 406; its right column starts at x 348, on none of the split lines 334 (k=5), 396 (k=6), 458 (k=7) (and 5 more like it: "Balance 150 ml + Hydra 1", "Dona de Mim · De corpo i", "Vamos conversarSuas dúvi") (SR-8)  [768-rhythm-34-split-pair.jpg]
+       fix: start every split's right column on one shared line (wrap.left + k x (width + 24) / 12, k 5, 6 or 7; 6 on a place page) and end the left one 24px before it
+  FAIL section-height  div#root > footer.ritual-footer  "De corpo inteiro.Siga as orientações da "
+       with every answer and tab open, the section's content does not fit it: its lowest content ends 243px below its top, past 195px (the section less 72px of bottom padding) (SR-2)  [768-rhythm-35-section-height.jpg]
+       fix: show answers and panels open and size the section for its open content, or make it two screens (.g2)
+  FAIL section-height  section#fresh  "Em breve na sua rotinaFreshDesodorante í"
+       with every answer and tab open, the section starts at 3583px, 511px below the screen grid (3 x 1024px): sections start on whole screens (SR-2)  [768-rhythm-36-section-height.jpg]
+       fix: size each section for its content with every answer and tab open, so the tops below stay on whole screens
+  FAIL section-height  section#rituais  "Balance 150 ml + Hydra 120 g1 kit3 kits5"
+       with every answer and tab open, the section starts at 2544px, 496px below the screen grid (2 x 1024px): sections start on whole screens (SR-2)  [768-rhythm-37-section-height.jpg]
+       fix: size each section for its content with every answer and tab open, so the tops below stay on whole screens
+  FAIL section-height  section#duvidas  "Vamos conversarSuas dúvidas,com clareza."
+       with every answer and tab open, the section starts at 4586px, 490px below the screen grid (4 x 1024px): sections start on whole screens (and 4 more like it: "De corpo inteiro.Siga as", "HidratarGel hidratante í", "Dona de Mim · De corpo i") (SR-2)  [768-rhythm-38-section-height.jpg]
+       fix: size each section for its content with every answer and tab open, so the tops below stay on whole screens
+  FAIL section-height  section#duvidas  "Vamos conversarSuas dúvidas,com clareza."
+       with every answer and tab open the section is 1174px tall, not 670px: nothing in a section may change its height after load (SR-2)  [768-rhythm-39-section-height.jpg]
+       fix: show every answer and panel open from the start (no accordion, no tabs that resize), so nothing changes a section's height after load
+  FAIL section-height  div#root > footer.ritual-footer  "De corpo inteiro.Siga as orientações da "
+       with every answer and tab open the section is 267px tall, not 267px, and starts at 5760px, not 5255px: nothing in a section may change its height after load (SR-2)  [768-rhythm-40-section-height.jpg]
+       fix: show every answer and panel open from the start (no accordion, no tabs that resize), so nothing changes a section's height after load
+  FAIL section-height  div.ritual-faq-inner > div.ritual-faq-list > details:nth-of-type(2) > summary  "O que vem no Kit Balance + Hyd"
+       opening "O que vem no Kit Balance + Hyd" changes section#duvidas from 670 to 766px: nothing in a section may change its height after load (and 4 more like it: "Como usar os produtos?", "O Fresh já está disponív", "As compras já estão disp") (SR-2)
+       fix: show every answer and panel open from the start (no accordion, no tabs that resize), so nothing changes a section's height after load
+
+390x844  11 screens  37 FAIL  10 WARN
+  FAIL no-visual       main#conteudo > section.ritual-care  "De corpo inteiro."
+       no picture, effect or mock in this section; a feature section needs a visual  [390-14-no-visual.jpg]
+       fix: give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits
+  FAIL text-only       section#duvidas  "Suas dúvidas, com clareza."
+       the closing section is only text: no picture, icon, mock or effect in it  [390-16-text-only.jpg]
+       fix: give the section a visual: a photograph that fits, the real icons, or a UI fragment on a ground
+  FAIL button-styles   (the page)
+       3 button styles on the page: soft, fill #64365e, outline #64365e x2 ("Conhecer o kit"); soft, fill #f5ebdd, outline #f5ebdd x1 ("Conhecer Hydra"); soft, fill #e5dbe5, outline #d4c4d3 x1 ("Vendas em breve")  [390-10-button-styles.jpg]
+       fix: one primary and one secondary button: one shape, one height per size, one label size
+  FAIL cta             section#duvidas  "Suas dúvidas, com clareza."
+       the last section before the footer ends with no button  [390-17-cta.jpg]
+       fix: add the action: a button in the hero, one on every priced item, one in the closing section
+  FAIL heading-scale   h2#balance-intro-title  "Balance"
+       an h2 at 70px, as large as the h1 (47.6px) or larger (and 2 more like it: "Hydra", "Fresh")  [390-05-heading-scale.jpg]
+       fix: size headings by level: the h1 largest, one size per level, each level below the one above
+  FAIL heading-scale   h2#balance-intro-title  "Balance"
+       h2 headings in 4 sizes, 43px ("De corpo inteiro.") to 70px (x1.63)  [390-06-heading-scale.jpg]
+       fix: size headings by level: the h1 largest, one size per level, each level below the one above
+  FAIL off-grid        main#conteudo > section.dona-hero.hero > div.dona-ribbon > span:nth-of-type(1)  "Limpeza com Balance"
+       left edge at 41.5px, 21.5px off the page margin at 20px (62 elements, like span.product-step)  [390-07-off-grid.jpg]
+       fix: move it onto the page margin, or the column edge its section uses
+  WARN nav             div#root > header.header > div.header-inner > button.menu-button
+       the nav is lopsided: its last item ends 11px inside the content's edge (370px), while its first starts on the other edge  [390-01-nav.jpg]
+       fix: start the nav's first item and end its last on the content's two edges
+  WARN tap-size        div#root > header.header > div.header-inner > a.brand
+       a 200x43px tap target: under the 44px a phone needs  [390-02-tap-size.jpg]
+       fix: make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box
+  WARN tap-size        div.ritual-buy-panel > ul.ritual-offer-trust > li:nth-of-type(3) > a  "Atendimento"
+       a 85x28px tap target: under the 44px a phone needs  [390-13-tap-size.jpg]
+       fix: make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box
+  WARN scroll-reveal   section#rituais > div.ritual-offer-grid > div.ritual-gallery > div.ritual-gallery-photo.mo-pd  "Balance 150 ml + Hydra 120 g"
+       starts "ritual-photo-in" (0.3 s) the moment it is scrolled into view (an IntersectionObserver) on img (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)  [390-12-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  WARN heading-scale   div.ritual-care-inner > ul > li:nth-of-type(1) > h3  "Você conhece a fórmula"
+       h3 headings in 2 sizes, 12px ("Própolis") to 14px (x1.17)  [390-15-heading-scale.jpg]
+       fix: size headings by level: the h1 largest, one size per level, each level below the one above
+  WARN body-size       section.dona-hero.hero > div.dona-hero-scene > div.dona-hero-content > p.hero__lead  "Balance para limpar. Hydra para hidratar"
+       4 of 4 paragraphs of running text are set under 16px (14px)  [390-03-body-size.jpg]
+       fix: set running text at 16px or more
+  WARN section-gaps    main#conteudo > section.dona-hero.hero / section#produtos
+       69px between these sections, -43% against the median 121px of gaps at a change of ground  [390-08-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN section-gaps    main#conteudo > section.dona-hero.hero / section#produtos
+       uneven space at the edge of a band: 52px outside its edge, 17px inside it (the space on either side of a change of ground reads as one gap only when the two match)  [390-09-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN link-styles     div.dona-hero-scene > div.dona-hero-content > div.hero-actions > a.hero-secondary  "Ver os produtos"
+       text links in 3 looks: border 1px, regular (2, like "Ver os produtos"); underline, regular (4, like "Atendimento"); underline, bold (2, like "Adquirir Balance")  [390-04-link-styles.jpg]
+       fix: give text links one look wherever they sit: one underline, one weight
+  WARN grounds         section#hydra-ativos  "Hidratar Gel hidratante íntimo Hydra Hid"
+       4 flat grounds across the page (#f5ebdd section x2, #fcf8f2 section x3, #64365e section, #e8ecdf section): three at most (the base, a surface, an inverse)  [390-11-grounds.jpg]
+       fix: three flat grounds at most (the base, one surface, one inverse): lay the other bands on one of them
+  FAIL hero-screen     main#conteudo > section.dona-hero.hero  "Dona de Mim · De corpo inteiro.Cuidado í"
+       the hero ends at 960px on a 844px screen, 116px below the fold: it ends at the fold, 1px either way (SR-1)  [390-rhythm-01-hero-screen.jpg]
+       fix: make the hero exactly one screen (height: 100svh, its content fitted inside), never taller or shorter
+  FAIL section-height  div#root > footer.ritual-footer  "De corpo inteiro.Siga as orientações da "
+       the section is 339px tall (0.4 screens), 505px short of one screen (844px): every section after the hero is one screen or two, 2px either way (SR-2)  [390-rhythm-04-section-height.jpg]
+       fix: set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit
+  FAIL section-height  section#produtos  "LimparEspuma de limpeza íntimaBalanceCui"
+       the section is 1187px tall (1.4 screens), 343px over one screen (844px): every section after the hero is one screen or two, 2px either way (SR-2)  [390-rhythm-05-section-height.jpg]
+       fix: set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit
+  FAIL section-height  section#hydra-ativos  "HidratarGel hidratante íntimoHydraHidrat"
+       the section is 1187px tall (1.4 screens), 343px over one screen (844px): every section after the hero is one screen or two, 2px either way (and 4 more like it: "Balance 150 ml + Hydra 1", "De corpo inteiro.O cuida", "Em breve na sua rotinaFr") (SR-2)  [390-rhythm-06-section-height.jpg]
+       fix: set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit
+  FAIL section-height  main#conteudo > section.ritual-care  "De corpo inteiro.O cuidado íntimo faz pa"
+       the section starts at 5510px, 398px above the screen grid (7 x 844px): sections start on whole screens (SR-2)  [390-rhythm-07-section-height.jpg]
+       fix: make every section above it exactly one or two screens tall, so this one starts on a whole screen
+  FAIL section-height  section#hydra-ativos  "HidratarGel hidratante íntimoHydraHidrat"
+       the section starts at 2147px, 385px above the screen grid (3 x 844px): sections start on whole screens (SR-2)  [390-rhythm-08-section-height.jpg]
+       fix: make every section above it exactly one or two screens tall, so this one starts on a whole screen
+  FAIL section-height  section#fresh  "Em breve na sua rotinaFreshDesodorante í"
+       the section starts at 4746px, 318px above the screen grid (6 x 844px): sections start on whole screens (and 5 more like it: "De corpo inteiro.Siga as", "Vamos conversarSuas dúvi", "LimparEspuma de limpeza ") (SR-2)  [390-rhythm-09-section-height.jpg]
+       fix: make every section above it exactly one or two screens tall, so this one starts on a whole screen
+  FAIL section-height  div#root > footer.ritual-footer  "De corpo inteiro.Siga as orientações da "
+       the section's content does not fit it: its lowest content ends 319px below its top, past 291px (the section less 48px of bottom padding) (SR-2)  [390-rhythm-10-section-height.jpg]
+       fix: fit the content above the section's bottom padding (--padb), or make it two screens (.g2) in two groups
+  FAIL section-air     div.ritual-intro-inner > div.ritual-intro-main > div.ritual-intro-copy > dl.ritual-intro-facts  "CuidadoLimpezaConteúdo150 ml"
+       a top border across 100% of the container, between the section's content: sections and their parts are told apart by air and ground, not lines (SR-3)  [390-rhythm-11-section-air.jpg]
+       fix: take the rule out: sections and their parts are parted by their ground and the air between them
+  FAIL section-air     section#produtos > div.ritual-intro-inner > div.ritual-ingredients-heading  "Na composição de BalanceVer composição c"
+       a top border across 100% of the container, between the section's content: sections and their parts are told apart by air and ground, not lines (SR-3)  [390-rhythm-12-section-air.jpg]
+       fix: take the rule out: sections and their parts are parted by their ground and the air between them
+  FAIL section-air     section#hydra-ativos > div.ritual-intro-inner > div.ritual-ingredients-heading  "Na composição de HydraVer composição com"
+       a top border across 100% of the container, between the section's content: sections and their parts are told apart by air and ground, not lines (and 3 more like it: "GarantiaPagamentoEntrega", "Prefere adquirir apenas ", "Qual a diferença entre B") (SR-3)  [390-rhythm-13-section-air.jpg]
+       fix: take the rule out: sections and their parts are parted by their ground and the air between them
+  FAIL one-section     h2#ritual-care-title  "De corpo inteiro."
+       the screen at scroll 5064px (stride 6) shows 398px of section 6 and the heading of section 6 whole and the content of 2 sections, over 24px each beside section 5: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)  [390-rhythm-14-one-section.jpg]
+       fix: make each section exactly one screen or two, so a screen shows one section and no neighbour peeks
+  FAIL one-section     h2#hydra-intro-title  "Hydra"
+       the screen at scroll 1688px (stride 2) shows 385px of section 3 and the heading of section 3 whole and the content of 2 sections, over 24px each beside section 2: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)  [390-rhythm-15-one-section.jpg]
+       fix: make each section exactly one screen or two, so a screen shows one section and no neighbour peeks
+  FAIL one-section     footer.ritual-footer > div.ritual-footer-inner > div.ritual-footer-brand > p  "De corpo inteiro."
+       the screen at scroll 6458px (the top of section 8) shows 339px of section 8 and the heading of section 8 whole and the content of 2 sections, over 24px each beside section 7: a screen shows one section (another may peek 8px, 24px WARN) (and 6 more like it: scroll 4220px, scroll 5510px, scroll 5908px) (SR-4)  [390-rhythm-16-one-section.jpg]
+       fix: make each section exactly one screen or two, so a screen shows one section and no neighbour peeks
+  FAIL container-edges div#root  "Pular para o conteúdoBalanceHydraFresh e"
+       a <div> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (SR-6)  [390-rhythm-17-container-edges.jpg]
+       fix: build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing
+  FAIL container-edges main#conteudo > section.dona-hero.hero  "Dona de Mim · De corpo inteiro.Cuidado í"
+       the section needs exactly one in-flow child .wrap (it has 2 in-flow children, 0 .wrap) (SR-6)  [390-rhythm-18-container-edges.jpg]
+       fix: build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing
+  FAIL container-edges section#produtos  "LimparEspuma de limpeza íntimaBalanceCui"
+       the section needs exactly one in-flow child .wrap (it has 1 in-flow child, 0 .wrap) (and 6 more like it: "HidratarGel hidratante í", "Balance 150 ml + Hydra 1", "Em breve na sua rotinaFr") (SR-6)  [390-rhythm-19-container-edges.jpg]
+       fix: build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing
+  FAIL container-edges main#conteudo > section.dona-hero.hero > div.dona-ribbon  "Limpeza com BalanceHidratação com HydraC"
+       a box runs 0-390px, outside the container lines of section 1 at 20-370px: full width is for background layers and grounds only (SR-6)  [390-rhythm-20-container-edges.jpg]
+       fix: keep it inside the container lines (.wrap): full width is for background layers and grounds only
+  FAIL container-edges div.dona-hero-scene > div.dona-hero-content > p.hero-fact > span  "+"
+       1 text block starts on a left line at x 104, 84px from the container's left: text starts on the container's left, or on one split line (x 176, 207, 238) (SR-6)  [390-rhythm-21-container-edges.jpg]
+       fix: start the text on the container's left, or on the one split line every split shares
+  FAIL container-edges fieldset.ritual-quantity-options > label.ritual-quantity-option:nth-of-type(1) > span.ritual-option-copy > strong  "1 kit"
+       6 text blocks start on a left line at x 68, 48px from the container's left: text starts on the container's left, or on one split line (x 176, 207, 238) (also "1 Balance + 1 Hydra", "3 kits", "3 Balance + 3 Hydra") (and 3 more like it: x 63, x 53, x 42) (SR-6)  [390-rhythm-22-container-edges.jpg]
+       fix: start the text on the container's left, or on the one split line every split shares
+  FAIL container-edges section#rituais > div.ritual-offer-grid > div.ritual-buy-panel > p.ritual-launch-note  "Preços e compra serão disponibilizados n"
+       "Preços e compra serão disponibil" is set centred across 350px, over half the 350px container: text that wide is set left (SR-6)  [390-rhythm-23-container-edges.jpg]
+       fix: set the text left (text-align: start)
+  FAIL container-edges div.ritual-footer-inner > div.ritual-footer-brand > a > img  "Dona de Mim"
+       a <img> over half the container wide runs 20-270px, not on the container's lines at 20-370px (SR-6)  [390-rhythm-24-container-edges.jpg]
+       fix: run the picture or box from the container's left line to its right line, or put it in a row or a split
+  FAIL row-lines       main#conteudo > section.dona-hero.hero > div.dona-ribbon  "Limpeza com BalanceHidratação com HydraC"
+       a row of 2 items: its first item starts at 42px, the container's left line at 20px; its last item ends at 348px, the container's right line at 370px (2px either way) (SR-7)  [390-rhythm-25-row-lines.jpg]
+       fix: start the row's first item on the container's left line and end its last on the right line, every item one height
+  FAIL section-height  div#root > footer.ritual-footer  "De corpo inteiro.Siga as orientações da "
+       with every answer and tab open, the section's content does not fit it: its lowest content ends 319px below its top, past 291px (the section less 48px of bottom padding) (SR-2)  [390-rhythm-26-section-height.jpg]
+       fix: show answers and panels open and size the section for its open content, or make it two screens (.g2)
+  FAIL section-height  main#conteudo > section.ritual-care  "De corpo inteiro.O cuidado íntimo faz pa"
+       with every answer and tab open, the section starts at 5510px, 398px above the screen grid (7 x 844px): sections start on whole screens (SR-2)  [390-rhythm-27-section-height.jpg]
+       fix: size each section for its content with every answer and tab open, so the tops below stay on whole screens
+  FAIL section-height  section#hydra-ativos  "HidratarGel hidratante íntimoHydraHidrat"
+       with every answer and tab open, the section starts at 2147px, 385px above the screen grid (3 x 844px): sections start on whole screens (SR-2)  [390-rhythm-28-section-height.jpg]
+       fix: size each section for its content with every answer and tab open, so the tops below stay on whole screens
+  FAIL section-height  section#fresh  "Em breve na sua rotinaFreshDesodorante í"
+       with every answer and tab open, the section starts at 4746px, 318px above the screen grid (6 x 844px): sections start on whole screens (and 5 more like it: "Vamos conversarSuas dúvi", "De corpo inteiro.Siga as", "LimparEspuma de limpeza ") (SR-2)  [390-rhythm-29-section-height.jpg]
+       fix: size each section for its content with every answer and tab open, so the tops below stay on whole screens
+  FAIL section-height  section#duvidas  "Vamos conversarSuas dúvidas,com clareza."
+       with every answer and tab open the section is 1342px tall, not 865px: nothing in a section may change its height after load (SR-2)  [390-rhythm-30-section-height.jpg]
+       fix: show every answer and panel open from the start (no accordion, no tabs that resize), so nothing changes a section's height after load
+  FAIL section-height  div#root > footer.ritual-footer  "De corpo inteiro.Siga as orientações da "
+       with every answer and tab open the section is 339px tall, not 339px, and starts at 7440px, not 6963px: nothing in a section may change its height after load (SR-2)  [390-rhythm-31-section-height.jpg]
+       fix: show every answer and panel open from the start (no accordion, no tabs that resize), so nothing changes a section's height after load
+  FAIL section-height  div.ritual-faq-inner > div.ritual-faq-list > details:nth-of-type(2) > summary  "O que vem no Kit Balance + Hyd"
+       opening "O que vem no Kit Balance + Hyd" changes section#duvidas from 865 to 952px: nothing in a section may change its height after load (and 4 more like it: "Como usar os produtos?", "O Fresh já está disponív", "As compras já estão disp") (SR-2)  [390-rhythm-32-section-height.jpg]
+       fix: show every answer and panel open from the start (no accordion, no tabs that resize), so nothing changes a section's height after load
+
+first screen at 1280, 1152, 896  0 FAIL  0 WARN
+
+the page at 320x640, walked for what runs past the screen's edge  0 FAIL
+  WARN tap-size        [320] div#root > header.header > div.header-inner > a.brand
+       a 186x43px tap target: under the 44px a phone needs  [narrow-320-01-tap-size.jpg]
+       fix: make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box
+  WARN tap-size        [320] div.ritual-buy-panel > ul.ritual-offer-trust > li:nth-of-type(3) > a  "Atendimento"
+       a 85x28px tap target: under the 44px a phone needs  [narrow-320-02-tap-size.jpg]
+       fix: make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box
+
+checks
+  PASS assets                 PASS shader-lint            PASS gl-fallback            
+  PASS empty-visual           PASS hero-fill              PASS flush                  
+  PASS placeholder            PASS sample-label           PASS caption                
+  PASS credit-wall            WARN nav                    PASS nav-covers             
+  PASS spill                  PASS off-viewport           PASS fold-card              
+  PASS hover-spill            PASS overlap-text           PASS collide                
+  WARN tap-size               PASS row-gap                PASS cut-text               
+  PASS fold-cut               PASS marquee                PASS scroll-linked          
+  WARN scroll-reveal          PASS pinned                 PASS loop-pause             
+  PASS reduced-motion         PASS hidden-content         PASS webgl                  
+  FAIL no-visual              FAIL text-only              PASS card-visual            
+  PASS hidden-visual          PASS card-family            FAIL card-layout            
+  PASS nesting                PASS effect-repeat          PASS ui-fit                 
+  PASS ui-centre              PASS dark-ground            FAIL button-styles          
+  PASS button-shape           PASS same-action            PASS button-picture         
+  FAIL cta                    PASS pricing-tiers          PASS copy-headline          
+  PASS copy-fact              FAIL copy-headings          WARN copy-buttons           
+  WARN copy-actions           FAIL heading-scale          PASS stagger                
+  PASS top-stagger            FAIL off-grid               WARN col-edge               
+  PASS right-edge             PASS centre-axis            PASS tilt                   
+  PASS contrast               PASS text-contrast          WARN body-size              
+  PASS busy-ground            WARN section-gaps           PASS proximity              
+  WARN hole                   PASS links                  PASS forms                  
+  PASS photo-upscale          WARN photo-set              PASS photo-credit           
+  PASS nav-family             PASS nav-labels             WARN link-styles            
+  PASS heading-align          PASS label-centre           PASS fake-button            
+  PASS stranded-action        WARN orphan                 PASS unit-break             
+  PASS tab-wrap               PASS effects-fit            PASS fade-cut               
+  PASS photo-weight           PASS copy-length            PASS nav-current            
+  PASS progress-bar           PASS photo-repeat           PASS button-contrast        
+  PASS photo-print            WARN grounds                WARN split-align            
+  PASS fact-agree             PASS fold-action            PASS action-count           
+  WARN one-screen             PASS hover                  PASS hover-move             
+  FAIL product-shown          PASS same-object            PASS font-load              
+  PASS visual-caption         PASS visual-empty           PASS effect-kind            
+  PASS hero-enter             PASS moment-none            PASS street-number          
+  PASS postcode               PASS coordinates            PASS company-number         
+  PASS phone-number           FAIL hero-screen            FAIL section-height         
+  FAIL section-air            FAIL one-section            FAIL one-heading            
+  FAIL container-edges        FAIL row-lines              FAIL split-pair             
+  PASS motion-layer           PASS count-text             PASS loop-cycle             
+  PASS section-tile           WARN empty-area             PASS a11y-name              
+  PASS img-alt                PASS field-label            PASS heading-order          
+  PASS tabindex               PASS focus-ring             PASS focus-visible          
+  PASS focus-hidden           WARN skip-link              PASS menu-toggle            
+  PASS lang                   PASS page-meta              PASS share-meta             
+  PASS action-repeat          PASS map-link               PASS open-now               
+  PASS assumed                PASS run-on                 PASS form-fields            
+  PASS form-send              
+
+total  187 FAIL  57 WARN  (crops and report.json in C:\Users\auxil\AppData\Local\Temp\taste-skill-consistency\127.0.0.1-5193)

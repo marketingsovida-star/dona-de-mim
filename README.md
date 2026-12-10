@@ -15,7 +15,7 @@ Prévia local em `http://127.0.0.1:5193/`. O build gera a homepage, Balance, Hyd
 
 ## Conteúdo e identidade
 
-- Página inicial: banner com versão própria para celular, apresentações de Balance e Hydra, ingredientes, Kit Balance + Hydra, Fresh, informações da linha e dúvidas.
+- Página inicial: abertura com texto e fotografia separados, adaptados a cada tela, apresentações de Balance e Hydra, ingredientes, Kit Balance + Hydra, Fresh, informações da linha e dúvidas.
 - `/balance`: espuma de limpeza íntima de 150 ml; opções de 1, 3 e 5 frascos.
 - `/hydra`: gel hidratante íntimo de 120 g; opções de 1, 3 e 5 frascos.
 - Kit na homepage: 1, 3 e 5 kits, com dois produtos por kit.
@@ -26,7 +26,7 @@ MIV respeitado: Italiana e DM Sans, marfim `#F5EBDD`, ameixa `#64365E`, lilás `
 
 Rótulos atuais: Balance 150 ml e Hydra 120 g. Não são usados os campos antigos de dose/rendimento do cadastro para estimar duração de uso. A composição e as concentrações ficam em `src/data.ts` e em modais acessíveis, com fechamento por Escape e retorno de foco.
 
-As quatro ambientações de campanha foram geradas com `image_gen` a partir dos mockups enviados. As galerias preservam os mockups originais, repetidos em HTML para mostrar a quantidade exata de frascos; as imagens geradas não são usadas para inventar contagens. Ferramenta, prompts e arquivos em [docs/imagens-prompts.json](docs/imagens-prompts.json). O Fresh usa a imagem extraída do MIV, com a troca futura prevista. Não há fotografias de terceiros ou imagens temporárias do Drive.
+As ambientações de campanha foram geradas com `image_gen` a partir dos mockups enviados. As galerias preservam os mockups originais, repetidos em HTML para mostrar a quantidade exata de frascos; as imagens geradas não são usadas para inventar contagens. Ferramenta, prompts e arquivos em [docs/imagens-prompts.json](docs/imagens-prompts.json) e [docs/refinamento-imagens.json](docs/refinamento-imagens.json). O Fresh usa a imagem extraída do MIV, com a troca futura prevista. Não há fotografias de terceiros ou imagens temporárias do Drive.
 
 ## Ofertas
 
@@ -42,6 +42,6 @@ Testes de sucesso e falha são interceptados no navegador. Não foi enviado cham
 
 Repositório: [marketingsovida-star/dona-de-mim](https://github.com/marketingsovida-star/dona-de-mim).
 
-O workflow `.github/workflows/pages.yml` executa testes, build e publicação na branch `codex/site-dona-de-mim`, usando `VITE_BASE_PATH=/` e `SITE_ORIGIN=https://usedonademim.com.br`. O domínio `usedonademim.com.br` já está cadastrado no GitHub Pages. O site usa caminhos na raiz e metadados com o domínio próprio; a configuração DNS na Cloudflare e a validação final do certificado continuam pendentes. Nenhuma alteração na Cloudflare faz parte desta atualização.
+O workflow `.github/workflows/pages.yml` executa testes, build e publicação na branch `codex/site-dona-de-mim`, usando `VITE_BASE_PATH=/` e `SITE_ORIGIN=https://usedonademim.com.br`. O domínio `usedonademim.com.br` já está cadastrado no GitHub Pages. O site usa caminhos na raiz e metadados com o domínio próprio. Em 10/12/2026, o domínio respondeu com HTTPS e HTTP 200 por meio da Cloudflare. O GitHub ainda informa `https_enforced=false`; nenhuma alteração de DNS ou certificado faz parte deste refinamento.
 
 Ver [docs/plano.md](docs/plano.md) para as decisões de conteúdo e as pendências do Fresh. O relatório de validação registra separadamente os testes funcionais e os avisos do verificador genérico de design.

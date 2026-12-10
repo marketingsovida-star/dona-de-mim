@@ -1,0 +1,16 @@
+{
+  "tool": "image_gen (built-in)",
+  "date": "2026-12-10",
+  "assets": [
+    {
+      "file": "public/images/hero-refined.webp",
+      "source": "exec-a4d5cd87-ab73-4b60-bfea-163b4ea47513.png",
+      "prompt": "Use case: product-mockup / compositing. Create a new luxury beauty campaign photograph for Dona de Mim intimate care using the two exact supplied official packaging references. Identity is invariant: exactly one BALANCE foaming pump bottle with clear cap, 150 ml, and exactly one HYDRA pump bottle, 120 g. Preserve every logo, label detail, flower illustration, Portuguese lettering and proportions exactly. Landscape slightly portrait 4:5 canvas, high resolution. Full bottles standing close together, centered, BALANCE at left, HYDRA at right, both ENTIRELY in frame with generous 12% safety margin around all outer silhouettes and caps; bottles together occupy about 65% of canvas width and 75% height. Refined art direction: muted sage #A5B894 plaster wall, warm ivory travertine surface #F5EBDD, a folded cream linen edge at lower right, a single small pink rose at far lower left. Strong soft natural side light, beautiful believable leaf shadows on the wall, subtle sage/cream color harmony, tactile matte textures, front labels crisp and fully readable, realistic cosmetic editorial photography. No text space is needed: center the product pair and compose as a self-contained photograph; website copy will sit in a separate column outside this photo. No added text, no campaign typography, no captions, no badge, no extra products, no decorative frame, no cut bottles, no strange objects."
+    },
+    {
+      "file": "public/images/kit-refined.webp",
+      "source": "exec-1e29eb27-3b30-4c4e-85db-96894589c681.png",
+      "prompt": "Product-mockup / compositing. Make a premium 1:1 square campaign still life for the Brazilian beauty brand Dona de Mim. Inputs are exact identity references, preserve all typography, label artwork and bottle silhouettes. Exactly ONE BALANCE 150 ml foam bottle with clear cap and ONE HYDRA 120 g pump bottle. Both complete bottles side-by-side centered, BALANCE taller at left, HYDRA at right, labels facing straight to camera. Bottles fully visible with 10% breathing room at top and sides, occupying 76% image height. Setting: softly lit deep muted plum #64365E plaster wall behind an ivory #F5EBDD limestone ledge, a naturally folded ivory towel at the left edge, one small pink rosebud at right edge; subtle warm side daylight falls across the front labels, soft believable shadows. Rich but understated cosmetics editorial photography, impeccable materials and contact shadows, crisp real packaging. No dramatic theatrical lighting, no glow, no added text or graphics, no badges, no floating objects, no extra bottles."
+    }
+  ]
+}

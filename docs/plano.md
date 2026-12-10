@@ -1,14 +1,16 @@
 Produto físico · cuidado íntimo feminino.
 Modelo: estrutura e método do projeto Elunary, versão final de 9/12/2026. As decisões explícitas do usuário sobre o modelo prevalecem sobre o sorteio de novos layouts e paletas. Paleta e fontes são as oficiais do MIV Dona de Mim: marfim #F5EBDD, ameixa #64365E, lilás #CEB4DB, malva #AB94BE, sálvia #A5B894 e oliva #647043; Italiana + DM Sans. Hero fotográfico, hover discreto, momento picture-develops na galeria. Voz: direta, feminina, acolhedora; explicar a função e o conteúdo, sem promessas terapêuticas.
-hero: cuidado íntimo feminino, duas embalagens reais; banner desktop e composição mobile próprios.
+hero: cuidado íntimo feminino, duas embalagens reais; texto separado da foto em proporção 4:5, sem esticar ou cortar as embalagens.
 produtos: Balance, função limpeza, 150 ml, ingredientes do rótulo; ambientação própria.
 hydra-ativos: Hydra, função hidratação, 120 g, ingredientes do rótulo; ambientação própria.
 rituais: Kit Balance + Hydra, galeria com 1/3/5 kits e escolhas comerciais; embalagens oficiais em elementos HTML, sem alterar os rótulos.
 fresh: próximo lançamento em roll-on, imagem extraída do MIV, isolada em /images/fresh-miv.webp e dados em src/data.ts.
-care: informações verificáveis da linha.
+care: três informações verificáveis da linha, em lista aberta.
 duvidas: perguntas práticas, sem condições comerciais herdadas da referência.
 SAC: mesmo serviço central da Elunary, com identificador próprio dona-de-mim.
 
 Referências consultadas: MIV aprovado no Drive (1acBykpvpLyop9dbUcTGl1aib5lpSX4fQ); rótulos de impressão Balance/Hydra enviados em 9/12/2026; produtos no Murall, marca 908aaee0-d6c0-4e00-a6ba-0383a91e8703. As formulações correspondem; campos de volume/dose do cadastro têm divergências. As embalagens recentes prevalecem: 150 ml e 120 g. Não usar as doses do cadastro como rendimento publicitário.
 Fresh permanece em breve: rótulo em revisão, unidade de 70 ml/70 g divergente, mockup a substituir. Não publicar composição provisória nem liberar vendas do roll-on.
 Preços e checkouts: null até aprovação. O cadastro do Murall marca 0/3 aprovados para venda. Não transferir a garantia, frete grátis e parcelamento da Elunary sem confirmação para esta marca.
+
+Refinamento de 10/12/2026: abertura com campanha sálvia, logotipo oficial em disposição horizontal, capítulo Hydra em ameixa, composição em grade estática, kit com ambientação própria e seleção inicial de 1 kit, FAQ em duas colunas e rodapé mais limpo. O pedido de mais cuidado e presença visual orienta estas mudanças, mantendo o fluxo comercial e o atendimento do modelo anterior.

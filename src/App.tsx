@@ -22,7 +22,7 @@ import {
 function Meta({
   title = "Dona de Mim — De corpo inteiro.",
   description = "Balance e Hydra: limpeza e hidratação para o seu cuidado íntimo. Conheça a linha Dona de Mim.",
-  image = "/images/hero.webp",
+  image = "/images/hero-refined.webp",
 }: {
   title?: string;
   description?: string;
@@ -139,10 +139,10 @@ function Header() {
         <div className="header-inner">
           <Link to="/" className="brand" aria-label="Dona de Mim, início">
             <img
-              src={assetUrl("/brand/logo.svg")}
+              src={assetUrl("/brand/logo-horizontal.svg")}
               alt="Dona de Mim"
-              width="164"
-              height="64"
+              width="225"
+              height="48"
             />
           </Link>
           <nav className="desktop-nav" aria-label="Navegação principal">
@@ -182,10 +182,10 @@ function Footer() {
         <div className="ritual-footer-brand">
           <Link to="/" aria-label="Dona de Mim, início">
             <img
-              src={assetUrl("/brand/logo.svg")}
+              src={assetUrl("/brand/logo-horizontal.svg")}
               alt="Dona de Mim"
-              width="240"
-              height="100"
+              width="300"
+              height="64"
             />
           </Link>
           <p>De corpo inteiro.</p>
@@ -207,22 +207,13 @@ function Footer() {
 }
 function Hero() {
   return (
-    <section className="dona-hero hero" data-enter aria-labelledby="hero-title">
+    <section
+      className="dona-hero hero"
+      data-enter
+      data-product="Balance e Hydra"
+      aria-labelledby="hero-title"
+    >
       <div className="dona-hero-scene">
-        <picture>
-          <source
-            media="(max-width: 700px)"
-            srcSet={assetUrl("/images/hero-mobile.webp")}
-          />
-          <img
-            className="dona-hero-image"
-            src={assetUrl("/images/hero.webp")}
-            alt="Balance e Hydra sobre pedra natural, com rosas e linho"
-            width="1672"
-            height="941"
-            fetchPriority="high"
-          />
-        </picture>
         <div className="dona-hero-content">
           <p className="dona-eyebrow">Dona de Mim · De corpo inteiro.</p>
           <h1 id="hero-title">
@@ -231,35 +222,65 @@ function Hero() {
             no seu tempo.
           </h1>
           <p className="hero__lead">
-            Limpeza com <strong>Balance.</strong>
-            <br />
-            Hidratação com <strong>Hydra.</strong>
-            <br />
-            Dois cuidados para a sua rotina.
+            Balance para limpar. Hydra para hidratar.
+            <br />O cuidado que cabe na sua rotina.
           </p>
-          <Link to="/#rituais" className="ritual-action">
-            Conhecer o kit <ArrowUpRight size={19} />
-          </Link>
-          <p className="hero-fact">Balance 150 ml + Hydra 120 g</p>
+          <div className="hero-actions">
+            <Link to="/#rituais" className="ritual-action">
+              Conhecer o kit <ArrowUpRight size={18} />
+            </Link>
+            <a href="#produtos" className="hero-secondary">
+              Ver os produtos
+            </a>
+          </div>
+          <p className="hero-fact">
+            Balance 150 ml <span>+</span> Hydra 120 g
+          </p>
+          <div className="hero-signature" aria-hidden="true">
+            <img
+              src={assetUrl("/brand/symbol.svg")}
+              alt=""
+              width="48"
+              height="55"
+            />
+            <span>
+              A liberdade de cuidar
+              <br />
+              do que é seu.
+            </span>
+          </div>
+        </div>
+        <div className="dona-hero-visual">
+          <img
+            className="dona-hero-image"
+            src={assetUrl("/images/hero-refined.webp")}
+            srcSet={`${assetUrl("/images/hero-refined-640.webp")} 640w, ${assetUrl("/images/hero-refined.webp")} 1122w`}
+            sizes="(max-width: 760px) calc(100vw - 40px), 48vw"
+            alt="Balance e Hydra inteiros sobre pedra clara, com fundo sálvia e luz natural"
+            width="1122"
+            height="1402"
+            fetchPriority="high"
+          />
         </div>
       </div>
       <div className="dona-ribbon">
         <span>
           <Flower2 />
-          Cuidado íntimo feminino
+          Limpeza com Balance
         </span>
         <span>
           <Droplets />
-          Limpeza e hidratação
+          Hidratação com Hydra
         </span>
         <span>
           <Leaf />
-          No seu próprio ritmo
+          Cuidado no seu tempo
         </span>
       </div>
     </section>
   );
 }
+
 function Fresh() {
   return (
     <section id="fresh" className="fresh-section" aria-labelledby="fresh-title">
@@ -274,7 +295,7 @@ function Fresh() {
           />
         </div>
         <div className="fresh-copy">
-          <p className="dona-eyebrow">O próximo cuidado da linha</p>
+          <p className="dona-eyebrow">Em breve na sua rotina</p>
           <h2 id="fresh-title">{fresh.name}</h2>
           <p className="fresh-category">{fresh.category}</p>
           <p className="fresh-tagline">{fresh.title}</p>

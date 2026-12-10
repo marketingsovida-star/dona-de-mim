@@ -1,0 +1,11 @@
+
+== dist/index.html  (744 words)  0 FAIL, 0 WARN
+  INFO copy-rhythm          53 sentences, mean 10.2 words, spread 8.4, 11% of 4 words or fewer
+
+== dist/balance/index.html  (296 words)  0 FAIL, 0 WARN
+  INFO copy-rhythm          15 sentences, mean 14.3 words, spread 14.1, 7% of 4 words or fewer
+
+== dist/hydra/index.html  (288 words)  0 FAIL, 0 WARN
+  INFO copy-rhythm          16 sentences, mean 13.6 words, spread 13.6, 6% of 4 words or fewer
+
+== dist/sac/index.html  (133 words)  0 FAIL, 0 WARN
