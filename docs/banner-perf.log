@@ -1,0 +1,54 @@
+
+perf /127.0.0.1:5193/ @ 1440px
+  PASS  host CPU load (before/after)               13/19 %        
+  PASS  total transfer                             1132.7 KiB     html 6.9K  css 29.3K  js 102.5K  font 266.2K  img 719.5K  other 8.2K
+  PASS  requests                                   23             17 by load
+  PASS  images bytes                               719.5 KiB      10 files
+  PASS  largest image                              166.8 KiB      images/kit-refined.webp
+  PASS  JS parsed                                  311 KiB        5 files, 102.5K gz
+  PASS  CSS                                        29.3 KiB       3 files
+  PASS  font families                              2              Italiana, DM Sans
+  PASS  font files                                 2              266.2K
+  WARN  font bytes                                 266.2 KiB      
+  PASS  images without width+height                0              
+  WARN  below-fold images not lazy                 2              symbol.svg, logo-horizontal.svg
+  FAIL  oversized images (natural > 2.2x shown)    21             balance-official.webp 1254px for 119; hydra-official.webp 1254px for 119; balance-official.webp 1254px for 79
+  PASS  WebGL live at load                         0              
+  PASS  WebGL live at bottom                       0              
+  PASS  WebGL peak live                            0              0 contexts made in all
+  PASS  long tasks                                 0              runs 1, , max 0ms
+  PASS  blocking time                              0 ms           runs 1,  ms; at load 0ms
+  PASS  FCP (CPU, relative)                        300 ms         
+  PASS  LCP (CPU, relative)                        300 ms         img.dona-hero-image
+  PASS  layout shift                               0.000          at load 0.000
+  PASS  modules loaded, never mounted              0              
+  PASS  broken requests                            0              
+  PASS  page height                                6.5 screens    DOM 565 nodes
+
+perf /127.0.0.1:5193/ @ 390px
+  PASS  host CPU load (before/after)               13/19 %        
+  PASS  total transfer                             705.7 KiB      html 6.9K  css 29.3K  js 102.5K  font 266.2K  img 293.8K  other 6.9K
+  PASS  requests                                   21             15 by load
+  PASS  images bytes                               293.8 KiB      9 files
+  PASS  largest image                              74.3 KiB       images/hero-background-mobile.webp
+  PASS  JS parsed                                  311 KiB        5 files, 102.5K gz
+  PASS  CSS                                        29.3 KiB       3 files
+  PASS  font families                              2              Italiana, DM Sans
+  PASS  font files                                 2              266.2K
+  WARN  font bytes                                 266.2 KiB      
+  PASS  images without width+height                0              
+  WARN  below-fold images not lazy                 3              symbol.svg, symbol.svg, logo-horizontal.svg
+  FAIL  oversized images (natural > 2.2x shown)    10             balance-official.webp 1254px for 64; hydra-official.webp 1254px for 64; balance-official.webp 1254px for 52
+  PASS  WebGL live at load                         0              
+  PASS  WebGL live at bottom                       0              
+  PASS  WebGL peak live                            0              0 contexts made in all
+  PASS  long tasks                                 0              runs 1, , max 0ms
+  PASS  blocking time                              0 ms           runs 1,  ms; at load 0ms
+  PASS  FCP (CPU, relative)                        128 ms         
+  PASS  LCP (CPU, relative)                        128 ms         img.dona-hero-image
+  PASS  layout shift                               0.000          at load 0.000
+  PASS  modules loaded, never mounted              0              
+  PASS  broken requests                            0              
+  PASS  page height                                8.6 screens    DOM 565 nodes
+
+SUMMARY /127.0.0.1:5193/: 2 FAIL, 4 WARN  -> FAIL

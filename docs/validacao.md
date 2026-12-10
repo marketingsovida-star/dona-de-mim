@@ -1,37 +1,31 @@
-GATE: OPEN 37 (rounds used up)
+GATE: OPEN 33 (rounds used up)
 
-# Refinamento Dona de Mim — 10/12/2026
+# Correção do banner — Dona de Mim
 
-A abertura foi refeita com texto separado da fotografia, dois frascos completos e proporção fixa de 4:5. O layout ganhou uma apresentação Hydra em ameixa, composição em grade estática, ambientação própria para o kit, informações da marca em lista aberta, FAQ em duas colunas e logotipo oficial em disposição horizontal. O celular usa a mesma fotografia inteira, abaixo do texto. As embalagens e o MIV foram preservados.
+A orientação do usuário é uma fotografia preenchendo todo o fundo do banner, com as embalagens inteiras e o texto sobre a área livre da cena. O quadro lateral em arco foi removido. Foram criadas composições horizontal, tablet e celular em marfim, pedra clara, linho lilás e rosas, seguindo o MIV. A estrutura de ofertas, produtos e atendimento do refinamento anterior foi preservada.
 
-## Verificação funcional e visual
+## Enquadramento e funcionamento
 
-Build TypeScript/Vite e pré-renderização concluídos. Sete testes unitários passaram. As quatro páginas (início, Balance, Hydra e SAC) passaram em 320, 390, 768, 820, 1024 e 1440 px: 24 combinações sem overflow horizontal, imagens quebradas ou erros de execução/hidratação. Nove opções de quantidade conferidas em desktop e celular; avulsos mostram 1/3/5 frascos e kits 2/6/10. A seleção inicial é uma unidade ou um kit, com fotografia de ambientação. As miniaturas de quantidades usam os mockups oficiais em HTML.
+A fotografia ocupa toda a largura e altura da área do banner. O navegador escolhe uma das três composições; a altura da área evita cortes dos frascos em janelas estreitas ou muito largas. Não há borda ou máscara lateral. O texto usa a região livre da imagem, e o texto menor sobre a pedra recebeu uma cor mais escura para leitura.
 
-Galerias, abas por teclado, modais completos de composição, Escape e retorno de foco, menu móvel e FAQ passaram. O SAC foi exercitado com erro e sucesso interceptados: dados preservados após erro e identificação correta da marca. Zero chamados reais enviados. Evidência em [refinamento-funcional.json](refinamento-funcional.json).
+O teste no navegador conferiu 16 tamanhos, de 320 a 2560 px, incluindo os limites de troca das imagens: fundo cobrindo toda a largura, sem overflow, sem sobreposição do texto com os produtos e com as duas embalagens dentro da área visível. A análise usa limites conservadores das embalagens medidos nas imagens geradas e a transformação real de `object-fit: cover`. Evidência em [banner-background-check.json](banner-background-check.json).
 
-Capturas revisadas em 1440, 1024, 820, 768 e 390 px; páginas de produto e atendimento também conferidas. O contraste do pequeno sinal de soma do banner e um deslocamento lateral na composição móvel foram corrigidos. A fotografia agora mantém proporção constante em vez de preencher um quadro esticado.
+As quatro páginas também passaram em 24 combinações de largura/página, sem imagens quebradas nem erros de execução/hidratação. Galerias, quantidades, composição, teclado, menu, FAQ e SAC interceptado passaram: [banner-functional.json](banner-functional.json). Zero chamados reais enviados. Build e pré-renderização concluídos. O texto comercial não mudou; copy-lint da inicial: zero FAIL e zero WARN.
 
-## Texto, identidade e fontes
+## Arquivos e identidade
 
-Voz: direta, feminina e acolhedora, descrevendo função, conteúdo e composição. Copy-lint das quatro páginas: zero FAIL e zero WARN, em [refinamento-copy.log](refinamento-copy.log). Não foram criados depoimentos, resultados clínicos, preços, condições promocionais, endereço ou números de rendimento.
+Ferramenta de imagens: image_gen nativo. Os mockups oficiais Balance 150 ml e Hydra 120 g foram usados como referências de identidade. Arquivos finais: `public/images/hero-background-desktop.webp`, `public/images/hero-background-tablet.webp` e `public/images/hero-background-mobile.webp`. Os prompts completos e arquivos originais estão identificados em [banner-fundo-prompts.json](banner-fundo-prompts.json). Arquivos originais gerados foram preservados.
 
-Produto físico, cuidado íntimo feminino. O modelo comercial da Elunary foi mantido; o pedido de refinamento orientou a nova composição visual. A identidade do cliente substitui o sorteio da skill: Italiana + DM Sans e marfim, ameixa, lilás, malva, sálvia e oliva do MIV. Hero fotográfico, sem WebGL; entrada única, respostas discretas ao ponteiro e momento picture-develops na galeria, com movimento reduzido respeitado.
+Tipo: produto físico, cuidado íntimo feminino. A identidade oficial substitui o sorteio genérico da skill: Italiana e DM Sans; marfim, ameixa, lilás, malva, sálvia e oliva. Hero fotográfico de fundo conforme pedido explícito. Entrada única e movimento reduzido permanecem. Sem WebGL, imagem de terceiros, depoimento fictício ou fato comercial presumido. Voz direta, feminina e acolhedora. Nenhum nome novo foi criado. Não há contatos fictícios públicos; os exemplos de testes ficam em respostas interceptadas.
 
-Os dois novos cenários foram gerados com image_gen a partir das embalagens oficiais. Prompts, fontes e arquivos em [refinamento-imagens.json](refinamento-imagens.json). Não há fotografia de terceiros nem marca inventada. Nenhum nome novo foi criado; não se aplica busca de nome de marca. Não há contato fictício público. Os endereços de exemplo usados nos testes ficam apenas nos testes interceptados.
+## Verificadores e limites
 
-## Achados abertos dos verificadores
+O resultado do gate e todos os achados abertos estão em [banner-gate.log](banner-gate.log). Nenhuma waiver foi cadastrada e nenhum arquivo da skill foi alterado. Os achados genéricos remanescentes incluem a classe de template `.wrap`, alturas exatas de tela em todo o site, hierarquia de tamanhos dos títulos, colunas centradas/espelhadas, linhas divisórias, variações de botão e miniaturas repetidas. O verificador não considera os ingredientes como títulos descritivos nem os ícones da marca/FAQ como visuais suficientes. Isso não equivale a PASS. A verificação funcional e o teste específico de enquadramento são relatados separadamente.
 
-O gate não foi aprovado. Após três rodadas, ficaram 37 achados abertos; nenhuma waiver foi cadastrada e nenhum arquivo da skill foi editado. Todos estão em [refinamento-gate.log](refinamento-gate.log). O verificador completo registrou 187 FAIL e 57 WARN somados entre as larguras, com repetições, em [refinamento-consistency.log](refinamento-consistency.log).
+Performance em [banner-perf.log](banner-perf.log): imagens de 720 KiB no desktop e 294 KiB no celular; zero requisições quebradas e layout shift 0.000. LCP relativo de 300 ms e 128 ms em uma execução por largura, sem simulação de rede móvel. Continuam dois FAIL pelo tamanho natural dos mockups oficiais usados em miniaturas e quatro WARN por fontes TTF e símbolos/logotipo abaixo da dobra sem lazy loading. As imagens novas do banner têm 144, 131 e 74 KiB. A medição precede o último ajuste de espaço da faixa inferior; os arquivos de imagem são os mesmos.
 
-Os achados incluem seções e rodapé sem altura exata de tela, ausência da classe de template `.wrap`, fotografia do hero abaixo de 80% da largura, colunas espelhadas e centradas verticalmente, variação de tamanho entre títulos, linhas divisórias, repetição de miniaturas, botão desabilitado/contraste e fechamento sem botão primário. O checker não reconhece os nomes dos ingredientes como títulos descritivos e considera insuficientes os ícones e o símbolo nas informações da marca/FAQ. Esses resultados continuam abertos; a conferência funcional e visual não os transforma em PASS.
+As capturas e testes não constituem uma auditoria completa de acessibilidade. O relatório do primeiro refinamento foi preservado em [validacao-2026-12-10-primeiro-refinamento.md](validacao-2026-12-10-primeiro-refinamento.md).
 
-O modo textual do checker de layout falhou ao imprimir `r.sections`, após retornar medidas indefinidas em uma página sem `.wrap`. O [relatório JSON de layout](refinamento-layout.json) preserva a resposta das cinco larguras: sem overflow, com o achado `container` por falta de `.wrap`. Não equivale a uma auditoria completa de acessibilidade.
+## Publicação
 
-Performance: [refinamento-perf.log](refinamento-perf.log). Imagens: 733 KiB no desktop e 273 KiB no celular; maior arquivo 167 KiB. Zero requisições quebradas e layout shift 0.000. LCP relativo em CPU: 192 ms e 160 ms, mediana de três execuções; não simula conexão móvel real. Permanecem dois FAIL por mockups originais de 1254 px usados em miniaturas menores, reaproveitados do cache, e quatro WARN por fontes TTF de 266 KiB e símbolos/logotipo abaixo da dobra sem lazy loading.
-
-## Publicação e limites
-
-Domínio real: usedonademim.com.br. Na conferência de 10/12/2026, respondeu HTTPS com HTTP 200 por meio da Cloudflare. Nenhuma alteração de DNS foi feita. O GitHub ainda informa `https_enforced=false`.
-
-Preços e checkouts continuam aguardando aprovação. Fresh permanece em breve com o mockup do MIV, substituível em `public/images/fresh-miv.webp`; não são publicados peso, composição ou modo de uso provisórios. Nenhum outro material do cliente é necessário para este refinamento. O relatório anterior foi preservado em [validacao-2026-12-09.md](validacao-2026-12-09.md).
+Domínio: usedonademim.com.br, com HTTPS. Nenhuma alteração na Cloudflare. Preços e checkouts seguem aguardando aprovação; Fresh continua em breve com mockup do MIV substituível, sem peso ou fórmula provisórios publicados.

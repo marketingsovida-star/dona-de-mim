@@ -1,0 +1,326 @@
+{
+  "errors": [],
+  "failures": [],
+  "rows": [
+    {
+      "width": 320,
+      "scrollWidth": 320,
+      "variant": "mobile",
+      "fullWidth": true,
+      "wholeProducts": true,
+      "collisions": [],
+      "bottles": {
+        "left": 49.27231807951988,
+        "top": 436.98,
+        "right": 282.26181545386345,
+        "bottom": 785.48
+      },
+      "frame": {
+        "left": 0,
+        "right": 320,
+        "top": 77,
+        "bottom": 897
+      }
+    },
+    {
+      "width": 360,
+      "scrollWidth": 360,
+      "variant": "mobile",
+      "fullWidth": true,
+      "wholeProducts": true,
+      "collisions": [],
+      "bottles": {
+        "left": 69.27231807951988,
+        "top": 436.98,
+        "right": 302.26181545386345,
+        "bottom": 785.48
+      },
+      "frame": {
+        "left": 0,
+        "right": 360,
+        "top": 77,
+        "bottom": 897
+      }
+    },
+    {
+      "width": 390,
+      "scrollWidth": 390,
+      "variant": "mobile",
+      "fullWidth": true,
+      "wholeProducts": true,
+      "collisions": [],
+      "bottles": {
+        "left": 84.27231807951988,
+        "top": 436.98,
+        "right": 317.26181545386345,
+        "bottom": 785.48
+      },
+      "frame": {
+        "left": 0,
+        "right": 390,
+        "top": 77,
+        "bottom": 897
+      }
+    },
+    {
+      "width": 430,
+      "scrollWidth": 430,
+      "variant": "mobile",
+      "fullWidth": true,
+      "wholeProducts": true,
+      "collisions": [],
+      "bottles": {
+        "left": 104.27231807951988,
+        "top": 436.98,
+        "right": 337.26181545386345,
+        "bottom": 785.48
+      },
+      "frame": {
+        "left": 0,
+        "right": 430,
+        "top": 77,
+        "bottom": 897
+      }
+    },
+    {
+      "width": 600,
+      "scrollWidth": 600,
+      "variant": "mobile",
+      "fullWidth": true,
+      "wholeProducts": true,
+      "collisions": [],
+      "bottles": {
+        "left": 156,
+        "top": 521.9495999999999,
+        "right": 459,
+        "bottom": 975.1696
+      },
+      "frame": {
+        "left": 0,
+        "right": 600,
+        "top": 77,
+        "bottom": 1097
+      }
+    },
+    {
+      "width": 601,
+      "scrollWidth": 601,
+      "variant": "tablet",
+      "fullWidth": true,
+      "wholeProducts": true,
+      "collisions": [],
+      "bottles": {
+        "left": 162.21069900142652,
+        "top": 462.20000000000005,
+        "right": 448.15263908701854,
+        "bottom": 881.6
+      },
+      "frame": {
+        "left": 0,
+        "right": 601,
+        "top": 77,
+        "bottom": 977
+      }
+    },
+    {
+      "width": 760,
+      "scrollWidth": 760,
+      "variant": "tablet",
+      "fullWidth": true,
+      "wholeProducts": true,
+      "collisions": [],
+      "bottles": {
+        "left": 234.08,
+        "top": 458.624385026738,
+        "right": 535.8,
+        "bottom": 901.1665597147951
+      },
+      "frame": {
+        "left": 0,
+        "right": 760,
+        "top": 77,
+        "bottom": 977
+      }
+    },
+    {
+      "width": 768,
+      "scrollWidth": 768,
+      "variant": "tablet",
+      "fullWidth": true,
+      "wholeProducts": true,
+      "collisions": [],
+      "bottles": {
+        "left": 236.544,
+        "top": 461.90464171122994,
+        "right": 541.4399999999999,
+        "bottom": 909.1051550802138
+      },
+      "frame": {
+        "left": 0,
+        "right": 768,
+        "top": 81,
+        "bottom": 981
+      }
+    },
+    {
+      "width": 820,
+      "scrollWidth": 820,
+      "variant": "tablet",
+      "fullWidth": true,
+      "wholeProducts": true,
+      "collisions": [],
+      "bottles": {
+        "left": 252.56,
+        "top": 478.7263101604278,
+        "right": 578.1,
+        "bottom": 956.2060249554366
+      },
+      "frame": {
+        "left": 0,
+        "right": 820,
+        "top": 81,
+        "bottom": 1024
+      }
+    },
+    {
+      "width": 999,
+      "scrollWidth": 999,
+      "variant": "tablet",
+      "fullWidth": true,
+      "wholeProducts": true,
+      "collisions": [],
+      "bottles": {
+        "left": 307.692,
+        "top": 573.5439284759359,
+        "right": 704.295,
+        "bottom": 1155.2539712566845
+      },
+      "frame": {
+        "left": 0,
+        "right": 999,
+        "top": 89,
+        "bottom": 1237.84375
+      }
+    },
+    {
+      "width": 1000,
+      "scrollWidth": 1000,
+      "variant": "desktop",
+      "fullWidth": true,
+      "wholeProducts": true,
+      "collisions": [],
+      "bottles": {
+        "left": 594.7199999999999,
+        "top": 160.68,
+        "right": 926.24,
+        "bottom": 661.8
+      },
+      "frame": {
+        "left": 0,
+        "right": 1000,
+        "top": 89,
+        "bottom": 729
+      }
+    },
+    {
+      "width": 1024,
+      "scrollWidth": 1024,
+      "variant": "desktop",
+      "fullWidth": true,
+      "wholeProducts": true,
+      "collisions": [],
+      "bottles": {
+        "left": 601.392,
+        "top": 156.64800000000002,
+        "right": 914.264,
+        "bottom": 629.58
+      },
+      "frame": {
+        "left": 0,
+        "right": 1024,
+        "top": 89,
+        "bottom": 693
+      }
+    },
+    {
+      "width": 1366,
+      "scrollWidth": 1366,
+      "variant": "desktop",
+      "fullWidth": true,
+      "wholeProducts": true,
+      "collisions": [],
+      "bottles": {
+        "left": 784.084,
+        "top": 125.99600000000001,
+        "right": 1137.878,
+        "bottom": 660.785
+      },
+      "frame": {
+        "left": 0,
+        "right": 1366,
+        "top": 89,
+        "bottom": 693
+      }
+    },
+    {
+      "width": 1440,
+      "scrollWidth": 1440,
+      "variant": "desktop",
+      "fullWidth": true,
+      "wholeProducts": true,
+      "collisions": [],
+      "bottles": {
+        "left": 828.9279999999999,
+        "top": 171.43200000000002,
+        "right": 1210.176,
+        "bottom": 747.72
+      },
+      "frame": {
+        "left": 0,
+        "right": 1440,
+        "top": 89,
+        "bottom": 825
+      }
+    },
+    {
+      "width": 1920,
+      "scrollWidth": 1920,
+      "variant": "desktop",
+      "fullWidth": true,
+      "wholeProducts": true,
+      "collisions": [],
+      "bottles": {
+        "left": 1102.08,
+        "top": 166.52,
+        "right": 1599.36,
+        "bottom": 918.1999999999999
+      },
+      "frame": {
+        "left": 0,
+        "right": 1920,
+        "top": 89,
+        "bottom": 989
+      }
+    },
+    {
+      "width": 2560,
+      "scrollWidth": 2560,
+      "variant": "desktop",
+      "fullWidth": true,
+      "wholeProducts": true,
+      "collisions": [],
+      "bottles": {
+        "left": 1469.4399999999998,
+        "top": 149.156875,
+        "right": 2132.48,
+        "bottom": 1151.396875
+      },
+      "frame": {
+        "left": 0,
+        "right": 2560,
+        "top": 89,
+        "bottom": 1202.59375
+      }
+    }
+  ]
+}

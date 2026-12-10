@@ -196,23 +196,11 @@ section[id] {
   background: transparent;
   color: #647043;
 }
-/* Hero: copy and photograph have independent space; neither is cropped into the other. */
+/* Hero: continuous full-width photograph with responsive art direction. */
 .dona-hero {
   background: #f5ebdd;
 }
-.dona-hero-scene {
-  width: var(--page);
-  margin: auto;
-  display: grid;
-  grid-template-columns: 1.05fr 1fr;
-  align-items: center;
-  gap: 68px;
-  height: calc(100svh - 140px);
-  min-height: 570px;
-  max-height: 810px;
-  padding: 32px 0;
-  overflow: visible;
-}
+
 .dona-hero-content {
   height: auto;
   width: 100%;
@@ -273,7 +261,7 @@ section[id] {
   display: flex;
   align-items: center;
   gap: 14px;
-  color: #6a4b61;
+  color: #48233f;
 }
 .hero-signature img {
   width: 35px;
@@ -282,29 +270,11 @@ section[id] {
 .hero-signature span {
   font: 400 13px/1.55 var(--sans);
 }
-.dona-hero-visual {
-  height: auto;
-  aspect-ratio: 4 / 5;
-  min-width: 0;
-  width: min(100%, calc((100svh - 204px) * 0.8));
-  max-width: 540px;
-  justify-self: end;
-  border-radius: 260px 260px 4px 4px;
-  overflow: hidden;
-  position: relative;
-  background: #c5cfb8;
-}
-.dona-hero-image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 50%;
-  display: block;
-}
+
 .dona-ribbon {
   background: #64365e;
   color: #f5ebdd;
-  min-height: 52px;
+  min-height: 76px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1212,13 +1182,6 @@ section[id] {
   min-height: 60vh;
 }
 @media (min-width: 1600px) {
-  .dona-hero-scene {
-    gap: 110px;
-  }
-  .dona-hero-visual {
-    max-height: 750px;
-    max-width: 600px;
-  }
   .dona-hero h1 {
     font-size: 88px;
   }
@@ -1233,9 +1196,7 @@ section[id] {
   .brand img {
     width: 200px;
   }
-  .dona-hero-scene {
-    gap: 35px;
-  }
+
   .dona-hero h1 {
     font-size: 64px;
   }
@@ -1295,12 +1256,7 @@ section[id] {
     top: 80px;
     min-height: calc(100svh - 80px);
   }
-  .dona-hero-scene {
-    min-height: 610px;
-    height: calc(100svh - 132px);
-    max-height: none;
-    gap: 28px;
-  }
+
   .dona-hero h1 {
     font-size: 57px;
   }
@@ -1391,15 +1347,7 @@ section[id] {
     min-height: calc(100svh - 76px);
     padding: 20px;
   }
-  .dona-hero-scene {
-    display: flex;
-    flex-direction: column;
-    height: auto;
-    max-height: none;
-    min-height: 0;
-    gap: 30px;
-    padding: 34px 0 30px;
-  }
+
   .dona-hero-content {
     padding: 0;
   }
@@ -1442,20 +1390,7 @@ section[id] {
   .hero-signature {
     display: none;
   }
-  .dona-hero-visual {
-    height: auto;
-    aspect-ratio: 4/5;
-    width: min(100%, 390px);
-    max-width: none;
-    max-height: none;
-    align-self: center;
-    border-radius: 200px 200px 3px 3px;
-  }
-  .dona-hero-image {
-    height: 100%;
-    width: 100%;
-    object-fit: cover;
-  }
+
   .dona-ribbon {
     gap: 14px;
     justify-content: space-around;
@@ -1963,5 +1898,107 @@ section[id] {
   }
   .ritual-intro-product:hover img {
     transform: none;
+  }
+}
+
+/* Full-bleed hero: image fills the complete stage, copy sits over its calm wall. */
+.dona-hero-scene {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  margin: 0;
+  height: min(calc(100svh - 164px), 64vw);
+  min-height: max(580px, 43.5vw);
+  max-height: 900px;
+  display: grid;
+  align-items: center;
+  padding: 56px 0;
+  overflow: hidden;
+}
+.dona-hero-background {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  display: block;
+}
+.dona-hero-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.dona-hero-inner {
+  width: var(--page);
+  margin-inline: auto;
+}
+.dona-hero-content {
+  width: 48%;
+  max-width: 650px;
+}
+@media (min-width: 2000px) {
+  .dona-hero-scene {
+    max-height: none;
+    height: 43.5vw;
+  }
+}
+@media (min-width: 601px) and (max-width: 999px) {
+  .dona-hero-scene {
+    display: block;
+    height: max(900px, 115vw);
+    min-height: 0;
+    max-height: none;
+    padding: 42px 0;
+  }
+  .dona-hero-content {
+    width: 100%;
+    max-width: 650px;
+  }
+  .dona-hero h1 {
+    font-size: clamp(52px, 7vw, 64px);
+    line-height: 1.04;
+  }
+  .dona-hero .dona-eyebrow {
+    font-size: 10px;
+    margin-bottom: 18px;
+  }
+  .dona-hero .hero__lead {
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 18px 0 22px;
+  }
+  .dona-hero .hero-actions > .ritual-action {
+    min-height: 50px;
+    font-size: 13px;
+    padding: 13px 20px;
+  }
+  .dona-hero .hero-fact {
+    font-size: 10px;
+    margin-top: 13px;
+  }
+  .dona-hero .hero-signature {
+    display: none;
+  }
+}
+@media (max-width: 600px) {
+  .dona-hero-scene {
+    display: block;
+    height: max(820px, 170vw);
+    min-height: 0;
+    max-height: none;
+    padding: 34px 0;
+  }
+  .dona-hero-content {
+    width: 100%;
+    max-width: none;
+  }
+  .dona-hero h1 {
+    font-size: clamp(44px, 11.7vw, 52px);
+    line-height: 1.05;
+  }
+  .dona-hero .hero__lead {
+    font-size: 13.5px;
+    line-height: 1.7;
+    margin: 18px 0 22px;
   }
 }

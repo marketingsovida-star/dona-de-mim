@@ -15,7 +15,7 @@ Prévia local em `http://127.0.0.1:5193/`. O build gera a homepage, Balance, Hyd
 
 ## Conteúdo e identidade
 
-- Página inicial: abertura com texto e fotografia separados, adaptados a cada tela, apresentações de Balance e Hydra, ingredientes, Kit Balance + Hydra, Fresh, informações da linha e dúvidas.
+- Página inicial: banner com fotografia de fundo em toda a largura e versões próprias para computador, tablet e celular, apresentações de Balance e Hydra, ingredientes, Kit Balance + Hydra, Fresh, informações da linha e dúvidas.
 - `/balance`: espuma de limpeza íntima de 150 ml; opções de 1, 3 e 5 frascos.
 - `/hydra`: gel hidratante íntimo de 120 g; opções de 1, 3 e 5 frascos.
 - Kit na homepage: 1, 3 e 5 kits, com dois produtos por kit.
@@ -26,7 +26,7 @@ MIV respeitado: Italiana e DM Sans, marfim `#F5EBDD`, ameixa `#64365E`, lilás `
 
 Rótulos atuais: Balance 150 ml e Hydra 120 g. Não são usados os campos antigos de dose/rendimento do cadastro para estimar duração de uso. A composição e as concentrações ficam em `src/data.ts` e em modais acessíveis, com fechamento por Escape e retorno de foco.
 
-As ambientações de campanha foram geradas com `image_gen` a partir dos mockups enviados. As galerias preservam os mockups originais, repetidos em HTML para mostrar a quantidade exata de frascos; as imagens geradas não são usadas para inventar contagens. Ferramenta, prompts e arquivos em [docs/imagens-prompts.json](docs/imagens-prompts.json) e [docs/refinamento-imagens.json](docs/refinamento-imagens.json). O Fresh usa a imagem extraída do MIV, com a troca futura prevista. Não há fotografias de terceiros ou imagens temporárias do Drive.
+As ambientações de campanha foram geradas com `image_gen` a partir dos mockups enviados. As galerias preservam os mockups originais, repetidos em HTML para mostrar a quantidade exata de frascos; as imagens geradas não são usadas para inventar contagens. Ferramenta, prompts e arquivos em [docs/imagens-prompts.json](docs/imagens-prompts.json) e [docs/refinamento-imagens.json](docs/refinamento-imagens.json). O banner de fundo usa os arquivos e prompts de [docs/banner-fundo-prompts.json](docs/banner-fundo-prompts.json). O Fresh usa a imagem extraída do MIV, com a troca futura prevista. Não há fotografias de terceiros ou imagens temporárias do Drive.
 
 ## Ofertas
 

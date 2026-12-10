@@ -22,7 +22,7 @@ import {
 function Meta({
   title = "Dona de Mim — De corpo inteiro.",
   description = "Balance e Hydra: limpeza e hidratação para o seu cuidado íntimo. Conheça a linha Dona de Mim.",
-  image = "/images/hero-refined.webp",
+  image = "/images/hero-background-desktop.webp",
 }: {
   title?: string;
   description?: string;
@@ -214,53 +214,61 @@ function Hero() {
       aria-labelledby="hero-title"
     >
       <div className="dona-hero-scene">
-        <div className="dona-hero-content">
-          <p className="dona-eyebrow">Dona de Mim · De corpo inteiro.</p>
-          <h1 id="hero-title">
-            Cuidado íntimo,
-            <br />
-            no seu tempo.
-          </h1>
-          <p className="hero__lead">
-            Balance para limpar. Hydra para hidratar.
-            <br />O cuidado que cabe na sua rotina.
-          </p>
-          <div className="hero-actions">
-            <Link to="/#rituais" className="ritual-action">
-              Conhecer o kit <ArrowUpRight size={18} />
-            </Link>
-            <a href="#produtos" className="hero-secondary">
-              Ver os produtos
-            </a>
-          </div>
-          <p className="hero-fact">
-            Balance 150 ml <span>+</span> Hydra 120 g
-          </p>
-          <div className="hero-signature" aria-hidden="true">
-            <img
-              src={assetUrl("/brand/symbol.svg")}
-              alt=""
-              width="48"
-              height="55"
-            />
-            <span>
-              A liberdade de cuidar
-              <br />
-              do que é seu.
-            </span>
-          </div>
-        </div>
-        <div className="dona-hero-visual">
+        <picture className="dona-hero-background">
+          <source
+            media="(max-width: 600px)"
+            srcSet={assetUrl("/images/hero-background-mobile.webp")}
+          />
+          <source
+            media="(max-width: 999px)"
+            srcSet={assetUrl("/images/hero-background-tablet.webp")}
+          />
           <img
             className="dona-hero-image"
-            src={assetUrl("/images/hero-refined.webp")}
-            srcSet={`${assetUrl("/images/hero-refined-640.webp")} 640w, ${assetUrl("/images/hero-refined.webp")} 1122w`}
-            sizes="(max-width: 760px) calc(100vw - 40px), 48vw"
-            alt="Balance e Hydra inteiros sobre pedra clara, com fundo sálvia e luz natural"
-            width="1122"
-            height="1402"
+            src={assetUrl("/images/hero-background-desktop.webp")}
+            alt="Balance e Hydra sobre pedra clara, com rosas e linho lilás"
+            width="1774"
+            height="887"
             fetchPriority="high"
           />
+        </picture>
+        <div className="dona-hero-inner">
+          <div className="dona-hero-content">
+            <p className="dona-eyebrow">Dona de Mim · De corpo inteiro.</p>
+            <h1 id="hero-title">
+              Cuidado íntimo,
+              <br />
+              no seu tempo.
+            </h1>
+            <p className="hero__lead">
+              Balance para limpar. Hydra para hidratar.
+              <br />O cuidado que cabe na sua rotina.
+            </p>
+            <div className="hero-actions">
+              <Link to="/#rituais" className="ritual-action">
+                Conhecer o kit <ArrowUpRight size={18} />
+              </Link>
+              <a href="#produtos" className="hero-secondary">
+                Ver os produtos
+              </a>
+            </div>
+            <p className="hero-fact">
+              Balance 150 ml <span>+</span> Hydra 120 g
+            </p>
+            <div className="hero-signature" aria-hidden="true">
+              <img
+                src={assetUrl("/brand/symbol.svg")}
+                alt=""
+                width="48"
+                height="55"
+              />
+              <span>
+                A liberdade de cuidar
+                <br />
+                do que é seu.
+              </span>
+            </div>
+          </div>
         </div>
       </div>
       <div className="dona-ribbon">
