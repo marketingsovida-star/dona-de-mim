@@ -95,11 +95,11 @@ const icons: Record<string, LucideIcon> = {
   "Óleo de lavanda": Flower2,
 };
 
-const cutout = (id: SingleProductId) => `/images/${id}-cut-2.webp`;
+const cutout = (id: SingleProductId) => `/images/${id}-cut-3.webp`;
 const cutSize = {
-  balance: [320, 1105],
-  hydra: [322, 961],
-  fresh: [574, 1315],
+  balance: [320, 1104],
+  hydra: [322, 959],
+  fresh: [583, 1314],
 } as const;
 /** Ingredientes com concentração declarada no rótulo. */
 const actives = (id: SingleProductId) =>
