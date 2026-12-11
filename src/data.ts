@@ -15,6 +15,7 @@ export type Product = {
   dose?: string;
   size: string;
   preparation: string;
+  compositionNote?: string;
   ingredients: [string, string][];
 };
 export const products: Record<ProductId, Product> = {
@@ -72,6 +73,32 @@ export const products: Record<ProductId, Product> = {
       ["Gel creme hidratante íntimo q.s.p.", "120 g"],
     ],
   },
+  fresh: {
+    id: "fresh",
+    name: "Fresh",
+    moment: "Desodorante íntimo em roll-on",
+    title: "Frescor em um gesto prático que acompanha o seu ritmo.",
+    description:
+      "O cuidado íntimo em uma aplicação roll-on. Com Hexatrate, betaína, pantenol, Matte Sense e óleo de lavanda. Frasco de 70 ml.",
+    image: "/images/fresh-campaign.webp",
+    imageAlt: "Fresh sobre pedra clara, com rosas e fundo sálvia",
+    imageWidth: 1120,
+    imageHeight: 1120,
+    packshot: "/images/fresh-official-20261211.webp",
+    size: "70 ml",
+    preparation:
+      "Aplicar nas áreas pelo menos duas vezes ao dia, ou conforme orientação profissional.",
+    ingredients: [
+      ["Hexatrate", "6,5%"],
+      ["Betaína", "0,2%"],
+      ["Pantenol", "0,1%"],
+      ["Matte Sense", "0,1%"],
+      ["Óleo de lavanda", "0,1%"],
+      ["Base roll-on íntimo q.s.p.", "70 g"],
+    ],
+    compositionNote:
+      "O rótulo apresenta o produto com 70 ml e indica a base da composição como q.s.p. 70 g. As informações acima reproduzem essas indicações.",
+  },
   kit: {
     id: "kit",
     name: "Kit Balance + Hydra",
@@ -88,15 +115,5 @@ export const products: Record<ProductId, Product> = {
       "Siga o modo de uso de cada embalagem e a orientação profissional.",
     ingredients: [],
   },
-};
-export const fresh = {
-  name: "Fresh",
-  category: "Desodorante íntimo em roll-on",
-  image: "/images/fresh-official-20261211.webp",
-  size: "70 ml",
-  title: "Frescor no seu próprio ritmo.",
-  description:
-    "Um gesto prático para acompanhar a sua rotina. O próximo cuidado da linha Dona de Mim.",
-  status: "Em breve",
 };
 export const faqs: string[][] = [];

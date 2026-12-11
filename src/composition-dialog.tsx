@@ -1,8 +1,9 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { X } from "lucide-react";
+import type { SingleProductId } from "./commerce";
 import { products } from "./data";
 
-export type FormulaId = "balance" | "hydra";
+export type FormulaId = SingleProductId;
 
 export function CompositionButton({ id }: { id: FormulaId }) {
   const [open, setOpen] = useState(false);
@@ -105,6 +106,9 @@ export function CompositionButton({ id }: { id: FormulaId }) {
               ))}
             </tbody>
           </table>
+          {product.compositionNote && (
+            <p className="composition-note">{product.compositionNote}</p>
+          )}
           <div className="composition-use">
             <h3>Modo de uso</h3>
             <p>{product.preparation}</p>

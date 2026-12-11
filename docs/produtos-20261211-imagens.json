@@ -1,0 +1,11 @@
+{
+  "source": "Mockup Fresh.png fornecido pelo cliente; rótulo Dona de mim Fresh - 5x5.3.pdf, duas páginas.",
+  "generatedOriginal": "C:/Users/auxil/.codex/generated_images/01a25af0-d93c-70c1-be96-f8a27a9c17f1/exec-64bd0f97-e204-4ce2-878f-ceebde49381b.png",
+  "prompt": "Use case: product-mockup / compositing. Create a premium square 1:1 editorial product photograph for the Dona de Mim cosmetics website. The supplied Fresh roll-on image is the EXACT identity reference: preserve the white bottle shape, tall rounded cap, the whole floral logo, all Portuguese label lettering, green/cream/pink label art and 70 ml volume exactly. Exactly one bottle, fully visible with 10% margin above and below, front label straight to camera, bottle occupying 77% image height. A beautiful warm ivory limestone surface with muted sage #A5B894 plaster wall behind, subtle botanical shadows from soft morning light, a small natural pink rose stem and a softly folded cream linen edge near the lower corner. Elegant real cosmetic photography, calm tactile materials, sharp real label. The bottle is the protagonist; props small and secondary, no floating objects. No added text, no badges, no other products, no frame, no graphics, no medical or scientific imagery.",
+  "reference": "public/images/fresh-official-20261211.webp",
+  "outputs": [
+    "public/images/fresh-campaign.webp",
+    "public/images/fresh-campaign-560.webp"
+  ],
+  "notes": "Ambientação criada com IA a partir do mockup atual. A vista Embalagens usa o mockup exato fornecido. Banner aprovado preservado."
+}

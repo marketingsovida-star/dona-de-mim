@@ -1,0 +1,190 @@
+{
+  "failures": [],
+  "errors": [],
+  "rows": [
+    {
+      "width": 320,
+      "path": "/",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "width": 320,
+      "path": "/balance",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "width": 320,
+      "path": "/hydra",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "width": 320,
+      "path": "/fresh",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "width": 320,
+      "path": "/sac",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "width": 390,
+      "path": "/",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "width": 390,
+      "path": "/balance",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "width": 390,
+      "path": "/hydra",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "width": 390,
+      "path": "/fresh",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "width": 390,
+      "path": "/sac",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "width": 768,
+      "path": "/",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "width": 768,
+      "path": "/balance",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "width": 768,
+      "path": "/hydra",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "width": 768,
+      "path": "/fresh",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "width": 768,
+      "path": "/sac",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "width": 820,
+      "path": "/",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "width": 820,
+      "path": "/balance",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "width": 820,
+      "path": "/hydra",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "width": 820,
+      "path": "/fresh",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "width": 820,
+      "path": "/sac",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "width": 1024,
+      "path": "/",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "width": 1024,
+      "path": "/balance",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "width": 1024,
+      "path": "/hydra",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "width": 1024,
+      "path": "/fresh",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "width": 1024,
+      "path": "/sac",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "width": 1440,
+      "path": "/",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "width": 1440,
+      "path": "/balance",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "width": 1440,
+      "path": "/hydra",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "width": 1440,
+      "path": "/fresh",
+      "overflow": false,
+      "broken": 0
+    },
+    {
+      "width": 1440,
+      "path": "/sac",
+      "overflow": false,
+      "broken": 0
+    }
+  ],
+  "sac": {
+    "simulated": 2,
+    "realTicketsSent": 0
+  }
+}

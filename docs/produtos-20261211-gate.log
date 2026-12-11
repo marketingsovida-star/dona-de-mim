@@ -1,0 +1,59 @@
+gate: checking http://127.0.0.1:5193/fresh (product); this takes a few minutes on a CPU Chrome
+gate: rounds used up; 18 FAIL open
+  FAIL cta              main#conteudo > section.related-products "O cuidado continua."  [1440, 390]
+       the last section before the footer ends with no button
+       fix: add the action: a button in the hero, one on every priced item, one in the closing section
+  FAIL copy-headline    div.product-wrap > div.product-offer-grid > div.product-heading > h1 "Fresh"  [1440]
+       "Fresh" does not name what is sold (cosmeticos intimos, cosmeticos, intimos, from flags)
+       fix: put the category noun in the h1 (and who it is for, or where), in 2 to 8 words
+  FAIL product-shown    div.product-offer-grid > div.product-gallery > div.product-stage.mo-pd > img "img: Fresh s  [1440]
+       the hero's product is drawn 627 x 627px, 49% of the 1280px content width at 1440px (its img is 627px wide): a product page shows the product at 80% of the content width or more (under 60% FAILs)
+       fix: make the product the hero: the picture across the full content width (a stage as wide as the container, the product filling it, not a rounded box with the product at its middle); a render's still cropped to the product (
+  FAIL hero-screen      section#escolher "Toda a linha/FreshDesodorante íntimo em "  [1440]
+       the hero ends at 1055px on a 900px screen, 155px below the fold: it ends at the fold, 1px either way (SR-1)
+       fix: make the hero exactly one screen (height: 100svh, its content fitted inside), never taller or shorter
+  FAIL section-height   div#root > footer.ritual-footer "De corpo inteiro.Siga as orientações da "  [1440]
+       the section is 267px tall (0.3 screens), 633px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)
+       fix: set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit
+  FAIL section-height   main#conteudo > section.related-products "Explore a linhaO cuidado continua.Ver to"  [1440]
+       the section is 480px tall (0.5 screens), 420px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)
+       fix: set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit
+  FAIL one-section      h2#related-title "O cuidado continua."  [1440]
+       the screen at scroll 1055px (the top of section 2) shows 326px of section 3 and the heading of section 3 whole and the content of 2 sections, over 24px each beside section 2: a screen shows one section (another may peek 
+       fix: make each section exactly one screen or two, so a screen shows one section and no neighbour peeks
+  FAIL one-section      div#root > footer.ritual-footer "De corpo inteiro.Siga as orientações da "  [1440]
+       the screen at scroll 1476px (the top of section 3) shows 267px of section 4 and the content of 3 sections, over 24px each beside section 3: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)
+       fix: make each section exactly one screen or two, so a screen shows one section and no neighbour peeks
+  FAIL one-section      main#conteudo > section.related-products "Explore a linhaO cuidado continua.Ver to"  [1440]
+       the screen at scroll 900px (stride 1) shows 171px of section 3 and the content of 3 sections, over 24px each beside section 2: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)
+       fix: make each section exactly one screen or two, so a screen shows one section and no neighbour peeks
+  FAIL one-heading      h2#related-title "O cuidado continua."  [1440]
+       headings of two sections show whole on one screen at 5 of 30 scroll positions (16.7%; at scroll 950, 1000, 1050, 1100px), here with "Na fórmula de Fresh.": at most 3% on a desktop (SR-5)
+       fix: make the sections one screen tall so their headings sit a screen apart and two never share one
+  FAIL container-edges  div#root "Pular para o conteúdoBalanceHydraFreshDú"  [1440]
+       a <div> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (SR-6)
+       fix: build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing
+  FAIL container-edges  section#escolher "Toda a linha/FreshDesodorante íntimo em "  [1440]
+       the section needs exactly one in-flow child .wrap (it has 1 in-flow child, 0 .wrap) (SR-6)
+       fix: build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing
+  FAIL container-edges  main#conteudo > section.product-formula-section.product-formula-section--fresh "O cuidado   [1440]
+       the section needs exactly one in-flow child .wrap (it has 1 in-flow child, 0 .wrap) (and 2 more like it: "Explore a linhaO cuidado", "De corpo inteiro.Siga as") (SR-6)
+       fix: build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing
+  FAIL container-edges  div.product-wrap > div.product-offer-grid > div.product-heading > h1 "Fresh"  [1440]
+       the h1 starts 699px right of the container's left: every h1 and h2 starts on it, 2px either way (SR-6)
+       fix: start the text on the container's left, or on the one split line every split shares
+  FAIL container-edges  section.product-formula-section.product-formula-section--fresh > div.product-wrap.informat  [1440]
+       1 text block starts on a left line at x 778, 698px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (SR-6)
+       fix: start the text on the container's left, or on the one split line every split shares
+  FAIL split-pair       main#conteudo > section.product-formula-section.product-formula-section--fresh > div.produ  [1440]
+       the split's columns are off the page's one pair of lines: its right column starts at x 778, on none of the split lines 623 (k=5), 732 (k=6), 841 (k=7) (SR-8)
+       fix: start every split's right column on one shared line (wrap.left + k x (width + 24) / 12, k 5, 6 or 7; 6 on a place page) and end the left one 24px before it
+  FAIL fold-action      div.product-wrap > div.product-offer-grid > div.product-purchase-panel > a.catalog-action.  [390]
+       the hero's main button "Consultar com a equipe" starts 409px below the first screen (844px tall): it is not seen on load
+       fix: bring the hero's buttons onto the first screen: a shorter headline or line, the picture under the buttons
+  FAIL container        page  [1440, 390]
+       no .wrap
+       fix: put the content in one .wrap
+  16 WARN (not blocking), first: fold-cut div.product-offer-grid > div.product-gal; copy-headline div.product-wrap > div.product-offer-gri; copy-headings h2#related-title "O cuidado continua."; copy-buttons div.product-wrap > div.product-offer-gri; copy-actions (the page)
+Stop fixing: put these open FAILs and the waivers in your report, then finish.
+GATE: OPEN 18 (rounds used up)

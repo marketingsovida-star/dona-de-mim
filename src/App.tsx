@@ -9,20 +9,20 @@ import {
 } from "react-router-dom";
 import { Menu, X, Flower2 } from "lucide-react";
 import { BannerHero } from "./banner";
-import { products, fresh } from "./data";
+import { products } from "./data";
 import { assetUrl } from "./paths";
 import { SupportPage } from "./support-page";
+import { RitualCare, RitualFAQ } from "./ritual-experience";
 import {
-  ProductAssurances,
-  RitualCare,
-  RitualFAQ,
-  RitualOffer,
-  RitualProductDetails,
-  RitualProductSection,
-} from "./ritual-experience";
+  ProductLineIntro,
+  ProductChapter,
+  ProductOffer,
+  ProductDetails,
+} from "./product-experience";
+import type { SingleProductId } from "./commerce";
 function Meta({
   title = "Dona de Mim — De corpo inteiro.",
-  description = "Balance e Hydra: limpeza e hidratação para o seu cuidado íntimo. Conheça a linha Dona de Mim.",
+  description = "Balance, Hydra e Fresh: limpeza, hidratação e frescor para o seu cuidado íntimo. Conheça a linha Dona de Mim.",
   image = "/images/banner-garden-20261211.webp",
 }: {
   title?: string;
@@ -147,9 +147,7 @@ function Header() {
     <>
       <NavLink to="/balance">Balance</NavLink>
       <NavLink to="/hydra">Hydra</NavLink>
-      <Link to="/#fresh">
-        Fresh <span className="nav-soon">em breve</span>
-      </Link>
+      <NavLink to="/fresh">Fresh</NavLink>
       <Link to="/#duvidas">Dúvidas</Link>
       <NavLink to="/sac">Atendimento</NavLink>
     </>
@@ -233,51 +231,23 @@ function Footer() {
     </footer>
   );
 }
-function Fresh() {
-  return (
-    <section id="fresh" className="fresh-section" aria-labelledby="fresh-title">
-      <div className="fresh-inner">
-        <div className="fresh-image">
-          <img
-            src={assetUrl(fresh.image)}
-            srcSet={`${assetUrl("/images/fresh-official-20261211-560.webp")} 560w, ${assetUrl(fresh.image)} 1122w`}
-            sizes="(max-width: 760px) 80vw, 440px"
-            alt="Fresh, desodorante íntimo em roll-on Dona de Mim, 70 ml, com o rótulo atual"
-            width="1122"
-            height="1402"
-            loading="lazy"
-          />
-        </div>
-        <div className="fresh-copy">
-          <p className="dona-eyebrow">Em breve na sua rotina</p>
-          <h2 id="fresh-title">{fresh.name}</h2>
-          <p className="fresh-category">
-            {fresh.category} · {fresh.size}
-          </p>
-          <p className="fresh-tagline">{fresh.title}</p>
-          <p>{fresh.description}</p>
-          <span className="fresh-status">{fresh.status}</span>
-        </div>
-      </div>
-    </section>
-  );
-}
 function Home() {
   return (
     <>
       <Meta />
       <Motion />
       <BannerHero />
-      <RitualProductSection id="balance" />
-      <RitualProductSection id="hydra" />
-      <RitualOffer id="kit" />
-      <Fresh />
+      <ProductLineIntro />
+      <ProductChapter id="balance" />
+      <ProductChapter id="hydra" />
+      <ProductChapter id="fresh" />
+      <ProductOffer id="kit" />
       <RitualCare />
       <RitualFAQ />
     </>
   );
 }
-function ProductPage({ id }: { id: "balance" | "hydra" }) {
+function ProductPage({ id }: { id: SingleProductId }) {
   const p = products[id];
   return (
     <>
@@ -287,9 +257,7 @@ function ProductPage({ id }: { id: "balance" | "hydra" }) {
         image={p.image}
       />
       <Motion />
-      <ProductAssurances />
-      <RitualOffer id={id} productPage />
-      <RitualProductDetails id={id} />
+      <ProductDetails id={id} />
     </>
   );
 }
@@ -308,6 +276,10 @@ export function App() {
           <Route
             path="/hydra"
             element={<ProductPage key="hydra" id="hydra" />}
+          />
+          <Route
+            path="/fresh"
+            element={<ProductPage key="fresh" id="fresh" />}
           />
           <Route
             path="/sac"

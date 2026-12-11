@@ -5,14 +5,14 @@ import { products } from "./data";
 import { basePath } from "./paths";
 
 const homeDescription =
-  "Balance e Hydra: limpeza e hidratação para o cuidado íntimo feminino. Conheça a linha Dona de Mim e o próximo lançamento Fresh.";
+  "Balance, Hydra e Fresh: limpeza, hidratação e frescor para o cuidado íntimo feminino. Conheça a linha Dona de Mim.";
 export const pages = [
   {
     path: "/",
     title: "Dona de Mim — De corpo inteiro.",
     description: homeDescription,
   },
-  ...(["balance", "hydra"] as const).map((id) => ({
+  ...(["balance", "hydra", "fresh"] as const).map((id) => ({
     path: `/${id}`,
     title: `${products[id].name} | Dona de Mim`,
     description: `${products[id].title} ${products[id].description}`,

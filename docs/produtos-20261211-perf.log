@@ -1,0 +1,54 @@
+
+perf /127.0.0.1:5193/fresh @ 1440px
+  WARN  host CPU load (before/after)               81/43 %        busy host: timing verdicts capped at WARN, rerun when idle
+  PASS  total transfer                             544.8 KiB      html 4.2K  css 32.1K  js 102.8K  font 266.2K  img 134K  other 5.5K
+  PASS  requests                                   19             18 by load
+  PASS  images bytes                               134 KiB        6 files
+  PASS  largest image                              116.5 KiB      images/fresh-campaign.webp
+  PASS  JS parsed                                  313.1 KiB      5 files, 102.8K gz
+  PASS  CSS                                        32.1 KiB       3 files
+  PASS  font families                              2              Italiana, DM Sans
+  PASS  font files                                 2              266.2K
+  WARN  font bytes                                 266.2 KiB      
+  PASS  images without width+height                0              
+  WARN  below-fold images not lazy                 1              logo-horizontal.svg
+  PASS  oversized images (natural > 2.2x shown)    0              
+  PASS  WebGL live at load                         0              
+  PASS  WebGL live at bottom                       0              
+  PASS  WebGL peak live                            0              0 contexts made in all
+  PASS  long tasks                                 0              runs 3, 0..1, busy host, max 57ms
+  PASS  blocking time                              0 ms           runs 3, 0..7, busy host ms; at load 0ms
+  PASS  FCP (CPU, relative)                        172 ms         runs 3, 136..180, busy host
+  PASS  LCP (CPU, relative)                        172 ms         runs 3, 136..180, busy host, img
+  PASS  layout shift                               0.000          runs 3, 0.000..0.000; at load 0.000
+  PASS  modules loaded, never mounted              0              
+  PASS  broken requests                            0              
+  PASS  page height                                2.6 screens    DOM 281 nodes
+
+perf /127.0.0.1:5193/fresh @ 390px
+  WARN  host CPU load (before/after)               81/43 %        busy host: timing verdicts capped at WARN, rerun when idle
+  PASS  total transfer                             466.7 KiB      html 4.2K  css 32.1K  js 102.8K  font 266.2K  img 57.3K  other 4.2K
+  PASS  requests                                   18             15 by load
+  PASS  images bytes                               57.3 KiB       6 files
+  PASS  largest image                              39.8 KiB       images/fresh-campaign-560.webp
+  PASS  JS parsed                                  313.1 KiB      5 files, 102.8K gz
+  PASS  CSS                                        32.1 KiB       3 files
+  PASS  font families                              2              Italiana, DM Sans
+  PASS  font files                                 2              266.2K
+  WARN  font bytes                                 266.2 KiB      
+  PASS  images without width+height                0              
+  WARN  below-fold images not lazy                 1              logo-horizontal.svg
+  PASS  oversized images (natural > 2.2x shown)    0              
+  PASS  WebGL live at load                         0              
+  PASS  WebGL live at bottom                       0              
+  PASS  WebGL peak live                            0              0 contexts made in all
+  PASS  long tasks                                 0              runs 3, 0..1, busy host, max 58ms
+  PASS  blocking time                              0 ms           runs 3, 0..8, busy host ms; at load 0ms
+  PASS  FCP (CPU, relative)                        148 ms         runs 3, 128..496, busy host
+  PASS  LCP (CPU, relative)                        148 ms         runs 3, 128..496, busy host, img
+  PASS  layout shift                               0.000          runs 3, 0.000..0.000; at load 0.000
+  PASS  modules loaded, never mounted              0              
+  PASS  broken requests                            0              
+  PASS  page height                                4 screens      DOM 281 nodes
+
+SUMMARY /127.0.0.1:5193/fresh: 0 FAIL, 6 WARN  -> WARN

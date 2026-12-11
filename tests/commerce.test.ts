@@ -8,11 +8,11 @@ import {
   type ProductId,
 } from "../src/commerce.ts";
 
-test("as nove ofertas aguardam preço e checkout, sem liberar compra", () => {
-  const ids: ProductId[] = ["balance", "hydra", "kit"];
+test("as doze ofertas aguardam preço e checkout, sem liberar compra", () => {
+  const ids: ProductId[] = ["balance", "hydra", "fresh", "kit"];
   assert.equal(
     ids.flatMap((id) => quantities.map((q) => offers[id][q])).length,
-    9,
+    12,
   );
   for (const id of ids)
     for (const quantity of quantities) {
@@ -26,6 +26,11 @@ test("avulsos e kits mantêm quantidades de frascos", () => {
   for (const q of quantities) {
     assert.equal(offerContents("balance", q).jars, q);
     assert.equal(offerContents("hydra", q).jars, q);
+    assert.equal(offerContents("fresh", q).jars, q);
+    assert.equal(
+      offerContents("fresh", q).description,
+      `${q} ${q === 1 ? "frasco" : "frascos"} de Fresh`,
+    );
     assert.equal(offerContents("kit", q).jars, q * 2);
     assert.equal(
       offerContents("kit", q).description,

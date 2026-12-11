@@ -1,4 +1,5 @@
-export type ProductId = "balance" | "hydra" | "kit";
+export type ProductId = "balance" | "hydra" | "fresh" | "kit";
+export type SingleProductId = Exclude<ProductId, "kit">;
 export type Quantity = 1 | 3 | 5;
 export type Offer = { priceInCents: number | null; checkoutUrl: string | null };
 
@@ -13,6 +14,11 @@ export const offers: Record<ProductId, Record<Quantity, Offer>> = {
     5: { priceInCents: null, checkoutUrl: null },
   },
   hydra: {
+    1: { priceInCents: null, checkoutUrl: null },
+    3: { priceInCents: null, checkoutUrl: null },
+    5: { priceInCents: null, checkoutUrl: null },
+  },
+  fresh: {
     1: { priceInCents: null, checkoutUrl: null },
     3: { priceInCents: null, checkoutUrl: null },
     5: { priceInCents: null, checkoutUrl: null },
@@ -46,7 +52,7 @@ export function offerContents(product: ProductId, quantity: Quantity) {
     description:
       product === "kit"
         ? `${quantity} Balance + ${quantity} Hydra`
-        : `${quantity} ${quantity === 1 ? "frasco" : "frascos"} de ${product === "balance" ? "Balance" : "Hydra"}`,
+        : `${quantity} ${quantity === 1 ? "frasco" : "frascos"} de ${{ balance: "Balance", hydra: "Hydra", fresh: "Fresh" }[product]}`,
   };
 }
 

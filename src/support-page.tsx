@@ -1,5 +1,5 @@
-import { useRef, useState, type FormEvent } from "react";
-import { Link } from "react-router-dom";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { Link, useSearchParams } from "react-router-dom";
 import { Check, Paperclip, X } from "lucide-react";
 import {
   RETURN_CHANNELS,
@@ -8,6 +8,8 @@ import {
   validateAttachments,
 } from "./sac-client";
 import { assetUrl } from "./paths";
+import { offerContents, type ProductId, type Quantity } from "./commerce";
+import { products } from "./data";
 
 const maskCpf = (value: string) =>
   value
@@ -42,6 +44,27 @@ export function SupportPrompt() {
 }
 
 export function SupportPage() {
+  const [params] = useSearchParams();
+  const [reason, setReason] = useState("");
+  const [subject, setSubject] = useState("");
+  const [message, setMessage] = useState("");
+  useEffect(() => {
+    const product = params.get("produto"),
+      count = Number(params.get("quantidade"));
+    if (
+      product &&
+      Object.hasOwn(products, product) &&
+      [1, 3, 5].includes(count)
+    ) {
+      const id = product as ProductId,
+        contents = offerContents(id, count as Quantity);
+      setReason("Dúvida sobre o produto");
+      setSubject(`${products[id].name} — ${contents.label}`);
+      setMessage(
+        `Olá! Gostaria de consultar valores e disponibilidade para ${contents.description}.`,
+      );
+    }
+  }, [params]);
   const [cpf, setCpf] = useState("");
   const [phone, setPhone] = useState("");
   const [channel, setChannel] = useState("E-mail");
@@ -158,6 +181,9 @@ export function SupportPage() {
                 setPhone("");
                 setChannel("E-mail");
                 setProtocol(null);
+                setReason("");
+                setSubject("");
+                setMessage("");
               }}
             >
               Enviar outra mensagem
@@ -227,7 +253,12 @@ export function SupportPage() {
                 <span>
                   Motivo do contato <b>*</b>
                 </span>
-                <select name="motivo" required defaultValue="">
+                <select
+                  name="motivo"
+                  required
+                  value={reason}
+                  onChange={(e) => setReason(e.target.value)}
+                >
                   <option value="" disabled>
                     Selecione um motivo
                   </option>
@@ -242,6 +273,8 @@ export function SupportPage() {
                 </span>
                 <input
                   name="assunto"
+                  value={subject}
+                  onChange={(e) => setSubject(e.target.value)}
                   required
                   maxLength={200}
                   placeholder="Sobre o que você quer falar?"
@@ -253,6 +286,8 @@ export function SupportPage() {
                 </span>
                 <textarea
                   name="descricao"
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
                   required
                   minLength={5}
                   maxLength={5000}

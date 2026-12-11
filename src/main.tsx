@@ -7,6 +7,7 @@ import "./design.css";
 import "./ritual-layout.css";
 import "./dona.css";
 import "./banner.css";
+import "./products.css";
 import { basePath } from "./paths";
 
 const root = document.getElementById("root")!;
