@@ -64,8 +64,8 @@ const questions = [
     "Fresh é o desodorante íntimo em roll-on da Dona de Mim, em frasco de 70 ml. Conheça sua página para ver as imagens, a composição e o modo de uso.",
   ],
   [
-    "Como consultar valores e fazer um pedido?",
-    "Escolha o produto e a quantidade e toque em Consultar com a equipe. A seleção aparece no formulário de atendimento. Envie a mensagem para consultar valores, disponibilidade e condições de entrega.",
+    "Como comprar os produtos?",
+    "A compra pelo site estará disponível em breve. Enquanto isso, você já pode conhecer cada produto, escolher a quantidade e ver a composição completa.",
   ],
   [
     "Como falar com a Dona de Mim?",

@@ -185,6 +185,13 @@ h3 {
   background: var(--ameixa);
   color: var(--papel);
 }
+.button--soon,
+.button--soon:hover {
+  background: transparent;
+  border-color: #64365e80;
+  color: var(--ameixa);
+  cursor: default;
+}
 .button--small {
   min-height: 42px;
   padding: 9px 20px;

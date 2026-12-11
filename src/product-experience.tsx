@@ -1,6 +1,6 @@
 import { useId, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowLeft, ArrowRight, Headphones, Plus } from "lucide-react";
+import { ArrowLeft, ArrowRight, Plus } from "lucide-react";
 import {
   canPurchase,
   formatPrice,
@@ -86,7 +86,11 @@ function LineCard({ id }: { id: SingleProductId }) {
 
 export function ProductLineIntro() {
   return (
-    <section className="line section" id="produtos" aria-labelledby="line-title">
+    <section
+      className="line section"
+      id="produtos"
+      aria-labelledby="line-title"
+    >
       <div className="wrap">
         <div className="section-heading">
           <div>
@@ -108,7 +112,13 @@ export function ProductLineIntro() {
   );
 }
 
-function FormulaList({ id, limit = 4 }: { id: SingleProductId; limit?: number }) {
+function FormulaList({
+  id,
+  limit = 4,
+}: {
+  id: SingleProductId;
+  limit?: number;
+}) {
   return (
     <ol className="formula-list">
       {actives(id)
@@ -192,7 +202,10 @@ function ProductPack({ id, quantity }: { id: ProductId; quantity: Quantity }) {
           {Array.from({ length: count }, (_, index) =>
             (id === "kit" ? (["balance", "hydra"] as const) : [id]).map(
               (pid) => (
-                <span className={`pack-bottle pack-bottle--${pid}`} key={`${index}-${pid}`}>
+                <span
+                  className={`pack-bottle pack-bottle--${pid}`}
+                  key={`${index}-${pid}`}
+                >
                   <img
                     src={assetUrl(products[pid].packshot!)}
                     width={packWidth(pid)}
@@ -247,10 +260,15 @@ export function ProductOffer({
       text: "Fale com a equipe para conhecer as condições de troca e devolução da Dona de Mim.",
     },
   ];
-  const contact = `/sac?${new URLSearchParams({ produto: id, quantidade: String(quantity) })}`;
   const Heading = productPage ? "h1" : "h2";
   const unit = (q: Quantity) =>
-    id === "kit" ? (q === 1 ? "kit" : "kits") : q === 1 ? "unidade" : "unidades";
+    id === "kit"
+      ? q === 1
+        ? "kit"
+        : "kits"
+      : q === 1
+        ? "unidade"
+        : "unidades";
   const packIds: SingleProductId[] = id === "kit" ? ["balance", "hydra"] : [id];
   return (
     <section
@@ -420,62 +438,65 @@ export function ProductOffer({
                 </>
               ) : (
                 <>
-                  <Link to={contact} className="button button--wide">
-                    Consultar com a equipe
-                    <ArrowRight size={18} aria-hidden="true" />
-                  </Link>
+                  <button
+                    type="button"
+                    className="button button--wide button--soon"
+                    disabled
+                  >
+                    Disponível em breve
+                  </button>
                   <p className="purchase-note">
-                    <Headphones size={16} aria-hidden="true" />
-                    Valores e disponibilidade informados pela equipe Dona de
-                    Mim.
+                    Valores e compra pelo site estarão disponíveis em breve.
                   </p>
                 </>
               )}
             </div>
-            <div className="commercial-tabs">
-              <div role="tablist" aria-label="Informações de compra">
+            {available && (
+              <div className="commercial-tabs">
+                <div role="tablist" aria-label="Informações de compra">
+                  {info.map((item, i) => (
+                    <button
+                      key={item.title}
+                      ref={(el) => {
+                        tabs.current[i] = el;
+                      }}
+                      type="button"
+                      role="tab"
+                      id={`${tabId}-${i}`}
+                      aria-selected={tab === i}
+                      aria-controls={`${tabId}-${i}-panel`}
+                      tabIndex={tab === i ? 0 : -1}
+                      onClick={() => setTab(i)}
+                      onKeyDown={(e) => {
+                        let next = i;
+                        if (e.key === "ArrowRight") next = (i + 1) % 3;
+                        else if (e.key === "ArrowLeft") next = (i + 2) % 3;
+                        else if (e.key === "Home") next = 0;
+                        else if (e.key === "End") next = 2;
+                        else return;
+                        e.preventDefault();
+                        setTab(next);
+                        tabs.current[next]?.focus();
+                      }}
+                    >
+                      {item.title}
+                    </button>
+                  ))}
+                </div>
                 {info.map((item, i) => (
-                  <button
+                  <div
+                    id={`${tabId}-${i}-panel`}
+                    role="tabpanel"
+                    aria-labelledby={`${tabId}-${i}`}
+                    hidden={tab !== i}
                     key={item.title}
-                    ref={(el) => {
-                      tabs.current[i] = el;
-                    }}
-                    type="button"
-                    role="tab"
-                    id={`${tabId}-${i}`}
-                    aria-selected={tab === i}
-                    aria-controls={`${tabId}-${i}-panel`}
-                    tabIndex={tab === i ? 0 : -1}
-                    onClick={() => setTab(i)}
-                    onKeyDown={(e) => {
-                      let next = i;
-                      if (e.key === "ArrowRight") next = (i + 1) % 3;
-                      else if (e.key === "ArrowLeft") next = (i + 2) % 3;
-                      else if (e.key === "Home") next = 0;
-                      else if (e.key === "End") next = 2;
-                      else return;
-                      e.preventDefault();
-                      setTab(next);
-                      tabs.current[next]?.focus();
-                    }}
+                    tabIndex={0}
                   >
-                    {item.title}
-                  </button>
+                    <p>{item.text}</p>
+                  </div>
                 ))}
               </div>
-              {info.map((item, i) => (
-                <div
-                  id={`${tabId}-${i}-panel`}
-                  role="tabpanel"
-                  aria-labelledby={`${tabId}-${i}`}
-                  hidden={tab !== i}
-                  key={item.title}
-                  tabIndex={0}
-                >
-                  <p>{item.text}</p>
-                </div>
-              ))}
-            </div>
+            )}
             {id === "kit" && (
               <p className="kit-links">
                 Prefere escolher separadamente?{" "}
@@ -556,7 +577,10 @@ export function ProductInformation({ id }: { id: SingleProductId }) {
 export function RelatedProducts({ id }: { id: SingleProductId }) {
   const kit = products.kit;
   return (
-    <section className="line line--related section" aria-labelledby="related-title">
+    <section
+      className="line line--related section"
+      aria-labelledby="related-title"
+    >
       <div className="wrap">
         <div className="section-heading">
           <div>
