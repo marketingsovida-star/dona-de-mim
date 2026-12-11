@@ -62,35 +62,6 @@ function Navigation() {
   }, [pathname, hash, key]);
   return null;
 }
-function Motion() {
-  useEffect(() => {
-    let disposed = false;
-    const cleanups: Array<() => void> = [];
-    Promise.all([
-      import(/* @vite-ignore */ assetUrl("/assets/taste/motion/motion.js")),
-      import(/* @vite-ignore */ assetUrl("/assets/taste/moments/moments.js")),
-    ])
-      .then(async ([motion, moments]) => {
-        if (disposed) return;
-        motion.refresh();
-        for (const host of document.querySelectorAll<HTMLElement>(
-          "[data-moment]",
-        )) {
-          const api = await moments.mount(host);
-          if (disposed) api?.destroy?.();
-          else if (api?.destroy) cleanups.push(() => api.destroy());
-        }
-      })
-      .catch(() =>
-        document.documentElement.classList.add("m-enter-done", "mo-safe"),
-      );
-    return () => {
-      disposed = true;
-      cleanups.forEach((fn) => fn());
-    };
-  }, []);
-  return null;
-}
 function Header() {
   const [open, setOpen] = useState(false);
   const location = useLocation();
@@ -150,6 +121,9 @@ function Header() {
       <NavLink to="/fresh">Fresh</NavLink>
       <Link to="/#duvidas">Dúvidas</Link>
       <NavLink to="/sac">Atendimento</NavLink>
+      <Link to="/#rituais" className="button button--small nav-cta">
+        Conhecer o kit
+      </Link>
     </>
   );
   return (
@@ -167,8 +141,8 @@ function Header() {
             <img
               src={assetUrl("/brand/logo-horizontal.svg")}
               alt="Dona de Mim"
-              width="225"
-              height="48"
+              width="188"
+              height="40"
             />
           </Link>
           <nav className="desktop-nav" aria-label="Navegação principal">
@@ -203,30 +177,27 @@ function Header() {
 }
 function Footer() {
   return (
-    <footer className="ritual-footer">
-      <div className="ritual-footer-inner">
-        <div className="ritual-footer-brand">
-          <Link to="/" aria-label="Dona de Mim, início">
-            <img
-              src={assetUrl("/brand/logo-horizontal.svg")}
-              alt="Dona de Mim"
-              width="300"
-              height="64"
-            />
-          </Link>
-          <p>De corpo inteiro.</p>
-        </div>
-        <p className="ritual-footer-warning">
+    <footer className="footer">
+      <div className="wrap footer-inner">
+        <Link to="/" className="footer-brand" aria-label="Dona de Mim, início">
+          <span className="footer-logo" role="img" aria-label="Dona de Mim" />
+          <span>De corpo inteiro.</span>
+        </Link>
+        <nav className="footer-nav" aria-label="Rodapé">
+          <Link to="/balance">Balance</Link>
+          <Link to="/hydra">Hydra</Link>
+          <Link to="/fresh">Fresh</Link>
+          <Link to="/#rituais">Kit</Link>
+          <Link to="/#duvidas">Dúvidas</Link>
+          <Link to="/sac">Atendimento</Link>
+        </nav>
+        <p className="footer-warning">
           Siga as orientações da embalagem e a orientação profissional para o
           seu cuidado íntimo.
         </p>
-        <div className="ritual-footer-bottom">
-          <p>© 2026 Dona de Mim. Todos os direitos reservados.</p>
-          <div>
-            <Link to="/sac">Atendimento</Link>
-            <Link to="/#duvidas">Dúvidas frequentes</Link>
-          </div>
-        </div>
+        <p className="footer-copy">
+          © 2026 Dona de Mim. Todos os direitos reservados.
+        </p>
       </div>
     </footer>
   );
@@ -235,7 +206,6 @@ function Home() {
   return (
     <>
       <Meta />
-      <Motion />
       <BannerHero />
       <ProductLineIntro />
       <ProductChapter id="balance" />
@@ -256,7 +226,6 @@ function ProductPage({ id }: { id: SingleProductId }) {
         description={p.description}
         image={p.image}
       />
-      <Motion />
       <ProductDetails id={id} />
     </>
   );
@@ -298,11 +267,11 @@ export function App() {
           <Route
             path="*"
             element={
-              <div className="not-found wrap section">
+              <div className="not-found wrap">
                 <Meta title="Página não encontrada | Dona de Mim" />
                 <Flower2 size={40} />
                 <h1>Página não encontrada.</h1>
-                <Link to="/" className="ritual-action">
+                <Link to="/" className="button">
                   Voltar ao início
                 </Link>
               </div>

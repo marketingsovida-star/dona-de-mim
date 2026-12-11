@@ -1,6 +1,6 @@
 import { useId, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowLeft, ArrowUpRight, Headphones, Plus } from "lucide-react";
+import { ArrowLeft, ArrowRight, Headphones, Plus } from "lucide-react";
 import {
   canPurchase,
   formatPrice,
@@ -22,18 +22,24 @@ const chapters = {
     verb: "Limpar",
     noun: "Limpeza",
     anchor: "balance-produto",
+    article: "o",
+    line: "Limpeza suave para trazer leveza ao cuidado íntimo de todos os dias.",
   },
   hydra: {
     number: "02",
     verb: "Hidratar",
     noun: "Hidratação",
     anchor: "hydra-ativos",
+    article: "o",
+    line: "Hidratação e conforto para cuidar da sua intimidade no seu tempo.",
   },
   fresh: {
     number: "03",
     verb: "Refrescar",
     noun: "Frescor",
     anchor: "fresh",
+    article: "o",
+    line: "Frescor em um gesto prático que acompanha o seu ritmo.",
   },
 };
 const smallPhoto = (id: ProductId) =>
@@ -44,36 +50,79 @@ const smallPhoto = (id: ProductId) =>
       : `/images/intro-${id}-560.webp`;
 const scenePhoto = (id: ProductId) =>
   id === "kit" ? "/images/kit-refined.webp" : products[id].image;
+const packWidth = (id: SingleProductId) => (id === "fresh" ? 1122 : 1254);
+const packHeight = (id: SingleProductId) => (id === "fresh" ? 1402 : 1254);
+/** Ingredientes com concentração declarada no rótulo. */
+const actives = (id: SingleProductId) =>
+  products[id].ingredients.filter(([, amount]) => amount.includes("%"));
+
+function LineCard({ id }: { id: SingleProductId }) {
+  const p = products[id];
+  return (
+    <Link to={`/${id}`} className={`line-card line-card--${id}`}>
+      <div className="line-card-figure">
+        <img
+          src={assetUrl(p.packshot!)}
+          width={packWidth(id)}
+          height={packHeight(id)}
+          alt={`${p.name}, ${p.moment.toLowerCase()}, ${p.size}`}
+          loading="lazy"
+        />
+      </div>
+      <div className="line-card-body">
+        <h3>{p.name}</h3>
+        <p className="line-card-category">
+          {p.moment} · {p.size}
+        </p>
+        <p className="line-card-text">{chapters[id].line}</p>
+        <span className="text-link">
+          Conhecer {p.name}
+          <ArrowRight size={17} aria-hidden="true" />
+        </span>
+      </div>
+    </Link>
+  );
+}
 
 export function ProductLineIntro() {
   return (
-    <section className="line-intro" id="produtos" aria-labelledby="line-title">
-      <div className="product-wrap">
-        <div className="line-intro-heading">
-          <p className="product-eyebrow">A linha Dona de Mim</p>
-          <h2 id="line-title">Escolha o seu cuidado.</h2>
+    <section className="line section" id="produtos" aria-labelledby="line-title">
+      <div className="wrap">
+        <div className="section-heading">
+          <div>
+            <p className="eyebrow">A linha Dona de Mim</p>
+            <h2 id="line-title">Cada cuidado no seu momento.</h2>
+          </div>
           <p>
-            Limpeza, hidratação e frescor.
-            <br />
-            Três produtos para conhecer no seu tempo.
+            Limpeza, hidratação e frescor. Três produtos para o seu cuidado
+            íntimo, juntos ou um de cada vez.
           </p>
         </div>
-        <nav className="line-index" aria-label="Conheça os produtos">
+        <div className="line-grid">
           {lineIds.map((id) => (
-            <a href={`#${chapters[id].anchor}`} key={id}>
-              <span className="line-number">{chapters[id].number}</span>
-              <span>
-                <strong>{products[id].name}</strong>
-                <small>
-                  {chapters[id].noun} · {products[id].size}
-                </small>
-              </span>
-              <ArrowUpRight size={22} aria-hidden="true" />
-            </a>
+            <LineCard id={id} key={id} />
           ))}
-        </nav>
+        </div>
       </div>
     </section>
+  );
+}
+
+function FormulaList({ id, limit = 4 }: { id: SingleProductId; limit?: number }) {
+  return (
+    <ol className="formula-list">
+      {actives(id)
+        .slice(0, limit)
+        .map(([name, amount], index) => (
+          <li key={name}>
+            <span className="formula-number">
+              {String(index + 1).padStart(2, "0")}
+            </span>
+            <span className="formula-name">{name}</span>
+            <span className="formula-amount">{amount}</span>
+          </li>
+        ))}
+    </ol>
   );
 }
 
@@ -82,99 +131,77 @@ export function ProductChapter({ id }: { id: SingleProductId }) {
     chapter = chapters[id];
   return (
     <section
-      className={`product-chapter product-chapter--${id}`}
+      className={`chapter chapter--${id} section`}
       id={chapter.anchor}
       aria-labelledby={`${id}-chapter-title`}
     >
-      <div className="product-wrap chapter-grid">
+      <div className="wrap chapter-grid">
+        <div className="chapter-copy">
+          <p className="eyebrow">
+            {chapter.number} · {chapter.verb}
+          </p>
+          <h2 id={`${id}-chapter-title`} className="product-name">
+            {p.name}
+          </h2>
+          <p className="chapter-category">
+            {p.moment} · {p.size}
+          </p>
+          <p className="chapter-line">{chapter.line}</p>
+          <p className="chapter-description">{p.description}</p>
+          <Link to={`/${id}`} className="button">
+            Quero {chapter.article} {p.name}
+            <ArrowRight size={18} aria-hidden="true" />
+          </Link>
+        </div>
         <Link
           to={`/${id}`}
           className="chapter-photo"
-          data-moment={id === "balance" ? "picture-develops" : undefined}
-          data-moment-opts='{"look":"film","duration":1200}'
           aria-label={`Conhecer ${p.name}`}
         >
           <img
             src={assetUrl(p.image)}
             srcSet={`${assetUrl(smallPhoto(id))} 560w, ${assetUrl(p.image)} 1120w`}
-            sizes="(max-width: 760px) calc(100vw - 40px), 46vw"
+            sizes="(max-width: 900px) min(78vw, 420px), 400px"
             width="1120"
             height="1120"
             loading="lazy"
             alt={p.imageAlt}
           />
         </Link>
-        <div className="chapter-copy">
-          <p className="product-eyebrow">
-            <span>{chapter.number}</span> {chapter.verb}
-          </p>
-          <p className="chapter-category">
-            {p.moment} · {p.size}
-          </p>
-          <h2 id={`${id}-chapter-title`}>{p.name}</h2>
-          <p className="chapter-title">{p.title}</p>
-          <p className="chapter-description">{p.description}</p>
-          <div className="chapter-ingredients">
-            <span>Na fórmula</span>
-            <p>
-              {p.ingredients
-                .slice(0, 3)
-                .map(([name]) => name)
-                .join(" · ")}
-            </p>
-          </div>
-          <div className="chapter-actions">
-            <Link to={`/${id}`} className="catalog-action">
-              Conhecer {p.name}
-              <ArrowUpRight size={18} aria-hidden="true" />
-            </Link>
-            <CompositionButton id={id} />
-          </div>
+        <div className="chapter-formula">
+          <p className="eyebrow">Na fórmula</p>
+          <FormulaList id={id} />
+          <CompositionButton id={id} />
         </div>
       </div>
     </section>
   );
 }
 
-function ProductPack({
-  id,
-  quantity,
-  thumbnail = false,
-}: {
-  id: ProductId;
-  quantity: Quantity;
-  thumbnail?: boolean;
-}) {
+function ProductPack({ id, quantity }: { id: ProductId; quantity: Quantity }) {
+  const rows = quantity === 5 ? [3, 2] : [quantity];
   return (
     <div
-      className={`product-pack product-pack--${id}${thumbnail ? " product-pack--thumbnail" : ""}`}
+      className={`pack pack--${id}`}
       data-quantity={quantity}
-      aria-label={
-        thumbnail ? undefined : offerContents(id, quantity).description
-      }
-      aria-hidden={thumbnail || undefined}
+      role="img"
+      aria-label={offerContents(id, quantity).description}
     >
-      {Array.from({ length: quantity }, (_, index) => (
-        <div className="product-pack-pair" key={index}>
-          {(id === "kit" ? (["balance", "hydra"] as const) : [id]).map(
-            (pid) => (
-              <div className={`pack-bottle pack-bottle--${pid}`} key={pid}>
-                <img
-                  src={assetUrl(
-                    thumbnail
-                      ? `/images/${pid}-pack-thumb.webp`
-                      : products[pid].packshot!,
-                  )}
-                  width={pid === "fresh" ? 1122 : 1254}
-                  height={pid === "fresh" ? 1402 : 1254}
-                  alt={
-                    thumbnail
-                      ? ""
-                      : `${products[pid].name}, ${products[pid].size}`
-                  }
-                  loading="lazy"
-                />
-              </div>
+      {rows.map((count, row) => (
+        <div className="pack-row" key={row}>
+          {Array.from({ length: count }, (_, index) =>
+            (id === "kit" ? (["balance", "hydra"] as const) : [id]).map(
+              (pid) => (
+                <span className={`pack-bottle pack-bottle--${pid}`} key={`${index}-${pid}`}>
+                  <img
+                    src={assetUrl(products[pid].packshot!)}
+                    width={packWidth(pid)}
+                    height={packHeight(pid)}
+                    alt=""
+                    loading="lazy"
+                  />
+                </span>
+              ),
             ),
           )}
         </div>
@@ -222,15 +249,18 @@ export function ProductOffer({
   ];
   const contact = `/sac?${new URLSearchParams({ produto: id, quantidade: String(quantity) })}`;
   const Heading = productPage ? "h1" : "h2";
+  const unit = (q: Quantity) =>
+    id === "kit" ? (q === 1 ? "kit" : "kits") : q === 1 ? "unidade" : "unidades";
+  const packIds: SingleProductId[] = id === "kit" ? ["balance", "hydra"] : [id];
   return (
     <section
-      className={`product-offer product-offer--${id}${productPage ? " product-offer--page" : ""}`}
+      className={`offer offer--${id}${productPage ? " offer--page" : " section"}`}
       id={id === "kit" ? "rituais" : "escolher"}
       aria-labelledby={titleId}
     >
-      <div className="product-wrap">
+      <div className="wrap">
         {productPage && (
-          <nav className="product-breadcrumb" aria-label="Localização">
+          <nav className="breadcrumb" aria-label="Localização">
             <Link to="/#produtos">
               <ArrowLeft size={15} aria-hidden="true" />
               Toda a linha
@@ -239,21 +269,10 @@ export function ProductOffer({
             <span>{p.name}</span>
           </nav>
         )}
-        <div className="product-offer-grid">
-          <div className="product-heading">
-            <p className="product-eyebrow">
-              {p.moment} · {p.size}
-            </p>
-            <Heading id={titleId}>{p.name}</Heading>
-            <p className="product-heading-line">
-              {id === "kit" ? "Dois cuidados, um kit." : p.title}
-            </p>
-          </div>
-          <div className="product-gallery">
+        <div className="offer-grid">
+          <div className="gallery">
             <div
-              className={`product-stage${view === "pack" ? " product-stage--pack" : ""}`}
-              data-moment={productPage ? "picture-develops" : undefined}
-              data-moment-opts='{"look":"film","duration":1200}'
+              className={`stage${view === "pack" ? " stage--pack" : ""}`}
               role="region"
               aria-label={`Galeria de ${p.name}`}
               tabIndex={0}
@@ -286,7 +305,7 @@ export function ProductOffer({
                 <img
                   src={assetUrl(scenePhoto(id))}
                   srcSet={`${assetUrl(smallPhoto(id))} ${id === "kit" ? 640 : 560}w, ${assetUrl(scenePhoto(id))} ${id === "kit" ? 1254 : 1120}w`}
-                  sizes="(max-width: 760px) calc(100vw - 40px), 49vw"
+                  sizes="(max-width: 900px) calc(100vw - 40px), 560px"
                   width={id === "kit" ? 1254 : 1120}
                   height={id === "kit" ? 1254 : 1120}
                   alt={p.imageAlt}
@@ -296,7 +315,7 @@ export function ProductOffer({
               )}
             </div>
             <div
-              className="product-gallery-views"
+              className="gallery-views"
               role="group"
               aria-label={`Imagens de ${p.name}`}
             >
@@ -309,46 +328,50 @@ export function ProductOffer({
                 <img
                   src={assetUrl(`/images/${id}-scene-160.webp`)}
                   alt=""
-                  width="90"
-                  height="90"
+                  width="160"
+                  height="160"
                   loading="lazy"
                 />
-                <span>Na rotina</span>
               </button>
               <button
                 type="button"
+                className="gallery-pack-thumb"
                 aria-label="Ver embalagens"
                 aria-pressed={view === "pack"}
                 onClick={() => setView("pack")}
               >
-                <div className="product-thumb-pack">
-                  <ProductPack id={id} quantity={1} thumbnail />
-                </div>
-                <span>Embalagens</span>
+                {packIds.map((pid) => (
+                  <img
+                    key={pid}
+                    src={assetUrl(`/images/${pid}-pack-thumb.webp`)}
+                    alt=""
+                    width="80"
+                    height="80"
+                    loading="lazy"
+                  />
+                ))}
               </button>
+              <p>
+                {view === "scene"
+                  ? "Foto de ambientação"
+                  : `${contents.description}`}
+              </p>
             </div>
           </div>
-          <div className="product-purchase-panel">
-            <p className="product-description">{p.description}</p>
-            <dl className="product-facts">
-              <div>
-                <dt>{id === "kit" ? "Em cada kit" : "Apresentação"}</dt>
-                <dd>
-                  {id === "kit"
-                    ? "1 Balance + 1 Hydra"
-                    : id === "fresh"
-                      ? "Roll-on"
-                      : id === "balance"
-                        ? "Espuma"
-                        : "Gel"}
-                </dd>
-              </div>
-              <div>
-                <dt>Conteúdo</dt>
-                <dd>{p.size}</dd>
-              </div>
-            </dl>
-            <fieldset className="product-quantities">
+          <div className="purchase">
+            <p className="eyebrow">
+              {p.moment} · {p.size}
+            </p>
+            <Heading id={titleId} className="product-name">
+              {p.name}
+            </Heading>
+            <p className="purchase-line">
+              {id === "kit"
+                ? "Limpeza e hidratação em um só kit."
+                : chapters[id].line}
+            </p>
+            <p className="purchase-description">{p.description}</p>
+            <fieldset className="quantities">
               <legend>
                 Escolha a quantidade {id === "kit" ? "de kits" : "de unidades"}
               </legend>
@@ -367,56 +390,49 @@ export function ProductOffer({
                       onChange={() => choose(q)}
                     />
                     <strong>{q}</strong>
-                    <span>
-                      {id === "kit"
-                        ? q === 1
-                          ? "kit"
-                          : "kits"
-                        : q === 1
-                          ? "unidade"
-                          : "unidades"}
-                    </span>
+                    <span>{unit(q)}</span>
+                    <small>
+                      {offerContents(id, q).jars}{" "}
+                      {offerContents(id, q).jars === 1 ? "frasco" : "frascos"}
+                    </small>
                   </label>
                 ))}
               </div>
             </fieldset>
             <p
-              className="product-selection-summary"
+              className="selection-summary"
               aria-live="polite"
               aria-atomic="true"
             >
               {contents.description} · {contents.jars}{" "}
               {contents.jars === 1 ? "frasco" : "frascos"} no total
             </p>
-            <div className="product-price">
+            <div className="purchase-action">
               {available ? (
-                <strong>{formatPrice(offer.priceInCents!)}</strong>
+                <>
+                  <strong className="price">
+                    {formatPrice(offer.priceInCents!)}
+                  </strong>
+                  <a href={offer.checkoutUrl!} className="button button--wide">
+                    Comprar {contents.label}
+                    <ArrowRight size={18} aria-hidden="true" />
+                  </a>
+                </>
               ) : (
-                <p>Valores e disponibilidade com a equipe</p>
+                <>
+                  <Link to={contact} className="button button--wide">
+                    Consultar com a equipe
+                    <ArrowRight size={18} aria-hidden="true" />
+                  </Link>
+                  <p className="purchase-note">
+                    <Headphones size={16} aria-hidden="true" />
+                    Valores e disponibilidade informados pela equipe Dona de
+                    Mim.
+                  </p>
+                </>
               )}
             </div>
-            {available ? (
-              <a
-                href={offer.checkoutUrl!}
-                className="catalog-action product-purchase-action"
-              >
-                Comprar {contents.label}
-                <ArrowUpRight size={18} aria-hidden="true" />
-              </a>
-            ) : (
-              <Link
-                to={contact}
-                className="catalog-action product-purchase-action"
-              >
-                Consultar com a equipe
-                <ArrowUpRight size={18} aria-hidden="true" />
-              </Link>
-            )}
-            <p className="product-contact-note">
-              <Headphones size={15} aria-hidden="true" />
-              Atendimento da Dona de Mim para ajudar na sua escolha.
-            </p>
-            <div className="product-commercial-tabs">
+            <div className="commercial-tabs">
               <div role="tablist" aria-label="Informações de compra">
                 {info.map((item, i) => (
                   <button
@@ -460,21 +476,18 @@ export function ProductOffer({
                 </div>
               ))}
             </div>
+            {id === "kit" && (
+              <p className="kit-links">
+                Prefere escolher separadamente?{" "}
+                {lineIds.map((pid) => (
+                  <Link to={`/${pid}`} key={pid}>
+                    {products[pid].name}
+                  </Link>
+                ))}
+              </p>
+            )}
           </div>
         </div>
-        {id === "kit" && (
-          <div className="product-kit-links">
-            <span>Prefere escolher separadamente?</span>
-            <div>
-              {lineIds.map((pid) => (
-                <Link to={`/${pid}`} key={pid}>
-                  {products[pid].name}
-                  <ArrowUpRight size={15} aria-hidden="true" />
-                </Link>
-              ))}
-            </div>
-          </div>
-        )}
       </div>
     </section>
   );
@@ -484,25 +497,21 @@ export function ProductInformation({ id }: { id: SingleProductId }) {
   const p = products[id];
   return (
     <section
-      className={`product-formula-section product-formula-section--${id}`}
-      aria-labelledby="product-formula-section-title"
+      className={`information information--${id} section`}
+      aria-labelledby="information-title"
     >
-      <div className="product-wrap information-grid">
+      <div className="wrap information-grid">
         <div className="information-formula">
-          <p className="product-eyebrow">O cuidado de perto</p>
-          <h2 id="product-formula-section-title">Na fórmula de {p.name}.</h2>
-          <p>Conheça os ingredientes que fazem parte deste cuidado.</p>
-          <dl>
-            {p.ingredients.slice(0, 3).map(([name, amount]) => (
-              <div key={name}>
-                <dt>{name}</dt>
-                <dd>{amount}</dd>
-              </div>
-            ))}
-          </dl>
+          <p className="eyebrow">O cuidado de perto</p>
+          <h2 id="information-title">Na fórmula de {p.name}.</h2>
+          <p>
+            Ingredientes e concentrações conforme o rótulo. Consulte a
+            composição completa quando quiser.
+          </p>
+          <FormulaList id={id} limit={6} />
           <CompositionButton id={id} />
         </div>
-        <div className="information-accordions">
+        <div className="information-details">
           <details open>
             <summary>
               Como usar
@@ -531,12 +540,12 @@ export function ProductInformation({ id }: { id: SingleProductId }) {
               da embalagem e a orientação profissional.
             </p>
           </details>
-          <Link to={`/sac?produto=${id}&quantidade=1`} className="product-help">
-            Tem uma dúvida sobre {p.name}?
-            <span>
+          <Link to={`/sac?produto=${id}&quantidade=1`} className="help-link">
+            <span>Tem uma dúvida sobre {p.name}?</span>
+            <strong>
               Fale com a equipe
-              <ArrowUpRight size={16} aria-hidden="true" />
-            </span>
+              <ArrowRight size={16} aria-hidden="true" />
+            </strong>
           </Link>
         </div>
       </div>
@@ -545,49 +554,48 @@ export function ProductInformation({ id }: { id: SingleProductId }) {
 }
 
 export function RelatedProducts({ id }: { id: SingleProductId }) {
+  const kit = products.kit;
   return (
-    <section className="related-products" aria-labelledby="related-title">
-      <div className="product-wrap">
-        <div className="related-heading">
+    <section className="line line--related section" aria-labelledby="related-title">
+      <div className="wrap">
+        <div className="section-heading">
           <div>
-            <p className="product-eyebrow">Explore a linha</p>
+            <p className="eyebrow">Explore a linha</p>
             <h2 id="related-title">O cuidado continua.</h2>
           </div>
-          <Link to="/#produtos">
+          <Link to="/#produtos" className="text-link">
             Ver todos os produtos
-            <ArrowUpRight size={17} aria-hidden="true" />
+            <ArrowRight size={17} aria-hidden="true" />
           </Link>
         </div>
-        <div className="related-grid">
+        <div className="line-grid">
           {lineIds
             .filter((pid) => pid !== id)
             .map((pid) => (
-              <Link
-                to={`/${pid}`}
-                key={pid}
-                className={`related-product related-product--${pid}`}
-              >
-                <div className="related-photo">
-                  <img
-                    src={assetUrl(`/images/${pid}-scene-160.webp`)}
-                    srcSet={`${assetUrl(`/images/${pid}-scene-160.webp`)} 160w, ${assetUrl(`/images/${pid}-scene-280.webp`)} 280w`}
-                    sizes="(max-width: 360px) 84px, (max-width: 1000px) 104px, 140px"
-                    alt={products[pid].imageAlt}
-                    width="560"
-                    height="560"
-                    loading="lazy"
-                  />
-                </div>
-                <div>
-                  <p className="product-eyebrow">
-                    {chapters[pid].noun} · {products[pid].size}
-                  </p>
-                  <h3>{products[pid].name}</h3>
-                  <p>{products[pid].moment}</p>
-                </div>
-                <ArrowUpRight size={22} aria-hidden="true" />
-              </Link>
+              <LineCard id={pid} key={pid} />
             ))}
+          <Link to="/#rituais" className="line-card line-card--kit">
+            <div className="line-card-figure line-card-figure--photo">
+              <img
+                src={assetUrl("/images/kit-refined-640.webp")}
+                width="640"
+                height="640"
+                alt={kit.imageAlt}
+                loading="lazy"
+              />
+            </div>
+            <div className="line-card-body">
+              <h3>Kit</h3>
+              <p className="line-card-category">Balance + Hydra · {kit.size}</p>
+              <p className="line-card-text">
+                Limpeza e hidratação juntas, com um frasco de cada produto.
+              </p>
+              <span className="text-link">
+                Conhecer o kit
+                <ArrowRight size={17} aria-hidden="true" />
+              </span>
+            </div>
+          </Link>
         </div>
       </div>
     </section>

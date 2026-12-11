@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Eye, HeartHandshake, Headphones, Plus, X } from "lucide-react";
-import { assetUrl } from "./paths";
 
 const careItems = [
   {
@@ -22,24 +21,21 @@ const careItems = [
 ];
 export function RitualCare() {
   return (
-    <section className="ritual-care" aria-labelledby="ritual-care-title">
-      <div className="ritual-care-inner">
-        <div className="ritual-care-heading">
-          <img
-            src={assetUrl("/brand/symbol.svg")}
-            width="58"
-            height="66"
-            alt=""
-          />
-          <h2 id="ritual-care-title">De corpo inteiro.</h2>
-          <p>O cuidado íntimo faz parte do seu dia.</p>
+    <section className="care section" aria-labelledby="care-title">
+      <span className="care-symbol" aria-hidden="true" />
+      <div className="wrap">
+        <div className="care-heading">
+          <p className="eyebrow">De corpo inteiro</p>
+          <h2 id="care-title">A liberdade de cuidar do que é seu.</h2>
+          <p>
+            O cuidado íntimo pede clareza e delicadeza. A Dona de Mim aproxima
+            as duas em uma linha para a sua rotina, no seu ritmo.
+          </p>
         </div>
-        <ul>
+        <ul className="care-list">
           {careItems.map(({ title, text, Icon }) => (
             <li key={title}>
-              <span className="ritual-care-icon">
-                <Icon size={23} strokeWidth={1.4} />
-              </span>
+              <Icon size={26} strokeWidth={1.3} aria-hidden="true" />
               <h3>{title}</h3>
               <p>{text}</p>
             </li>
@@ -80,25 +76,18 @@ const questions = [
 export function RitualFAQ() {
   const [open, setOpen] = useState<number | null>(0);
   return (
-    <section
-      className="ritual-faq"
-      id="duvidas"
-      aria-labelledby="ritual-faq-title"
-    >
-      <div className="ritual-faq-inner">
+    <section className="faq section" id="duvidas" aria-labelledby="faq-title">
+      <div className="wrap faq-grid">
         <div className="faq-heading">
-          <p className="dona-eyebrow">Vamos conversar</p>
-          <h2 id="ritual-faq-title">
-            Suas dúvidas,
-            <br />
-            com clareza.
-          </h2>
+          <p className="eyebrow">Vamos conversar</p>
+          <h2 id="faq-title">Suas dúvidas, com clareza.</h2>
           <p>Encontre as informações sobre a linha e o seu pedido.</p>
-          <Link to="/sac" className="faq-contact">
-            Falar com a equipe <Headphones size={17} />
+          <Link to="/sac" className="button button--outline">
+            <Headphones size={18} aria-hidden="true" />
+            Falar com a equipe
           </Link>
         </div>
-        <div className="ritual-faq-list">
+        <div className="faq-list">
           {questions.map(([question, answer], index) => (
             <details key={question} open={open === index}>
               <summary
@@ -108,7 +97,7 @@ export function RitualFAQ() {
                 }}
               >
                 {question}
-                <span>
+                <span aria-hidden="true">
                   {open === index ? <X size={16} /> : <Plus size={16} />}
                 </span>
               </summary>
@@ -116,10 +105,6 @@ export function RitualFAQ() {
             </details>
           ))}
         </div>
-        <Link to="/sac" className="ritual-help-link button">
-          <Headphones size={18} />
-          Falar com a equipe
-        </Link>
       </div>
     </section>
   );

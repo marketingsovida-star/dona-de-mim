@@ -5,8 +5,7 @@ import { assetUrl } from "./paths";
 export function BannerHero() {
   return (
     <section
-      className="dona-banner hero"
-      data-enter
+      className="dona-banner"
       aria-labelledby="banner-title"
     >
       <div className="dona-banner-scene">
@@ -42,7 +41,7 @@ export function BannerHero() {
                 para hidratar. Espuma de 150 ml e gel de 120 g.
               </span>
             </p>
-            <Link to="/#rituais" className="ritual-action dona-banner-cta">
+            <Link to="/#rituais" className="button dona-banner-cta">
               Conhecer o kit
             </Link>
           </div>
@@ -51,15 +50,15 @@ export function BannerHero() {
       <div className="dona-banner-ribbon" aria-label="Cuidados Dona de Mim">
         <span>
           <Flower2 size={20} aria-hidden="true" />
-          Limpeza íntima
+          Limpeza
         </span>
         <span>
           <Droplets size={20} aria-hidden="true" />
-          Hidratação íntima
+          Hidratação
         </span>
         <span>
           <Leaf size={20} aria-hidden="true" />
-          Composição completa
+          Frescor
         </span>
       </div>
     </section>
