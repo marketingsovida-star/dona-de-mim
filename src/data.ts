@@ -92,7 +92,8 @@ export const products: Record<ProductId, Product> = {
 export const fresh = {
   name: "Fresh",
   category: "Desodorante íntimo em roll-on",
-  image: "/images/fresh-miv.webp",
+  image: "/images/fresh-official-20261211.webp",
+  size: "70 ml",
   title: "Frescor no seu próprio ritmo.",
   description:
     "Um gesto prático para acompanhar a sua rotina. O próximo cuidado da linha Dona de Mim.",

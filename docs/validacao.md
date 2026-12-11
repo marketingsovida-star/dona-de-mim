@@ -32,3 +32,9 @@ Domínio real: usedonademim.com.br. Nenhuma alteração na Cloudflare. Preços e
 ## Ajuste de tamanho — 11/12/2026
 
 Escala do conjunto de textos e botão alterada de 0,95 para 0,90: redução visual de aproximadamente 5,3% em relação à versão anterior. Build e pré-renderização aprovados; a conferência existente das 26 dimensões passou novamente, preservando título em uma linha, parágrafo em três e alinhamento. Capturas desktop e celular revisadas. Verificação focada nesse ajuste de CSS.
+
+## Imagens enviadas pelo cliente — 11/12/2026
+
+Substituídos o banner e o mockup Fresh pelas duas imagens recebidas. Originais convertidos para WebP com versões responsivas, sem imagem gerada ou alteração dos rótulos; origem e hashes em [imagens-cliente-20261211.json](imagens-cliente-20261211.json). A seção Fresh usa a embalagem inteira com ajuste `contain` e identifica 70 ml, conforme o novo rótulo. O status de próximo lançamento foi mantido. O kit de ofertas continua sendo Balance + Hydra.
+
+Banner conferido em 26 tamanhos de tela com limites conservadores dos três produtos, incluindo Fresh: sem cortes, sobreposição do texto, overflow ou erro de execução; título em uma linha, descrição em três, faixa na primeira tela e cabeçalho oculto sobre o banner preservados. Navegação, CTA repetido e menu conferidos. Evidência em [imagens-cliente-check.json](imagens-cliente-check.json). Capturas em 1440, 1024, 820, 768 e 390 px revisadas. Enquadramento, transição do fundo e leitura conferidos; metadados de compartilhamento usam o novo banner. Validação focada nesta atualização de imagens.

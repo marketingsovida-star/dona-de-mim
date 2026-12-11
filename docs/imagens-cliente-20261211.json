@@ -1,0 +1,64 @@
+{
+  "date": "2026-12-11",
+  "origin": "Imagens enviadas pelo usuário",
+  "processing": "Conversão e redução para WebP; sem geração de imagem ou alteração dos rótulos. Enquadramento e transições feitos por CSS.",
+  "assets": [
+    {
+      "kind": "banner",
+      "source": "C:/Users/auxil/AppData/Local/Temp/codex-clipboard-980bcaba-86a5-4311-9e11-deed2f665914.png",
+      "source_sha256": "abc6e1670e17adfe0a5b172f641acd1ff0ff5cabc2d8dd79ab6f86170f18c177",
+      "source_size": [
+        1920,
+        1080
+      ],
+      "files": [
+        {
+          "path": "public/images/banner-garden-20261211.webp",
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "path": "public/images/banner-garden-20261211-1280.webp",
+          "size": [
+            1280,
+            720
+          ]
+        },
+        {
+          "path": "public/images/banner-garden-20261211-640.webp",
+          "size": [
+            640,
+            360
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "Fresh",
+      "source": "C:/Users/auxil/Downloads/Fresh.png",
+      "source_sha256": "d2390bcb918ca7187121223e2b1fd4f50bced20de455d6be32ce18782fe3f56a",
+      "source_size": [
+        1122,
+        1402
+      ],
+      "files": [
+        {
+          "path": "public/images/fresh-official-20261211.webp",
+          "size": [
+            1122,
+            1402
+          ]
+        },
+        {
+          "path": "public/images/fresh-official-20261211-560.webp",
+          "size": [
+            560,
+            700
+          ]
+        }
+      ]
+    }
+  ]
+}

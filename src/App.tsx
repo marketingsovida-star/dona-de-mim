@@ -23,7 +23,7 @@ import {
 function Meta({
   title = "Dona de Mim — De corpo inteiro.",
   description = "Balance e Hydra: limpeza e hidratação para o seu cuidado íntimo. Conheça a linha Dona de Mim.",
-  image = "/images/hero-background-desktop.webp",
+  image = "/images/banner-garden-20261211.webp",
 }: {
   title?: string;
   description?: string;
@@ -240,16 +240,20 @@ function Fresh() {
         <div className="fresh-image">
           <img
             src={assetUrl(fresh.image)}
-            alt="Fresh, desodorante íntimo em roll-on da Dona de Mim, no conceito visual da linha"
-            width="1151"
-            height="1367"
+            srcSet={`${assetUrl("/images/fresh-official-20261211-560.webp")} 560w, ${assetUrl(fresh.image)} 1122w`}
+            sizes="(max-width: 760px) 80vw, 440px"
+            alt="Fresh, desodorante íntimo em roll-on Dona de Mim, 70 ml, com o rótulo atual"
+            width="1122"
+            height="1402"
             loading="lazy"
           />
         </div>
         <div className="fresh-copy">
           <p className="dona-eyebrow">Em breve na sua rotina</p>
           <h2 id="fresh-title">{fresh.name}</h2>
-          <p className="fresh-category">{fresh.category}</p>
+          <p className="fresh-category">
+            {fresh.category} · {fresh.size}
+          </p>
           <p className="fresh-tagline">{fresh.title}</p>
           <p>{fresh.description}</p>
           <span className="fresh-status">{fresh.status}</span>

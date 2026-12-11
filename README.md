@@ -19,14 +19,14 @@ Prévia local em `http://127.0.0.1:5193/`. O build gera a homepage, Balance, Hyd
 - `/balance`: espuma de limpeza íntima de 150 ml; opções de 1, 3 e 5 frascos.
 - `/hydra`: gel hidratante íntimo de 120 g; opções de 1, 3 e 5 frascos.
 - Kit na homepage: 1, 3 e 5 kits, com dois produtos por kit.
-- Fresh: seção de próximo lançamento, com imagem do MIV. Para substituir o mockup, atualizar `public/images/fresh-miv.webp`; textos em `src/data.ts`.
+- Fresh: próximo lançamento de 70 ml, com mockup atualizado enviado em 11/12/2026; imagem em `public/images/fresh-official-20261211.webp` e versão de 560 px. Textos em `src/data.ts`.
 - `/sac`: atendimento integrado à central, com anexos e protocolo.
 
 MIV respeitado: Italiana e DM Sans, marfim `#F5EBDD`, ameixa `#64365E`, lilás `#CEB4DB`, malva `#AB94BE`, sálvia `#A5B894` e oliva `#647043`. Logos SVG oficiais, fontes locais e licenças em `public/fonts/`. A estrutura comercial e as proporções seguem a Elunary; as imagens, composições, textos e estilos foram adaptados à Dona de Mim.
 
-Rótulos atuais: Balance 150 ml e Hydra 120 g. Não são usados os campos antigos de dose/rendimento do cadastro para estimar duração de uso. A composição e as concentrações ficam em `src/data.ts` e em modais acessíveis, com fechamento por Escape e retorno de foco.
+Rótulos atuais: Balance 150 ml, Hydra 120 g e Fresh 70 ml. Não são usados os campos antigos de dose/rendimento do cadastro para estimar duração de uso. A composição e as concentrações ficam em `src/data.ts` e em modais acessíveis, com fechamento por Escape e retorno de foco.
 
-As ambientações de campanha foram geradas com `image_gen` a partir dos mockups enviados. As galerias preservam os mockups originais, repetidos em HTML para mostrar a quantidade exata de frascos; as imagens geradas não são usadas para inventar contagens. Ferramenta, prompts e arquivos em [docs/imagens-prompts.json](docs/imagens-prompts.json) e [docs/refinamento-imagens.json](docs/refinamento-imagens.json). O banner de fundo usa os arquivos e prompts de [docs/banner-fundo-prompts.json](docs/banner-fundo-prompts.json). O Fresh usa a imagem extraída do MIV, com a troca futura prevista. Não há fotografias de terceiros ou imagens temporárias do Drive.
+As ambientações de campanha foram geradas com `image_gen` a partir dos mockups enviados. As galerias preservam os mockups originais, repetidos em HTML para mostrar a quantidade exata de frascos; as imagens geradas não são usadas para inventar contagens. Ferramenta, prompts e arquivos em [docs/imagens-prompts.json](docs/imagens-prompts.json) e [docs/refinamento-imagens.json](docs/refinamento-imagens.json). O banner e o mockup Fresh atuais foram enviados pelo usuário em 11/12/2026, substituindo as versões anteriores. Arquivos e origem em [docs/imagens-cliente-20261211.json](docs/imagens-cliente-20261211.json). As imagens anteriores ficam registradas nos respectivos manifests. Não há fotografias de terceiros ou imagens temporárias do Drive.
 
 ## Ofertas
 

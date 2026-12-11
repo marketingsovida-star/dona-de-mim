@@ -11,28 +11,18 @@ export function BannerHero() {
     >
       <div className="dona-banner-scene">
         <div className="dona-banner-ambient" aria-hidden="true" />
-        <picture className="dona-banner-background">
-          <source
-            media="(max-height: 550px) and (min-width: 480px)"
-            srcSet={assetUrl("/images/hero-background-desktop.webp")}
-          />
-          <source
-            media="(max-width: 600px)"
-            srcSet={assetUrl("/images/hero-background-mobile.webp")}
-          />
-          <source
-            media="(max-width: 999px)"
-            srcSet={assetUrl("/images/hero-background-tablet.webp")}
-          />
+        <div className="dona-banner-background">
           <img
             className="dona-banner-image"
-            src={assetUrl("/images/hero-background-desktop.webp")}
-            alt="Balance e Hydra sobre pedra clara, com rosas e linho lilás"
-            width="1774"
-            height="887"
+            src={assetUrl("/images/banner-garden-20261211.webp")}
+            srcSet={`${assetUrl("/images/banner-garden-20261211-1280.webp")} 1280w, ${assetUrl("/images/banner-garden-20261211.webp")} 1920w`}
+            sizes="(max-width: 999px) 200vw, 100vw"
+            alt="Hydra, Balance e Fresh entre rosas, sobre pedra natural junto à água"
+            width="1920"
+            height="1080"
             fetchPriority="high"
           />
-        </picture>
+        </div>
         <div className="dona-banner-copy">
           <div className="dona-banner-message">
             <h1 id="banner-title">De corpo inteiro.</h1>
