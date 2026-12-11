@@ -224,10 +224,10 @@ div.palco--foto::after { display: none; }
 .selos a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .selos svg { color: var(--oliva); }
 .abas { margin-top: 20px; border-top: 1px solid var(--fio); }
-.abas [role="tablist"] { display: flex; gap: 26px; }
+.abas [role="tablist"] { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 26px; }
 .abas [role="tab"] { padding: 12px 0 10px; border: 0; border-top: 2px solid transparent; margin-top: -1px; background: none; font-weight: 600; font-size: 17px; opacity: 0.7; }
 .abas [role="tab"][aria-selected="true"] { border-top-color: var(--ameixa); color: var(--ameixa); opacity: 1; }
-.abas [role="tabpanel"] { font-size: 17px; }
+.abas [role="tabpanel"] { padding-top: 6px; font-size: 17px; text-align: center; }
 .no-kit { display: none; }
 .compra--kit .no-kit { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: auto; padding-top: 22px; }
 .no-kit a { display: flex; align-items: center; gap: 14px; padding: 12px 16px; border: 1px solid #64365e26; border-radius: 14px; background: #64365e0d; text-decoration: none; transition: border-color 0.2s; }

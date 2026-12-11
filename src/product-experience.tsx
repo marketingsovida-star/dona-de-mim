@@ -330,16 +330,16 @@ export function ProductOffer({
     id === "kit" ? (q === 1 ? "kit" : "kits") : q === 1 ? "unidade" : "unidades";
   const info = [
     {
-      title: "Entrega",
-      text: "O frete e o prazo são calculados pelo seu CEP antes de finalizar o pedido.",
+      title: "Garantia",
+      text: "Você tem 7 dias de garantia após receber o pedido. Se tiver qualquer questão com a sua compra, fale com o nosso atendimento e nós resolveremos, sem burocracia.",
     },
     {
-      title: "Pagamento",
-      text: "As formas de pagamento aparecem no checkout, antes de você concluir a compra.",
+      title: "Meios de pagamento",
+      text: "O pagamento é processado de forma segura no checkout. As opções disponíveis e o parcelamento aparecem antes de você finalizar o pedido.",
     },
     {
-      title: "Trocas",
-      text: "Fale com o atendimento da Dona de Mim para conhecer as condições de troca e devolução.",
+      title: "Meios de envio",
+      text: "Enviamos para todo o Brasil. O prazo é calculado pelo seu CEP e aparece no checkout antes de você finalizar o pedido.",
     },
   ];
   const scene =
@@ -511,8 +511,7 @@ export function ProductOffer({
                 </Link>
               </li>
             </ul>
-            {available && (
-              <div className="abas">
+            <div className="abas">
                 <div role="tablist" aria-label="Informações de compra">
                   {info.map((item, i) => (
                     <button
@@ -556,7 +555,6 @@ export function ProductOffer({
                   </div>
                 ))}
               </div>
-            )}
             <div className="no-kit">
               {ids.map((pid) => (
                 <Link to={`/${pid}`} key={pid} aria-label={`Conhecer ${products[pid].name}`}>
