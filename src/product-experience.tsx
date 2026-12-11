@@ -1,6 +1,9 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import {
+  CreditCard,
+  HeartHandshake,
+  Truck,
   ArrowRight,
   Atom,
   ChevronDown,
@@ -331,14 +334,17 @@ export function ProductOffer({
   const info = [
     {
       title: "Garantia",
+      icon: HeartHandshake,
       text: "Você tem 7 dias de garantia após receber o pedido. Se tiver qualquer questão com a sua compra, fale com o nosso atendimento e nós resolveremos, sem burocracia.",
     },
     {
       title: "Meios de pagamento",
+      icon: CreditCard,
       text: "O pagamento é processado de forma segura no checkout. As opções disponíveis e o parcelamento aparecem antes de você finalizar o pedido.",
     },
     {
       title: "Meios de envio",
+      icon: Truck,
       text: "Enviamos para todo o Brasil. O prazo é calculado pelo seu CEP e aparece no checkout antes de você finalizar o pedido.",
     },
   ];
@@ -538,10 +544,12 @@ export function ProductOffer({
                         tabs.current[next]?.focus();
                       }}
                     >
+                      <item.icon size={19} aria-hidden="true" />
                       {item.title}
                     </button>
                   ))}
                 </div>
+                <div className="abas-paineis">
                 {info.map((item, i) => (
                   <div
                     id={`${tabId}-${i}-panel`}
@@ -554,29 +562,8 @@ export function ProductOffer({
                     <p>{item.text}</p>
                   </div>
                 ))}
+                </div>
               </div>
-            <div className="no-kit">
-              {ids.map((pid) => (
-                <Link to={`/${pid}`} key={pid} aria-label={`Conhecer ${products[pid].name}`}>
-                  <span className="no-kit-foto">
-                    <img
-                      className="bottle"
-                      src={assetUrl(cutout(pid))}
-                      width={cutSize[pid][0]}
-                      height={cutSize[pid][1]}
-                      alt=""
-                      loading="lazy"
-                    />
-                  </span>
-                  <span>
-                    <strong>{products[pid].name}</strong>
-                    <small>
-                      {products[pid].moment} · {products[pid].size}
-                    </small>
-                  </span>
-                </Link>
-              ))}
-            </div>
           </div>
         </Reveal>
 
