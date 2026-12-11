@@ -1,6 +1,24 @@
-import { useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { ArrowLeft, ArrowRight, Plus } from "lucide-react";
+import {
+  ArrowRight,
+  Atom,
+  ChevronDown,
+  Droplet,
+  Droplets,
+  Feather,
+  FlaskConical,
+  Flower2,
+  Headphones,
+  Hexagon,
+  Info,
+  Leaf,
+  ListChecks,
+  Sparkles,
+  Sprout,
+  Waves,
+  type LucideIcon,
+} from "lucide-react";
 import {
   canPurchase,
   formatPrice,
@@ -16,212 +34,281 @@ import { assetUrl } from "./paths";
 import { CompositionButton } from "./composition-dialog";
 
 export const lineIds: SingleProductId[] = ["balance", "hydra", "fresh"];
-const chapters = {
+
+const chapters: Record<
+  SingleProductId,
+  {
+    anchor: string;
+    title: ReactNode;
+    text: string;
+    line: string;
+  }
+> = {
   balance: {
-    number: "01",
-    verb: "Limpar",
-    noun: "Limpeza",
     anchor: "balance-produto",
-    article: "o",
-    line: "Limpeza suave para trazer leveza ao cuidado íntimo de todos os dias.",
+    title: (
+      <>
+        Limpeza delicada para a sua <em>rotina íntima</em>
+      </>
+    ),
+    text: "Espuma de limpeza íntima com própolis, betaína, inulina e pantenol. Leveza para o cuidado de todos os dias.",
+    line: "Limpeza suave para o cuidado íntimo de todos os dias.",
   },
   hydra: {
-    number: "02",
-    verb: "Hidratar",
-    noun: "Hidratação",
     anchor: "hydra-ativos",
-    article: "o",
-    line: "Hidratação e conforto para cuidar da sua intimidade no seu tempo.",
+    title: (
+      <>
+        Hidratação e conforto <em>no seu tempo</em>
+      </>
+    ),
+    text: "Gel hidratante íntimo com ácido hialurônico, glicerina e pantenol. Para cuidar da sua intimidade e sentir-se bem.",
+    line: "Hidratação e conforto para cuidar da sua intimidade.",
   },
   fresh: {
-    number: "03",
-    verb: "Refrescar",
-    noun: "Frescor",
     anchor: "fresh",
-    article: "o",
+    title: (
+      <>
+        Frescor em um <em>gesto prático</em>
+      </>
+    ),
+    text: "Desodorante íntimo em roll-on com Hexatrate, betaína, pantenol e óleo de lavanda. Acompanha o seu ritmo.",
     line: "Frescor em um gesto prático que acompanha o seu ritmo.",
   },
 };
-const smallPhoto = (id: ProductId) =>
-  id === "kit"
-    ? "/images/kit-refined-640.webp"
-    : id === "fresh"
-      ? "/images/fresh-campaign-560.webp"
-      : `/images/intro-${id}-560.webp`;
-const scenePhoto = (id: ProductId) =>
-  id === "kit" ? "/images/kit-refined.webp" : products[id].image;
-const packWidth = (id: SingleProductId) => (id === "fresh" ? 1122 : 1254);
-const packHeight = (id: SingleProductId) => (id === "fresh" ? 1402 : 1254);
+
+const icons: Record<string, LucideIcon> = {
+  Própolis: Hexagon,
+  Betaína: Leaf,
+  Inulina: Sprout,
+  Pantenol: Sparkles,
+  "Óleo essencial de melaleuca": Flower2,
+  "Beta-glucana": Atom,
+  "Ácido hialurônico": Droplets,
+  Glicerina: Droplet,
+  TCM: FlaskConical,
+  Essência: Flower2,
+  Hexatrate: Waves,
+  "Matte Sense": Feather,
+  "Óleo de lavanda": Flower2,
+};
+
+const cutout = (id: SingleProductId) => `/images/${id}-cut.webp`;
+const cutSize = {
+  balance: [496, 1147],
+  hydra: [356, 961],
+  fresh: [676, 1326],
+} as const;
 /** Ingredientes com concentração declarada no rótulo. */
 const actives = (id: SingleProductId) =>
   products[id].ingredients.filter(([, amount]) => amount.includes("%"));
 
-function LineCard({ id }: { id: SingleProductId }) {
-  const p = products[id];
-  return (
-    <Link to={`/${id}`} className={`line-card line-card--${id}`}>
-      <div className="line-card-figure">
-        <img
-          src={assetUrl(p.packshot!)}
-          width={packWidth(id)}
-          height={packHeight(id)}
-          alt={`${p.name}, ${p.moment.toLowerCase()}, ${p.size}`}
-          loading="lazy"
-        />
-      </div>
-      <div className="line-card-body">
-        <h3>{p.name}</h3>
-        <p className="line-card-category">
-          {p.moment} · {p.size}
-        </p>
-        <p className="line-card-text">{chapters[id].line}</p>
-        <span className="text-link">
-          Conhecer {p.name}
-          <ArrowRight size={17} aria-hidden="true" />
-        </span>
-      </div>
-    </Link>
-  );
-}
-
-export function ProductLineIntro() {
-  return (
-    <section
-      className="line section"
-      id="produtos"
-      aria-labelledby="line-title"
-    >
-      <div className="wrap">
-        <div className="section-heading">
-          <div>
-            <p className="eyebrow">A linha Dona de Mim</p>
-            <h2 id="line-title">Cada cuidado no seu momento.</h2>
-          </div>
-          <p>
-            Limpeza, hidratação e frescor. Três produtos para o seu cuidado
-            íntimo, juntos ou um de cada vez.
-          </p>
-        </div>
-        <div className="line-grid">
-          {lineIds.map((id) => (
-            <LineCard id={id} key={id} />
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function FormulaList({
-  id,
-  limit = 4,
+/** Revela o bloco quando ele entra na tela. */
+export function Reveal({
+  children,
+  className = "",
 }: {
-  id: SingleProductId;
-  limit?: number;
+  children: ReactNode;
+  className?: string;
 }) {
-  return (
-    <ol className="formula-list">
-      {actives(id)
-        .slice(0, limit)
-        .map(([name, amount], index) => (
-          <li key={name}>
-            <span className="formula-number">
-              {String(index + 1).padStart(2, "0")}
-            </span>
-            <span className="formula-name">{name}</span>
-            <span className="formula-amount">{amount}</span>
-          </li>
-        ))}
-    </ol>
-  );
-}
-
-export function ProductChapter({ id }: { id: SingleProductId }) {
-  const p = products[id],
-    chapter = chapters[id];
-  return (
-    <section
-      className={`chapter chapter--${id} section`}
-      id={chapter.anchor}
-      aria-labelledby={`${id}-chapter-title`}
-    >
-      <div className="wrap chapter-grid">
-        <div className="chapter-copy">
-          <p className="eyebrow">
-            {chapter.number} · {chapter.verb}
-          </p>
-          <h2 id={`${id}-chapter-title`} className="product-name">
-            {p.name}
-          </h2>
-          <p className="chapter-category">
-            {p.moment} · {p.size}
-          </p>
-          <p className="chapter-line">{chapter.line}</p>
-          <p className="chapter-description">{p.description}</p>
-          <Link to={`/${id}`} className="button">
-            Quero {chapter.article} {p.name}
-            <ArrowRight size={18} aria-hidden="true" />
-          </Link>
-        </div>
-        <Link
-          to={`/${id}`}
-          className="chapter-photo"
-          aria-label={`Conhecer ${p.name}`}
-        >
-          <img
-            src={assetUrl(p.image)}
-            srcSet={`${assetUrl(smallPhoto(id))} 560w, ${assetUrl(p.image)} 1120w`}
-            sizes="(max-width: 900px) min(78vw, 420px), 400px"
-            width="1120"
-            height="1120"
-            loading="lazy"
-            alt={p.imageAlt}
-          />
-        </Link>
-        <div className="chapter-formula">
-          <p className="eyebrow">Na fórmula</p>
-          <FormulaList id={id} />
-          <CompositionButton id={id} />
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function ProductPack({ id, quantity }: { id: ProductId; quantity: Quantity }) {
-  const rows = quantity === 5 ? [3, 2] : [quantity];
+  const ref = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    const node = ref.current;
+    if (!node || typeof IntersectionObserver === "undefined") {
+      setVisible(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -8% 0px" },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
   return (
     <div
-      className={`pack pack--${id}`}
+      ref={ref}
+      className={`reveal${visible ? " reveal-in" : ""} ${className}`.trim()}
+    >
+      {children}
+    </div>
+  );
+}
+
+/** Fio, flor da marca, fio. */
+export function Ornament() {
+  return (
+    <span className="ornament" aria-hidden="true">
+      <i />
+    </span>
+  );
+}
+
+export function Bottle({
+  id,
+  className = "",
+  eager = false,
+}: {
+  id: SingleProductId;
+  className?: string;
+  eager?: boolean;
+}) {
+  const p = products[id];
+  return (
+    <img
+      className={`bottle bottle--${id} ${className}`.trim()}
+      src={assetUrl(cutout(id))}
+      width={cutSize[id][0]}
+      height={cutSize[id][1]}
+      alt={`${p.name}, ${p.moment.toLowerCase()}, ${p.size}`}
+      loading={eager ? "eager" : "lazy"}
+      fetchPriority={eager ? "high" : "auto"}
+    />
+  );
+}
+
+export function ProductChapter({
+  id,
+  page = false,
+}: {
+  id: SingleProductId;
+  page?: boolean;
+}) {
+  const p = products[id],
+    chapter = chapters[id];
+  const Heading = page ? "h1" : "h2";
+  return (
+    <section
+      className={`produto produto--${id}${page ? " produto--page" : ""}`}
+      id={chapter.anchor}
+      aria-labelledby={`${id}-title`}
+    >
+      <span className="produto-marca" aria-hidden="true">
+        {p.name}
+      </span>
+      <div className="wrap">
+        <div className="produto-grid">
+          <Reveal className="produto-copy">
+            <p className="eyebrow">
+              {p.name} · {p.size}
+            </p>
+            <Heading id={`${id}-title`}>{chapter.title}</Heading>
+            <Ornament />
+            <p className="produto-text">{chapter.text}</p>
+            <div className="produto-actions">
+              {page ? (
+                <a href="#escolher" className="cta">
+                  Escolher quantidade
+                  <ArrowRight size={20} aria-hidden="true" />
+                </a>
+              ) : (
+                <Link to={`/${id}`} className="cta">
+                  Quero o {p.name}
+                  <ArrowRight size={20} aria-hidden="true" />
+                </Link>
+              )}
+              <CompositionButton id={id} />
+            </div>
+          </Reveal>
+          <Reveal className="produto-figure">
+            <div className="halo">
+              <Bottle id={id} eager={page} />
+            </div>
+          </Reveal>
+        </div>
+        <Reveal>
+          <ul className="ativos" aria-label={`Na fórmula de ${p.name}`}>
+            {actives(id)
+              .slice(0, 4)
+              .map(([name, amount]) => {
+                const Icon = icons[name] ?? Leaf;
+                return (
+                  <li className="joia" key={name}>
+                    <span className="medalha">
+                      <Icon size={24} strokeWidth={1.4} aria-hidden="true" />
+                    </span>
+                    <p className="ativo-nome">{name}</p>
+                    <p className="ativo-dose">{amount}</p>
+                  </li>
+                );
+              })}
+          </ul>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+function Group({
+  id,
+  quantity,
+  mini = false,
+}: {
+  id: ProductId;
+  quantity: Quantity;
+  mini?: boolean;
+}) {
+  const rows = quantity === 5 ? [3, 2] : [quantity];
+  const ids: SingleProductId[] = id === "kit" ? ["balance", "hydra"] : [id];
+  return (
+    <div
+      className={`grupo grupo--${id}${mini ? " grupo--mini" : ""}`}
       data-quantity={quantity}
-      role="img"
-      aria-label={offerContents(id, quantity).description}
+      role={mini ? undefined : "img"}
+      aria-label={mini ? undefined : offerContents(id, quantity).description}
+      aria-hidden={mini || undefined}
     >
       {rows.map((count, row) => (
-        <div className="pack-row" key={row}>
+        <div className="grupo-row" key={row}>
           {Array.from({ length: count }, (_, index) =>
-            (id === "kit" ? (["balance", "hydra"] as const) : [id]).map(
-              (pid) => (
-                <span
-                  className={`pack-bottle pack-bottle--${pid}`}
-                  key={`${index}-${pid}`}
-                >
-                  <img
-                    src={assetUrl(products[pid].packshot!)}
-                    width={packWidth(pid)}
-                    height={packHeight(pid)}
-                    alt=""
-                    loading="lazy"
-                  />
-                </span>
-              ),
-            ),
+            ids.map((pid) => (
+              <img
+                key={`${index}-${pid}`}
+                className={`bottle bottle--${pid}`}
+                src={assetUrl(cutout(pid))}
+                width={cutSize[pid][0]}
+                height={cutSize[pid][1]}
+                alt=""
+                loading="lazy"
+              />
+            )),
           )}
         </div>
       ))}
     </div>
   );
 }
+
+function CompositionList({ id }: { id: SingleProductId }) {
+  const p = products[id];
+  return (
+    <div className="composicao">
+      <h3>
+        {p.name} <span>· {p.size}</span>
+      </h3>
+      <dl>
+        {p.ingredients.map(([name, amount]) => (
+          <div key={name}>
+            <dt>{name}</dt>
+            <dd>{amount}</dd>
+          </div>
+        ))}
+      </dl>
+      {p.compositionNote && <p>{p.compositionNote}</p>}
+    </div>
+  );
+}
+
+const details = [
+  ["Composição", ListChecks],
+  ["Modo de uso", Droplets],
+  ["Conservação", Info],
+] as const;
 
 export function ProductOffer({
   id,
@@ -232,108 +319,92 @@ export function ProductOffer({
 }) {
   const p = products[id],
     [quantity, setQuantity] = useState<Quantity>(1),
-    [view, setView] = useState<"scene" | "pack">("scene"),
-    [tab, setTab] = useState(0);
-  const touch = useRef<{ x: number; y: number } | null>(null),
-    tabs = useRef<Array<HTMLButtonElement | null>>([]),
+    [view, setView] = useState<"scene" | Quantity>("scene"),
+    [tab, setTab] = useState(0),
+    [detail, setDetail] = useState<number | null>(null);
+  const tabs = useRef<Array<HTMLButtonElement | null>>([]),
     titleId = useId(),
     tabId = useId();
   const contents = offerContents(id, quantity),
     offer = offers[id][quantity],
     available = canPurchase(offer);
-  const choose = (q: Quantity) => {
-    setQuantity(q);
-    setView("pack");
-  };
-  const toggleView = () => setView((v) => (v === "scene" ? "pack" : "scene"));
+  const ids: SingleProductId[] = id === "kit" ? ["balance", "hydra"] : [id];
+  const unit = (q: Quantity) =>
+    id === "kit" ? (q === 1 ? "kit" : "kits") : q === 1 ? "unidade" : "unidades";
   const info = [
     {
       title: "Entrega",
-      text: "Consulte o frete e o prazo de entrega com a equipe, informando seu CEP.",
+      text: "O frete e o prazo são calculados pelo seu CEP antes de finalizar o pedido.",
     },
     {
       title: "Pagamento",
-      text: "A equipe informa os valores e as formas de pagamento para a quantidade escolhida.",
+      text: "As formas de pagamento aparecem no checkout, antes de você concluir a compra.",
     },
     {
       title: "Trocas",
-      text: "Fale com a equipe para conhecer as condições de troca e devolução da Dona de Mim.",
+      text: "Fale com o atendimento da Dona de Mim para conhecer as condições de troca e devolução.",
     },
   ];
-  const Heading = productPage ? "h1" : "h2";
-  const unit = (q: Quantity) =>
+  const scene =
+    id === "kit" ? "/images/kit-refined.webp" : products[id].image;
+  const sceneSmall =
     id === "kit"
-      ? q === 1
-        ? "kit"
-        : "kits"
-      : q === 1
-        ? "unidade"
-        : "unidades";
-  const packIds: SingleProductId[] = id === "kit" ? ["balance", "hydra"] : [id];
+      ? "/images/kit-refined-640.webp"
+      : id === "fresh"
+        ? "/images/fresh-campaign-560.webp"
+        : `/images/intro-${id}-560.webp`;
   return (
     <section
-      className={`offer offer--${id}${productPage ? " offer--page" : " section"}`}
+      className={`compra compra--${id}`}
       id={id === "kit" ? "rituais" : "escolher"}
       aria-labelledby={titleId}
     >
       <div className="wrap">
-        {productPage && (
-          <nav className="breadcrumb" aria-label="Localização">
-            <Link to="/#produtos">
-              <ArrowLeft size={15} aria-hidden="true" />
-              Toda a linha
-            </Link>
-            <span aria-hidden="true">/</span>
-            <span>{p.name}</span>
-          </nav>
-        )}
-        <div className="offer-grid">
-          <div className="gallery">
+        <Reveal className="titulo">
+          <p className="eyebrow">
+            {id === "kit" ? "O kit da linha" : "Escolha a sua quantidade"}
+          </p>
+          <h2 id={titleId}>
+            {id === "kit" ? (
+              <>
+                Limpeza e hidratação <em>em um só kit</em>
+              </>
+            ) : (
+              <>
+                {p.name} para a <em>sua rotina</em>
+              </>
+            )}
+          </h2>
+          <Ornament />
+        </Reveal>
+        <Reveal className="compra-grid">
+          <div className="joia compra-card compra-galeria">
             <div
-              className={`stage${view === "pack" ? " stage--pack" : ""}`}
+              className={`palco${view === "scene" ? " palco--foto" : ""}`}
               role="region"
               aria-label={`Galeria de ${p.name}`}
-              tabIndex={0}
-              onKeyDown={(e) => {
-                if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
-                  e.preventDefault();
-                  toggleView();
-                }
-              }}
-              onTouchStart={(e) => {
-                const t = e.touches[0];
-                if (t) touch.current = { x: t.clientX, y: t.clientY };
-              }}
-              onTouchEnd={(e) => {
-                const a = touch.current,
-                  b = e.changedTouches[0];
-                touch.current = null;
-                if (
-                  a &&
-                  b &&
-                  Math.abs(a.x - b.clientX) > 40 &&
-                  Math.abs(a.x - b.clientX) > Math.abs(a.y - b.clientY)
-                )
-                  toggleView();
-              }}
             >
-              {view === "pack" ? (
-                <ProductPack id={id} quantity={quantity} />
-              ) : (
+              <span className="palco-selo">{p.size}</span>
+              {view === "scene" ? (
                 <img
-                  src={assetUrl(scenePhoto(id))}
-                  srcSet={`${assetUrl(smallPhoto(id))} ${id === "kit" ? 640 : 560}w, ${assetUrl(scenePhoto(id))} ${id === "kit" ? 1254 : 1120}w`}
-                  sizes="(max-width: 900px) calc(100vw - 40px), 560px"
+                  key="scene"
+                  className="palco-foto sobe"
+                  src={assetUrl(scene)}
+                  srcSet={`${assetUrl(sceneSmall)} ${id === "kit" ? 640 : 560}w, ${assetUrl(scene)} ${id === "kit" ? 1254 : 1120}w`}
+                  sizes="(max-width: 900px) calc(100vw - 72px), 520px"
                   width={id === "kit" ? 1254 : 1120}
                   height={id === "kit" ? 1254 : 1120}
                   alt={p.imageAlt}
-                  loading={productPage ? "eager" : "lazy"}
-                  fetchPriority={productPage ? "high" : "auto"}
+                  loading="lazy"
                 />
+              ) : (
+                <div key={view} className="sobe palco-grupo">
+                  <Group id={id} quantity={view} />
+                </div>
               )}
             </div>
             <div
-              className="gallery-views"
+              className="miniaturas"
               role="group"
               aria-label={`Imagens de ${p.name}`}
             >
@@ -351,108 +422,100 @@ export function ProductOffer({
                   loading="lazy"
                 />
               </button>
-              <button
-                type="button"
-                className="gallery-pack-thumb"
-                aria-label="Ver embalagens"
-                aria-pressed={view === "pack"}
-                onClick={() => setView("pack")}
-              >
-                {packIds.map((pid) => (
-                  <img
-                    key={pid}
-                    src={assetUrl(`/images/${pid}-pack-thumb.webp`)}
-                    alt=""
-                    width="80"
-                    height="80"
-                    loading="lazy"
-                  />
-                ))}
-              </button>
-              <p>
-                {view === "scene"
-                  ? "Foto de ambientação"
-                  : `${contents.description}`}
-              </p>
+              {quantities.map((q) => (
+                <button
+                  type="button"
+                  key={q}
+                  className="palco"
+                  aria-label={`Ver ${offerContents(id, q).description}`}
+                  aria-pressed={view === q}
+                  onClick={() => setView(q)}
+                >
+                  <Group id={id} quantity={q} mini />
+                </button>
+              ))}
             </div>
           </div>
-          <div className="purchase">
-            <p className="eyebrow">
-              {p.moment} · {p.size}
-            </p>
-            <Heading id={titleId} className="product-name">
-              {p.name}
-            </Heading>
-            <p className="purchase-line">
-              {id === "kit"
-                ? "Limpeza e hidratação em um só kit."
-                : chapters[id].line}
-            </p>
-            <p className="purchase-description">{p.description}</p>
-            <fieldset className="quantities">
+
+          <div className="joia compra-card compra-opcoes">
+            <div className="compra-nome">
+              <p className="eyebrow">Dona de Mim</p>
+              <h3>{p.name}</h3>
+              <p>
+                {id === "kit"
+                  ? "1 Balance de 150 ml + 1 Hydra de 120 g em cada kit."
+                  : `${p.moment} · ${p.size}`}
+              </p>
+            </div>
+            <fieldset className="opcoes">
               <legend>
                 Escolha a quantidade {id === "kit" ? "de kits" : "de unidades"}
               </legend>
-              <div>
-                {quantities.map((q) => (
+              {quantities.map((q) => {
+                const o = offers[id][q],
+                  c = offerContents(id, q);
+                return (
                   <label
                     className={quantity === q ? "is-selected" : ""}
                     key={q}
-                    onClick={() => choose(q)}
                   >
                     <input
                       type="radio"
                       name={`offer-${id}`}
                       value={q}
                       checked={quantity === q}
-                      onChange={() => choose(q)}
+                      onChange={() => {
+                        setQuantity(q);
+                        setView(q);
+                      }}
                     />
-                    <strong>{q}</strong>
-                    <span>{unit(q)}</span>
-                    <small>
-                      {offerContents(id, q).jars}{" "}
-                      {offerContents(id, q).jars === 1 ? "frasco" : "frascos"}
-                    </small>
+                    <span className="opcao-radio" aria-hidden="true" />
+                    <span className="opcao-texto">
+                      <strong>
+                        {q} {unit(q)}
+                      </strong>
+                      <small>
+                        {id === "kit"
+                          ? `${c.description} · ${c.jars} frascos`
+                          : c.description}
+                      </small>
+                    </span>
+                    <span className="opcao-preco">
+                      {canPurchase(o)
+                        ? formatPrice(o.priceInCents!)
+                        : "Em breve"}
+                    </span>
                   </label>
-                ))}
-              </div>
+                );
+              })}
             </fieldset>
-            <p
-              className="selection-summary"
-              aria-live="polite"
-              aria-atomic="true"
-            >
+            <p className="resumo" aria-live="polite" aria-atomic="true">
               {contents.description} · {contents.jars}{" "}
               {contents.jars === 1 ? "frasco" : "frascos"} no total
             </p>
-            <div className="purchase-action">
-              {available ? (
-                <>
-                  <strong className="price">
-                    {formatPrice(offer.priceInCents!)}
-                  </strong>
-                  <a href={offer.checkoutUrl!} className="button button--wide">
-                    Comprar {contents.label}
-                    <ArrowRight size={18} aria-hidden="true" />
-                  </a>
-                </>
-              ) : (
-                <>
-                  <button
-                    type="button"
-                    className="button button--wide button--soon"
-                    disabled
-                  >
-                    Disponível em breve
-                  </button>
-                  <p className="purchase-note">
-                    Valores e compra pelo site estarão disponíveis em breve.
-                  </p>
-                </>
-              )}
-            </div>
+            {available ? (
+              <a href={offer.checkoutUrl!} className="cta cta--wide">
+                Comprar {contents.label} · {formatPrice(offer.priceInCents!)}
+              </a>
+            ) : (
+              <button type="button" className="cta cta--wide cta--soon" disabled>
+                Disponível em breve
+              </button>
+            )}
+            <ul className="selos">
+              <li>
+                <ListChecks size={19} aria-hidden="true" />
+                Composição completa
+              </li>
+              <li>
+                <Link to="/sac">
+                  <Headphones size={19} aria-hidden="true" />
+                  Atendimento da marca
+                </Link>
+              </li>
+            </ul>
             {available && (
-              <div className="commercial-tabs">
+              <div className="abas">
                 <div role="tablist" aria-label="Informações de compra">
                   {info.map((item, i) => (
                     <button
@@ -497,130 +560,149 @@ export function ProductOffer({
                 ))}
               </div>
             )}
-            {id === "kit" && (
-              <p className="kit-links">
-                Prefere escolher separadamente?{" "}
-                {lineIds.map((pid) => (
-                  <Link to={`/${pid}`} key={pid}>
-                    {products[pid].name}
-                  </Link>
-                ))}
-              </p>
-            )}
+            <div className="no-kit">
+              {ids.map((pid) => (
+                <Link to={`/${pid}`} key={pid} aria-label={`Conhecer ${products[pid].name}`}>
+                  <span className="no-kit-foto">
+                    <img
+                      className="bottle"
+                      src={assetUrl(cutout(pid))}
+                      width={cutSize[pid][0]}
+                      height={cutSize[pid][1]}
+                      alt=""
+                      loading="lazy"
+                    />
+                  </span>
+                  <span>
+                    <strong>{products[pid].name}</strong>
+                    <small>
+                      {products[pid].moment} · {products[pid].size}
+                    </small>
+                  </span>
+                </Link>
+              ))}
+            </div>
           </div>
-        </div>
-      </div>
-    </section>
-  );
-}
+        </Reveal>
 
-export function ProductInformation({ id }: { id: SingleProductId }) {
-  const p = products[id];
-  return (
-    <section
-      className={`information information--${id} section`}
-      aria-labelledby="information-title"
-    >
-      <div className="wrap information-grid">
-        <div className="information-formula">
-          <p className="eyebrow">O cuidado de perto</p>
-          <h2 id="information-title">Na fórmula de {p.name}.</h2>
-          <p>
-            Ingredientes e concentrações conforme o rótulo. Consulte a
-            composição completa quando quiser.
-          </p>
-          <FormulaList id={id} limit={6} />
-          <CompositionButton id={id} />
+        <div className="detalhes">
+          <div className="detalhes-botoes">
+            {details.map(([label, Icon], i) => {
+              const on = detail === i;
+              return (
+                <button
+                  type="button"
+                  key={label}
+                  aria-expanded={on}
+                  aria-controls={`${tabId}-detalhe`}
+                  className={on ? "is-open" : ""}
+                  onClick={() => setDetail(on ? null : i)}
+                >
+                  <Icon size={22} aria-hidden="true" />
+                  {label}
+                  <ChevronDown size={22} aria-hidden="true" />
+                </button>
+              );
+            })}
+          </div>
+          {detail !== null && (
+            <div
+              id={`${tabId}-detalhe`}
+              key={detail}
+              className="joia detalhes-painel sobe"
+            >
+              {detail === 0 && (
+                <div className="composicoes">
+                  {ids.map((pid) => (
+                    <CompositionList id={pid} key={pid} />
+                  ))}
+                </div>
+              )}
+              {detail === 1 &&
+                ids.map((pid) => (
+                  <p key={pid}>
+                    {ids.length > 1 && <strong>{products[pid].name}: </strong>}
+                    {products[pid].preparation}
+                  </p>
+                ))}
+              {detail === 2 && (
+                <p>
+                  Conservar ao abrigo da luz, calor e umidade. Siga as
+                  orientações da embalagem e a orientação profissional.
+                </p>
+              )}
+            </div>
+          )}
         </div>
-        <div className="information-details">
-          <details open>
-            <summary>
-              Como usar
-              <Plus size={18} aria-hidden="true" />
-            </summary>
-            <p>{p.preparation}</p>
-          </details>
-          <details>
-            <summary>
-              Composição completa
-              <Plus size={18} aria-hidden="true" />
-            </summary>
-            <p>
-              A fórmula completa reúne todos os ingredientes e suas quantidades,
-              conforme o rótulo.
-            </p>
-            <CompositionButton id={id} />
-          </details>
-          <details>
-            <summary>
-              Conservação
-              <Plus size={18} aria-hidden="true" />
-            </summary>
-            <p>
-              Conservar ao abrigo da luz, calor e umidade. Siga as orientações
-              da embalagem e a orientação profissional.
-            </p>
-          </details>
-          <Link to={`/sac?produto=${id}&quantidade=1`} className="help-link">
-            <span>Tem uma dúvida sobre {p.name}?</span>
-            <strong>
+        {productPage && (
+          <p className="compra-ajuda">
+            Tem uma dúvida sobre {p.name}?{" "}
+            <Link to={`/sac?produto=${id}&quantidade=${quantity}`}>
               Fale com a equipe
-              <ArrowRight size={16} aria-hidden="true" />
-            </strong>
-          </Link>
-        </div>
+            </Link>
+          </p>
+        )}
       </div>
     </section>
   );
 }
 
 export function RelatedProducts({ id }: { id: SingleProductId }) {
-  const kit = products.kit;
   return (
-    <section
-      className="line line--related section"
-      aria-labelledby="related-title"
-    >
+    <section className="linha" aria-labelledby="related-title">
       <div className="wrap">
-        <div className="section-heading">
-          <div>
-            <p className="eyebrow">Explore a linha</p>
-            <h2 id="related-title">O cuidado continua.</h2>
-          </div>
-          <Link to="/#produtos" className="text-link">
-            Ver todos os produtos
-            <ArrowRight size={17} aria-hidden="true" />
-          </Link>
-        </div>
-        <div className="line-grid">
-          {lineIds
-            .filter((pid) => pid !== id)
-            .map((pid) => (
-              <LineCard id={pid} key={pid} />
-            ))}
-          <Link to="/#rituais" className="line-card line-card--kit">
-            <div className="line-card-figure line-card-figure--photo">
-              <img
-                src={assetUrl("/images/kit-refined-640.webp")}
-                width="640"
-                height="640"
-                alt={kit.imageAlt}
-                loading="lazy"
-              />
-            </div>
-            <div className="line-card-body">
-              <h3>Kit</h3>
-              <p className="line-card-category">Balance + Hydra · {kit.size}</p>
-              <p className="line-card-text">
-                Limpeza e hidratação juntas, com um frasco de cada produto.
-              </p>
-              <span className="text-link">
-                Conhecer o kit
-                <ArrowRight size={17} aria-hidden="true" />
+        <Reveal className="titulo">
+          <p className="eyebrow">Explore a linha</p>
+          <h2 id="related-title">
+            O cuidado <em>continua</em>
+          </h2>
+          <Ornament />
+        </Reveal>
+        <Reveal>
+          <div className="linha-grid">
+            {lineIds
+              .filter((pid) => pid !== id)
+              .map((pid) => (
+                <Link
+                  to={`/${pid}`}
+                  key={pid}
+                  className={`joia linha-card linha-card--${pid}`}
+                >
+                  <span className="halo">
+                    <Bottle id={pid} />
+                  </span>
+                  <span className="linha-card-texto">
+                    <strong>{products[pid].name}</strong>
+                    <span>
+                      {products[pid].moment} · {products[pid].size}
+                    </span>
+                    <small>{chapters[pid].line}</small>
+                    <b>
+                      Conhecer {products[pid].name}
+                      <ArrowRight size={19} aria-hidden="true" />
+                    </b>
+                  </span>
+                </Link>
+              ))}
+            <Link to="/#rituais" className="joia linha-card linha-card--kit">
+              <span className="halo">
+                <span className="linha-card-par">
+                  <Bottle id="balance" />
+                  <Bottle id="hydra" />
+                </span>
               </span>
-            </div>
-          </Link>
-        </div>
+              <span className="linha-card-texto">
+                <strong>Kit</strong>
+                <span>Balance + Hydra · 150 ml + 120 g</span>
+                <small>Limpeza e hidratação juntas, em um só kit.</small>
+                <b>
+                  Conhecer o kit
+                  <ArrowRight size={19} aria-hidden="true" />
+                </b>
+              </span>
+            </Link>
+          </div>
+        </Reveal>
       </div>
     </section>
   );
@@ -629,8 +711,8 @@ export function RelatedProducts({ id }: { id: SingleProductId }) {
 export function ProductDetails({ id }: { id: SingleProductId }) {
   return (
     <>
+      <ProductChapter id={id} page />
       <ProductOffer id={id} productPage />
-      <ProductInformation id={id} />
       <RelatedProducts id={id} />
     </>
   );

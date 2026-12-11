@@ -14,7 +14,6 @@ import { assetUrl } from "./paths";
 import { SupportPage } from "./support-page";
 import { RitualCare, RitualFAQ } from "./ritual-experience";
 import {
-  ProductLineIntro,
   ProductChapter,
   ProductOffer,
   ProductDetails,
@@ -121,7 +120,7 @@ function Header() {
       <NavLink to="/fresh">Fresh</NavLink>
       <Link to="/#duvidas">Dúvidas</Link>
       <NavLink to="/sac">Atendimento</NavLink>
-      <Link to="/#rituais" className="button button--small nav-cta">
+      <Link to="/#rituais" className="cta cta--small nav-cta">
         Conhecer o kit
       </Link>
     </>
@@ -178,11 +177,9 @@ function Header() {
 function Footer() {
   return (
     <footer className="footer">
-      <div className="wrap footer-inner">
-        <Link to="/" className="footer-brand" aria-label="Dona de Mim, início">
-          <span className="footer-logo" role="img" aria-label="Dona de Mim" />
-          <span>De corpo inteiro.</span>
-        </Link>
+      <div className="wrap">
+        <Link to="/" className="footer-logo" aria-label="Dona de Mim, início" />
+        <p className="footer-lema">De corpo inteiro.</p>
         <nav className="footer-nav" aria-label="Rodapé">
           <Link to="/balance">Balance</Link>
           <Link to="/hydra">Hydra</Link>
@@ -207,7 +204,7 @@ function Home() {
     <>
       <Meta />
       <BannerHero />
-      <ProductLineIntro />
+      <div id="produtos" />
       <ProductChapter id="balance" />
       <ProductChapter id="hydra" />
       <ProductChapter id="fresh" />
@@ -271,7 +268,7 @@ export function App() {
                 <Meta title="Página não encontrada | Dona de Mim" />
                 <Flower2 size={40} />
                 <h1>Página não encontrada.</h1>
-                <Link to="/" className="button">
+                <Link to="/" className="cta">
                   Voltar ao início
                 </Link>
               </div>

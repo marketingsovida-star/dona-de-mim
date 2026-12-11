@@ -1,6 +1,13 @@
 import { Link } from "react-router-dom";
-import { Droplets, Flower2, Leaf } from "lucide-react";
+import { Droplets, Flower2, Leaf, ListChecks } from "lucide-react";
 import { assetUrl } from "./paths";
+
+const faixa = [
+  [Flower2, "Balance · espuma de limpeza íntima"],
+  [Droplets, "Hydra · gel hidratante íntimo"],
+  [Leaf, "Fresh · desodorante íntimo em roll-on"],
+  [ListChecks, "Composição completa de cada fórmula"],
+] as const;
 
 export function BannerHero() {
   return (
@@ -41,25 +48,25 @@ export function BannerHero() {
                 para hidratar. Espuma de 150 ml e gel de 120 g.
               </span>
             </p>
-            <Link to="/#rituais" className="button dona-banner-cta">
+            <Link to="/#rituais" className="cta dona-banner-cta">
               Conhecer o kit
             </Link>
           </div>
         </div>
       </div>
-      <div className="dona-banner-ribbon" aria-label="Cuidados Dona de Mim">
-        <span>
-          <Flower2 size={20} aria-hidden="true" />
-          Limpeza
-        </span>
-        <span>
-          <Droplets size={20} aria-hidden="true" />
-          Hidratação
-        </span>
-        <span>
-          <Leaf size={20} aria-hidden="true" />
-          Frescor
-        </span>
+      <div className="faixa" aria-label="A linha Dona de Mim">
+        <div className="faixa-trilho">
+          {[0, 1, 2, 3].map((n) => (
+            <div key={n} aria-hidden={n > 0 || undefined}>
+              {faixa.map(([Icon, text]) => (
+                <span key={text}>
+                  <Icon size={21} strokeWidth={1.5} aria-hidden="true" />
+                  {text}
+                </span>
+              ))}
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );

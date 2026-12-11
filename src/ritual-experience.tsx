@@ -1,46 +1,74 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Eye, HeartHandshake, Headphones, Plus, X } from "lucide-react";
+import {
+  Eye,
+  Flower2,
+  HeartHandshake,
+  Headphones,
+  Leaf,
+  ListChecks,
+  Plus,
+} from "lucide-react";
+import { Ornament, Reveal } from "./product-experience";
 
 const careItems = [
   {
-    title: "Você conhece a fórmula",
-    text: "Consulte os ingredientes e as concentrações de cada produto.",
+    title: "Fórmula transparente",
+    text: "Cada ingrediente com a sua concentração declarada.",
     Icon: Eye,
   },
   {
-    title: "Você escolhe o cuidado",
-    text: "Balance, Hydra e Fresh: você escolhe os produtos para a sua rotina.",
+    title: "Três cuidados",
+    text: "Limpeza, hidratação e frescor na mesma linha.",
+    Icon: Flower2,
+  },
+  {
+    title: "Você escolhe",
+    text: "Use juntos ou um de cada vez, no seu ritmo.",
     Icon: HeartHandshake,
   },
   {
-    title: "A gente conversa",
-    text: "Um canal da marca para dúvidas sobre produtos e pedidos.",
+    title: "Composição completa",
+    text: "A fórmula inteira de cada produto, conforme o rótulo.",
+    Icon: ListChecks,
+  },
+  {
+    title: "Uso diário",
+    text: "Modo de uso claro em cada embalagem.",
+    Icon: Leaf,
+  },
+  {
+    title: "Atendimento próximo",
+    text: "Um canal da marca para as suas dúvidas.",
     Icon: Headphones,
   },
 ];
 export function RitualCare() {
   return (
-    <section className="care section" aria-labelledby="care-title">
-      <span className="care-symbol" aria-hidden="true" />
+    <section className="assinatura" aria-labelledby="care-title">
+      <span className="assinatura-flor" aria-hidden="true" />
       <div className="wrap">
-        <div className="care-heading">
-          <p className="eyebrow">De corpo inteiro</p>
-          <h2 id="care-title">A liberdade de cuidar do que é seu.</h2>
-          <p>
-            O cuidado íntimo pede clareza e delicadeza. A Dona de Mim aproxima
-            as duas em uma linha para a sua rotina, no seu ritmo.
-          </p>
-        </div>
-        <ul className="care-list">
-          {careItems.map(({ title, text, Icon }) => (
-            <li key={title}>
-              <Icon size={26} strokeWidth={1.3} aria-hidden="true" />
-              <h3>{title}</h3>
-              <p>{text}</p>
-            </li>
-          ))}
-        </ul>
+        <Reveal className="titulo">
+          <p className="eyebrow">A assinatura Dona de Mim</p>
+          <h2 id="care-title">
+            A liberdade de cuidar do <em>que é seu</em>
+          </h2>
+          <Ornament />
+          <p>Clareza em cada escolha. Delicadeza em cada gesto.</p>
+        </Reveal>
+        <Reveal>
+          <ul className="assinatura-grid">
+            {careItems.map(({ title, text, Icon }) => (
+              <li className="joia" key={title}>
+                <span className="medalha">
+                  <Icon size={24} strokeWidth={1.4} aria-hidden="true" />
+                </span>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </li>
+            ))}
+          </ul>
+        </Reveal>
       </div>
     </section>
   );
@@ -76,35 +104,43 @@ const questions = [
 export function RitualFAQ() {
   const [open, setOpen] = useState<number | null>(0);
   return (
-    <section className="faq section" id="duvidas" aria-labelledby="faq-title">
-      <div className="wrap faq-grid">
-        <div className="faq-heading">
-          <p className="eyebrow">Vamos conversar</p>
-          <h2 id="faq-title">Suas dúvidas, com clareza.</h2>
-          <p>Encontre as informações sobre a linha e o seu pedido.</p>
-          <Link to="/sac" className="button button--outline">
-            <Headphones size={18} aria-hidden="true" />
-            Falar com a equipe
-          </Link>
-        </div>
+    <section className="faq" id="duvidas" aria-labelledby="faq-title">
+      <div className="wrap">
+        <Reveal className="titulo">
+          <p className="eyebrow">Dúvidas</p>
+          <h2 id="faq-title">
+            Perguntas <em>frequentes</em>
+          </h2>
+          <Ornament />
+        </Reveal>
         <div className="faq-list">
-          {questions.map(([question, answer], index) => (
-            <details key={question} open={open === index}>
-              <summary
-                onClick={(event) => {
-                  event.preventDefault();
-                  setOpen(open === index ? null : index);
-                }}
-              >
-                {question}
-                <span aria-hidden="true">
-                  {open === index ? <X size={16} /> : <Plus size={16} />}
-                </span>
-              </summary>
-              <p>{answer}</p>
-            </details>
-          ))}
+          {questions.map(([question, answer], index) => {
+            const on = open === index;
+            return (
+              <div className={`faq-item${on ? " is-open" : ""}`} key={question}>
+                <button
+                  type="button"
+                  aria-expanded={on}
+                  onClick={() => setOpen(on ? null : index)}
+                >
+                  {question}
+                  <span aria-hidden="true">
+                    <Plus size={18} />
+                  </span>
+                </button>
+                <div className="faq-answer" inert={!on}>
+                  <div>
+                    <p>{answer}</p>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
         </div>
+        <Link to="/sac" className="faq-contato">
+          <Headphones size={20} aria-hidden="true" />
+          Ainda tem dúvidas? Fale com a nossa equipe
+        </Link>
       </div>
     </section>
   );
