@@ -188,9 +188,6 @@ export function ProductChapter({
       id={chapter.anchor}
       aria-labelledby={`${id}-title`}
     >
-      <span className="produto-marca" aria-hidden="true">
-        {p.name}
-      </span>
       <div className="wrap">
         <div className="produto-grid">
           <Reveal className="produto-copy">
