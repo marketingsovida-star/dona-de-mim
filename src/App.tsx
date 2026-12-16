@@ -138,7 +138,7 @@ function Header() {
         <div className="header-inner">
           <Link to="/" className="brand" aria-label="Dona de Mim, início">
             <img
-              src={assetUrl("/brand/logo-horizontal.svg?v=2")}
+              src={assetUrl("/brand/logo-cabecalho.svg")}
               alt="Dona de Mim"
               width="188"
               height="40"
