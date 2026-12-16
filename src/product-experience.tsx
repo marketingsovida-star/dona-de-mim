@@ -101,9 +101,14 @@ const cutSize = {
   hydra: [322, 959],
   fresh: [583, 1314],
 } as const;
-/** Ingredientes com concentração declarada no rótulo. */
+/** Ativos em destaque, mantendo a seleção original do Hydra. */
 const actives = (id: SingleProductId) =>
-  products[id].ingredients.filter(([, amount]) => amount.includes("%"));
+  products[id].ingredients.filter(
+    ([name, amount]) =>
+      amount.includes("%") &&
+      (id !== "hydra" ||
+        ["Ácido hialurônico", "Glicerina", "TCM", "Pantenol"].includes(name)),
+  );
 
 /** Revela o bloco quando ele entra na tela. */
 export function Reveal({

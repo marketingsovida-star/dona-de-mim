@@ -66,6 +66,7 @@ export const products: Record<ProductId, Product> = {
       ["Ácido hialurônico", "3%"],
       ["Glicerina", "3%"],
       ["TCM", "1%"],
+      ["Esqueleno", "1%"],
       ["Pantenol", "0,5%"],
       ["Beta-glucana", "0,2%"],
       ["Essência", "0,1%"],
