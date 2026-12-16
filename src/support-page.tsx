@@ -134,7 +134,7 @@ export function SupportPage() {
     <article className="support-page section wrap">
       <header className="support-page-heading">
         <img
-          src={assetUrl("/brand/symbol.svg")}
+          src={assetUrl("/brand/simbolo-compacto.svg")}
           alt=""
           width="32"
           height="37"

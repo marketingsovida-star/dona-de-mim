@@ -32,8 +32,13 @@ button { cursor: pointer; }
 main section[id], #produtos { scroll-margin-top: var(--header); }
 
 /* ---------- tipografia ---------- */
-h1, h2 { font: 400 clamp(40px, 4.3vw, 62px) / 1.06 var(--serif); color: var(--titulo); -webkit-text-stroke: 0.5px currentColor; text-wrap: balance; }
+h1, h2 { font: 400 clamp(40px, 4.3vw, 62px) / 1.06 var(--serif); color: var(--titulo); -webkit-text-stroke: 1.1px currentColor; text-wrap: balance; }
 h1 em, h2 em { font-style: normal; background: var(--realce); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-stroke-color: var(--realce-traco); }
+/* Reforço óptico das hastes finas da Italiana, sem alterar as métricas. */
+.ativo-nome, .compra-nome h3, .composicao h3, .linha-card-texto strong,
+.assinatura-grid h3, .faq-item button, .footer-lema, .support-fields legend {
+  -webkit-text-stroke: 0.85px currentColor;
+}
 .eyebrow { display: inline-flex; align-items: center; gap: 0.9em; font: 600 14px/1.4 var(--sans); letter-spacing: 0.28em; text-transform: uppercase; color: var(--titulo); }
 .eyebrow::before, .eyebrow::after { content: ""; width: 34px; height: 1px; background: linear-gradient(90deg, transparent, currentColor); }
 .eyebrow::after { transform: scaleX(-1); }
@@ -41,7 +46,7 @@ h1 em, h2 em { font-style: normal; background: var(--realce); -webkit-background
 .ornament { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 18px; color: var(--ornamento); }
 .ornament::before, .ornament::after { content: ""; width: 72px; height: 1px; background: linear-gradient(90deg, transparent, currentColor); }
 .ornament::after { transform: scaleX(-1); }
-.ornament i { width: 34px; height: 36px; background: currentColor; mask: url("/brand/symbol.svg") center / contain no-repeat; -webkit-mask: url("/brand/symbol.svg") center / contain no-repeat; }
+.ornament i { width: 34px; height: 36px; background: currentColor; mask: url("/brand/simbolo-compacto.svg") center / contain no-repeat; -webkit-mask: url("/brand/simbolo-compacto.svg") center / contain no-repeat; }
 .titulo { display: grid; justify-items: center; text-align: center; margin-bottom: clamp(28px, 4.5vh, 44px); }
 .titulo .eyebrow { margin-bottom: 14px; }
 .titulo > p:not(.eyebrow) { margin-top: 16px; font-size: 20px; }
@@ -163,7 +168,7 @@ li.joia:hover, a.joia:hover { transform: translateY(-4px); border-color: #64365e
 .produto-figure .bottle--fresh { height: 86%; }
 .ativos { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(14px, 1.8vw, 24px); margin-top: clamp(30px, 5vh, 52px); }
 .ativos li { display: grid; justify-items: center; align-content: start; gap: 4px; padding: 24px 16px 22px; text-align: center; }
-.ativo-nome { margin-top: 10px; font: 400 26px/1.15 var(--serif); color: var(--titulo); -webkit-text-stroke: 0.3px currentColor; }
+.ativo-nome { margin-top: 10px; font: 400 26px/1.15 var(--serif); color: var(--titulo); }
 .ativo-dose { font: 700 22px/1.2 var(--sans); letter-spacing: 0.03em; background: var(--realce); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
 /* ---------- compra ---------- */
@@ -204,7 +209,7 @@ div.palco--foto::after { display: none; }
 .miniaturas button[aria-pressed="true"] { border-color: var(--ameixa); box-shadow: 0 0 0 3px #64365e33; }
 .miniaturas button > img { width: 100%; height: 100%; object-fit: cover; }
 .compra-nome { display: grid; justify-items: center; gap: 6px; text-align: center; }
-.compra-nome h3 { font: 400 clamp(34px, 3.2vw, 44px) / 1.1 var(--serif); color: var(--ameixa); -webkit-text-stroke: 0.4px currentColor; }
+.compra-nome h3 { font: 400 clamp(34px, 3.2vw, 44px) / 1.1 var(--serif); color: var(--ameixa); }
 .opcoes { display: grid; gap: 12px; margin-top: 22px; }
 .opcoes legend { width: 100%; padding: 0; margin-bottom: 12px; text-align: center; font: 600 14px/1.4 var(--sans); letter-spacing: 0.22em; text-transform: uppercase; color: var(--ameixa); }
 .opcoes label { position: relative; display: flex; align-items: center; gap: 16px; padding: 15px 20px; border: 1.5px solid #64365e2e; border-radius: 14px; background: #ffffff99; cursor: pointer; transition: border-color 0.2s, background 0.2s; }
@@ -278,7 +283,7 @@ div.palco--foto::after { display: none; }
 .assinatura .wrap { position: relative; }
 .assinatura-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(14px, 1.8vw, 24px); }
 .assinatura-grid li { display: grid; justify-items: center; align-content: start; gap: 8px; padding: 30px 24px; text-align: center; }
-.assinatura-grid h3 { margin-top: 8px; font: 400 28px/1.15 var(--serif); color: var(--marfim); -webkit-text-stroke: 0.3px currentColor; }
+.assinatura-grid h3 { margin-top: 8px; font: 400 28px/1.15 var(--serif); color: var(--marfim); }
 .assinatura-grid p { font-size: 17px; line-height: 1.5; }
 
 /* ---------- dúvidas ---------- */
@@ -293,7 +298,7 @@ div.palco--foto::after { display: none; }
 .faq-list { display: grid; gap: 10px; }
 .faq-item { overflow: hidden; border: 1px solid #64365e33; border-radius: 14px; background: #fffaf3a6; transition: border-color 0.3s, background 0.3s; }
 .faq-item.is-open { border-color: #64365e99; background: var(--papel); }
-.faq-item button { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 66px; padding: 14px 24px; border: 0; background: none; text-align: left; font: 400 clamp(22px, 2vw, 25px) / 1.25 var(--serif); color: var(--ameixa); -webkit-text-stroke: 0.3px currentColor; }
+.faq-item button { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 66px; padding: 14px 24px; border: 0; background: none; text-align: left; font: 400 clamp(22px, 2vw, 25px) / 1.25 var(--serif); color: var(--ameixa); }
 .faq-item button span { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid #64365e80; border-radius: 50%; transition: transform 0.3s, background 0.3s, color 0.3s; }
 .faq-item.is-open button span { transform: rotate(45deg); background: var(--ameixa); color: var(--papel); }
 .faq-answer { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.45s; }
@@ -306,7 +311,7 @@ div.palco--foto::after { display: none; }
 /* ---------- rodapé ---------- */
 .footer { padding-block: 40px 26px; border-top: 1px solid #ceb4db66; background: radial-gradient(ellipse 42% 180% at 87% 115%, #ab94be59, transparent 72%), linear-gradient(103deg, #3d1c39 0%, #5a2f54 45%, #6f3f69 100%); text-align: center; }
 .footer .wrap { display: grid; justify-items: center; }
-.footer-logo { display: block; width: 190px; aspect-ratio: 600 / 500; background: var(--marfim); mask: url("/brand/logo.svg") center / contain no-repeat; -webkit-mask: url("/brand/logo.svg") center / contain no-repeat; }
+.footer-logo { display: block; width: 190px; aspect-ratio: 600 / 500; background: var(--marfim); mask: url("/brand/logo-rodape.svg") center / contain no-repeat; -webkit-mask: url("/brand/logo-rodape.svg") center / contain no-repeat; }
 .footer-lema { margin-top: 4px; font: 400 24px/1.2 var(--serif); color: var(--lilas); }
 .footer-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 30px; margin-top: 22px; }
 .footer-nav a { font: 600 15px/1.6 var(--sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--marfim); text-decoration: none; }
