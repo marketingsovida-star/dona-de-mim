@@ -1,32 +1,31 @@
 export type ProductId = "balance" | "hydra" | "fresh" | "kit";
 export type SingleProductId = Exclude<ProductId, "kit">;
-export type Quantity = 1 | 3 | 5;
+export type Quantity = 1 | 3 | 6;
 export type Offer = { priceInCents: number | null; checkoutUrl: string | null };
 
-export const quantities: Quantity[] = [1, 3, 5];
+export const quantities: Quantity[] = [1, 3, 6];
 
-// Preencher cada oferta separadamente após a aprovação comercial.
 // Valores são totais em centavos; não são o preço unitário.
 export const offers: Record<ProductId, Record<Quantity, Offer>> = {
   balance: {
-    1: { priceInCents: null, checkoutUrl: null },
-    3: { priceInCents: null, checkoutUrl: null },
-    5: { priceInCents: null, checkoutUrl: null },
+    1: { priceInCents: 11990, checkoutUrl: "https://payt.site/r2Cz8yZ" },
+    3: { priceInCents: 31989, checkoutUrl: "https://payt.site/zZC7l95" },
+    6: { priceInCents: 52992, checkoutUrl: "https://payt.site/oMC83ln" },
   },
   hydra: {
-    1: { priceInCents: null, checkoutUrl: null },
-    3: { priceInCents: null, checkoutUrl: null },
-    5: { priceInCents: null, checkoutUrl: null },
+    1: { priceInCents: 9490, checkoutUrl: "https://payt.site/8oClDyE" },
+    3: { priceInCents: 25989, checkoutUrl: "https://payt.site/WOC68L8" },
+    6: { priceInCents: 40992, checkoutUrl: "https://payt.site/VqCl1XV" },
   },
   fresh: {
-    1: { priceInCents: null, checkoutUrl: null },
-    3: { priceInCents: null, checkoutUrl: null },
-    5: { priceInCents: null, checkoutUrl: null },
+    1: { priceInCents: 9990, checkoutUrl: "https://payt.site/1bCv25E" },
+    3: { priceInCents: 26991, checkoutUrl: "https://payt.site/DdC94LA" },
+    6: { priceInCents: 42990, checkoutUrl: "https://payt.site/ZyC1lEo" },
   },
   kit: {
-    1: { priceInCents: null, checkoutUrl: null },
-    3: { priceInCents: null, checkoutUrl: null },
-    5: { priceInCents: null, checkoutUrl: null },
+    1: { priceInCents: 21490, checkoutUrl: "https://payt.site/KQC2GQk" },
+    3: { priceInCents: 48390, checkoutUrl: "https://payt.site/R5CnALD" },
+    6: { priceInCents: 77388, checkoutUrl: "https://payt.site/Q5CbEQw" },
   },
 };
 

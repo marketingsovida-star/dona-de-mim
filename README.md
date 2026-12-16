@@ -16,10 +16,10 @@ Prévia local em `http://127.0.0.1:5193/`. O build gera a homepage, Balance, Hyd
 ## Conteúdo e identidade
 
 - Página inicial: banner com fotografia de fundo e faixa na primeira tela, título/descrição/botão alinhados como na última Elunary, e cabeçalho que aparece após o banner, apresentações de Balance e Hydra, ingredientes, Kit Balance + Hydra, Fresh, informações da linha e dúvidas.
-- `/balance`: espuma de limpeza íntima de 150 ml; opções de 1, 3 e 5 frascos.
-- `/hydra`: gel hidratante íntimo de 120 g; opções de 1, 3 e 5 frascos.
-- Kit na homepage: 1, 3 e 5 kits, com dois produtos por kit.
-- Fresh: próximo lançamento de 70 ml, com mockup atualizado enviado em 11/12/2026; imagem em `public/images/fresh-official-20261211.webp` e versão de 560 px. Textos em `src/data.ts`.
+- `/balance`: espuma de limpeza íntima de 150 ml; opções de 1, 3 e 6 frascos.
+- `/hydra`: gel hidratante íntimo de 120 g; opções de 1, 3 e 6 frascos.
+- Kit na homepage: 1, 3 e 6 kits, com dois produtos por kit.
+- Fresh: roll-on de 70 ml com opções de 1, 3 e 6 frascos, com mockup atualizado enviado em 11/12/2026; imagem em `public/images/fresh-official-20261211.webp` e versão de 560 px. Textos em `src/data.ts`.
 - `/sac`: atendimento integrado à central, com anexos e protocolo.
 
 MIV respeitado: Italiana e DM Sans, marfim `#F5EBDD`, ameixa `#64365E`, lilás `#CEB4DB`, malva `#AB94BE`, sálvia `#A5B894` e oliva `#647043`. Logos SVG oficiais, fontes locais e licenças em `public/fonts/`. A estrutura comercial e as proporções seguem a Elunary; as imagens, composições, textos e estilos foram adaptados à Dona de Mim.
@@ -30,7 +30,7 @@ As ambientações de campanha foram geradas com `image_gen` a partir dos mockups
 
 ## Ofertas
 
-As nove combinações estão centralizadas em `src/commerce.ts`. Preços e checkouts são `null`, e as compras ficam desabilitadas até existirem um valor em centavos e uma URL HTTPS válidos. Não foram importadas condições de frete grátis, parcelamento ou garantia de outra marca. Não há depoimentos ou avaliações fictícias.
+As 12 ofertas da Payt estão em `src/commerce.ts`. Os valores são totais em centavos. O frete é calculado pelo CEP para 1 unidade ou 1 par e grátis nas opções de 3 e 6. Cada kit reúne um Balance e um Hydra.
 
 ## Atendimento
 

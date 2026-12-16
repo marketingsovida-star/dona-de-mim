@@ -253,7 +253,7 @@ function Group({
   quantity: Quantity;
   mini?: boolean;
 }) {
-  const rows = quantity === 5 ? [3, 2] : [quantity];
+  const rows = quantity === 6 ? [3, 3] : [quantity];
   const ids: SingleProductId[] = id === "kit" ? ["balance", "hydra"] : [id];
   return (
     <div
@@ -487,6 +487,9 @@ export function ProductOffer({
                       {canPurchase(o)
                         ? formatPrice(o.priceInCents!)
                         : "Em breve"}
+                      {q > 1 && canPurchase(o) && (
+                        <small className="frete-gratis">Frete grátis</small>
+                      )}
                     </span>
                   </label>
                 );
@@ -495,6 +498,7 @@ export function ProductOffer({
             <p className="resumo" aria-live="polite" aria-atomic="true">
               {contents.description} · {contents.jars}{" "}
               {contents.jars === 1 ? "frasco" : "frascos"} no total
+              {available && quantity === 1 && " · Frete calculado pelo CEP"}
             </p>
             {available ? (
               <a href={offer.checkoutUrl!} className="cta cta--wide">

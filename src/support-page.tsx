@@ -8,7 +8,7 @@ import {
   validateAttachments,
 } from "./sac-client";
 import { assetUrl } from "./paths";
-import { offerContents, type ProductId, type Quantity } from "./commerce";
+import { offerContents, quantities, type ProductId, type Quantity } from "./commerce";
 import { products } from "./data";
 
 const maskCpf = (value: string) =>
@@ -54,7 +54,7 @@ export function SupportPage() {
     if (
       product &&
       Object.hasOwn(products, product) &&
-      [1, 3, 5].includes(count)
+      quantities.includes(count as Quantity)
     ) {
       const id = product as ProductId,
         contents = offerContents(id, count as Quantity);

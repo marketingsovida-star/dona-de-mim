@@ -81,7 +81,7 @@ const questions = [
   ],
   [
     "O que vem no Kit Balance + Hydra?",
-    "Cada kit reúne 1 Balance de 150 ml e 1 Hydra de 120 g. As opções de 3 e 5 kits contêm, respectivamente, 3 e 5 frascos de cada produto.",
+    "Cada kit reúne 1 Balance de 150 ml e 1 Hydra de 120 g. As opções de 3 e 6 kits contêm, respectivamente, 3 e 6 frascos de cada produto.",
   ],
   [
     "Como usar os produtos?",
@@ -93,7 +93,7 @@ const questions = [
   ],
   [
     "Como comprar os produtos?",
-    "A compra pelo site estará disponível em breve. Enquanto isso, você já pode conhecer cada produto, escolher a quantidade e ver a composição completa.",
+    "Escolha o produto e a quantidade, depois toque em Comprar para finalizar o pedido na Payt. O frete é grátis nas opções de 3 e 6 unidades ou kits. Para 1 unidade ou 1 kit, consulte o frete pelo CEP no checkout.",
   ],
   [
     "Como falar com a Dona de Mim?",
