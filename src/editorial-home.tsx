@@ -37,7 +37,7 @@ export function EditorialHome() {
       </div>
     </section>
     <section className="dm-story dm-space wrap" id="rotina">
-      <img src={image("textura-espuma")} alt="Espuma delicada na palma da mão" loading="lazy" width="900" height="900"/>
+      <img src={image("textura-espuma") + "?v=3973d29"} alt="Espuma delicada na palma da mão" loading="lazy" width="900" height="900"/>
       <div>{flower}<h2>O sérum você pesquisou. <em>O sabonete já estava no box.</em></h2>
       <p>O perfume, você experimentou antes de comprar. Na região íntima, vai o mesmo sabonete do corpo. Não é descuido. Quase não se fala disso, e você acaba se acostumando com a pele repuxando depois do banho ou com o receio do cheiro no fim da tarde.</p>
       <h3>Suor também tem cheiro</h3>
