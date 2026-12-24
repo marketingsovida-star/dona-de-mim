@@ -8,6 +8,7 @@ import {
   useLocation,
 } from "react-router-dom";
 import { Menu, X, Flower2 } from "lucide-react";
+import { EditorialHome } from "./editorial-home";
 import { BannerHero } from "./banner";
 import { products } from "./data";
 import { assetUrl } from "./paths";
@@ -64,7 +65,7 @@ function Navigation() {
 function Header() {
   const [open, setOpen] = useState(false);
   const location = useLocation();
-  const home = location.pathname === "/";
+  const home = location.pathname.replace(/\/$/, "") === "/comprar";
   const [afterBanner, setAfterBanner] = useState(false);
   useEffect(() => {
     setAfterBanner(false);
@@ -118,9 +119,9 @@ function Header() {
       <NavLink to="/balance">Balance</NavLink>
       <NavLink to="/hydra">Hydra</NavLink>
       <NavLink to="/fresh">Fresh</NavLink>
-      <Link to="/#duvidas">Dúvidas</Link>
+      <Link to={home ? "/comprar#duvidas" : "/#duvidas"}>Dúvidas</Link>
       <NavLink to="/sac">Atendimento</NavLink>
-      <Link to="/#rituais" className="cta cta--small nav-cta">
+      <Link to={home ? "/comprar#rituais" : "/#rituais"} className="cta cta--small nav-cta">
         Conhecer o kit
       </Link>
     </>
@@ -175,6 +176,7 @@ function Header() {
   );
 }
 function Footer() {
+  const home = useLocation().pathname.replace(/\/$/, "") === "/comprar";
   return (
     <footer className="footer">
       <div className="wrap">
@@ -184,13 +186,13 @@ function Footer() {
           <Link to="/balance">Balance</Link>
           <Link to="/hydra">Hydra</Link>
           <Link to="/fresh">Fresh</Link>
-          <Link to="/#rituais">Kit</Link>
-          <Link to="/#duvidas">Dúvidas</Link>
+          <Link to={home ? "/comprar#rituais" : "/#rituais"}>Kit</Link>
+          <Link to={home ? "/comprar#duvidas" : "/#duvidas"}>Dúvidas</Link>
           <Link to="/sac">Atendimento</Link>
         </nav>
+        {!home && <Link to="/comprar" style={{marginTop:18,color:"var(--marfim)"}}>Ver todas as opções de compra</Link>}
         <p className="footer-warning">
-          Siga as orientações da embalagem e a orientação profissional para o
-          seu cuidado íntimo.
+          Cosméticos de uso externo. Siga o modo de uso da embalagem.
         </p>
         <p className="footer-copy">
           © 2026 Dona de Mim. Todos os direitos reservados.
@@ -202,7 +204,7 @@ function Footer() {
 function Home() {
   return (
     <>
-      <Meta />
+      <Meta title="Comprar | Dona de Mim" />
       <BannerHero />
       <div id="produtos" />
       <ProductChapter id="balance" />
@@ -234,7 +236,8 @@ export function App() {
       <Header />
       <main id="conteudo">
         <Routes>
-          <Route path="/" element={<Home />} />
+          <Route path="/" element={<><Meta /><EditorialHome /></>} />
+          <Route path="/comprar" element={<Home />} />
           <Route
             path="/balance"
             element={<ProductPage key="balance" id="balance" />}

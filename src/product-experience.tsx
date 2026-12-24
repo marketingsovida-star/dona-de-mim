@@ -299,8 +299,8 @@ function CompositionList({ id }: { id: SingleProductId }) {
       <dl>
         {p.ingredients.map(([name, amount]) => (
           <div key={name}>
-            <dt>{name}</dt>
-            <dd>{amount}</dd>
+            <dt>{id === "fresh" ? name.replace(" q.s.p.", "") : name}</dt>
+            <dd>{id === "fresh" && amount === "70 g" ? "q.s.p." : amount}</dd>
           </div>
         ))}
       </dl>

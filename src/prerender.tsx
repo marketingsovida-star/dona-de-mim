@@ -12,6 +12,7 @@ export const pages = [
     title: "Dona de Mim — De corpo inteiro.",
     description: homeDescription,
   },
+  { path: "/comprar", title: "Comprar | Dona de Mim", description: homeDescription },
   ...(["balance", "hydra", "fresh"] as const).map((id) => ({
     path: `/${id}`,
     title: `${products[id].name} | Dona de Mim`,

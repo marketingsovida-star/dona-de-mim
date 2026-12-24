@@ -97,8 +97,6 @@ export const products: Record<ProductId, Product> = {
       ["Óleo de lavanda", "0,1%"],
       ["Base roll-on íntimo q.s.p.", "70 g"],
     ],
-    compositionNote:
-      "O rótulo apresenta o produto com 70 ml e indica a base da composição como q.s.p. 70 g. As informações acima reproduzem essas indicações.",
   },
   kit: {
     id: "kit",

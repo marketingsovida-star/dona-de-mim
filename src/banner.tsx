@@ -48,7 +48,7 @@ export function BannerHero() {
                 para hidratar. Espuma de 150 ml e gel de 120 g.
               </span>
             </p>
-            <Link to="/#rituais" className="cta dona-banner-cta">
+            <Link to="/comprar#rituais" className="cta dona-banner-cta">
               Conhecer o kit
             </Link>
           </div>

@@ -5,7 +5,7 @@ import { products } from "./data";
 
 export type FormulaId = SingleProductId;
 
-export function CompositionButton({ id }: { id: FormulaId }) {
+export function CompositionButton({ id, compact = false }: { id: FormulaId; compact?: boolean }) {
   const [open, setOpen] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
@@ -34,7 +34,7 @@ export function CompositionButton({ id }: { id: FormulaId }) {
         onClick={() => setOpen(true)}
         aria-haspopup="dialog"
       >
-        Ver composição completa
+        {compact ? "Ver ingredientes" : "Ver composição completa"}
       </button>
       <dialog
         ref={dialog}
@@ -90,6 +90,7 @@ export function CompositionButton({ id }: { id: FormulaId }) {
           <p className="composition-context">
             {product.moment} · {product.size}.
           </p>
+          {compact ? <ul className="formula-list">{product.ingredients.map(([name]) => <li key={name}>{name.replace(" q.s.p.", "")}</li>)}</ul> : <>
           <table className="composition-table">
             <thead>
               <tr>
@@ -100,8 +101,8 @@ export function CompositionButton({ id }: { id: FormulaId }) {
             <tbody>
               {product.ingredients.map(([name, amount]) => (
                 <tr key={name}>
-                  <th scope="row">{name}</th>
-                  <td>{amount}</td>
+                  <th scope="row">{id === "fresh" ? name.replace(" q.s.p.", "") : name}</th>
+                  <td>{id === "fresh" && amount === "70 g" ? "q.s.p." : amount}</td>
                 </tr>
               ))}
             </tbody>
@@ -117,6 +118,7 @@ export function CompositionButton({ id }: { id: FormulaId }) {
               da embalagem.
             </p>
           </div>
+          </>}
         </div>
       </dialog>
     </>
