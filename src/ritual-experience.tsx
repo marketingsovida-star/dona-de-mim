@@ -101,7 +101,7 @@ const questions = [
   ],
 ] as const;
 
-export function RitualFAQ() {
+export function RitualFAQ({ items = questions }: { items?: readonly (readonly [string, string])[] }) {
   const [open, setOpen] = useState<number | null>(0);
   return (
     <section className="faq" id="duvidas" aria-labelledby="faq-title">
@@ -114,7 +114,7 @@ export function RitualFAQ() {
           <Ornament />
         </Reveal>
         <div className="faq-list">
-          {questions.map(([question, answer], index) => {
+          {items.map(([question, answer], index) => {
             const on = open === index;
             return (
               <div className={`faq-item${on ? " is-open" : ""}`} key={question}>

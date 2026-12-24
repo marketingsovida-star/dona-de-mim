@@ -66,10 +66,11 @@ function Header() {
   const [open, setOpen] = useState(false);
   const location = useLocation();
   const home = location.pathname.replace(/\/$/, "") === "/comprar";
+  const hasBanner = home || location.pathname === "/";
   const [afterBanner, setAfterBanner] = useState(false);
   useEffect(() => {
     setAfterBanner(false);
-    if (!home) return;
+    if (!hasBanner) return;
     const banner = document.querySelector(".dona-banner");
     if (!banner) return;
     const update = () => {
@@ -87,7 +88,7 @@ function Header() {
       observer.disconnect();
       window.removeEventListener("resize", update);
     };
-  }, [home]);
+  }, [hasBanner, location.pathname]);
   const trigger = useRef<HTMLButtonElement>(null);
   const menu = useRef<HTMLElement>(null);
   useEffect(() => setOpen(false), [location.pathname, location.hash]);
@@ -132,9 +133,9 @@ function Header() {
         Pular para o conteúdo
       </a>
       <header
-        className={`header${home ? ` header--after-banner${afterBanner ? " header--visible" : ""}` : ""}`}
-        inert={home && !afterBanner}
-        aria-hidden={home && !afterBanner ? true : undefined}
+        className={`header${hasBanner ? ` header--after-banner${afterBanner ? " header--visible" : ""}` : ""}`}
+        inert={hasBanner && !afterBanner}
+        aria-hidden={hasBanner && !afterBanner ? true : undefined}
       >
         <div className="header-inner">
           <Link to="/" className="brand" aria-label="Dona de Mim, início">
@@ -176,7 +177,8 @@ function Header() {
   );
 }
 function Footer() {
-  const home = useLocation().pathname.replace(/\/$/, "") === "/comprar";
+  const path = useLocation().pathname;
+  const home = path.replace(/\/$/, "") === "/comprar";
   return (
     <footer className="footer">
       <div className="wrap">
@@ -190,7 +192,7 @@ function Footer() {
           <Link to={home ? "/comprar#duvidas" : "/#duvidas"}>Dúvidas</Link>
           <Link to="/sac">Atendimento</Link>
         </nav>
-        {!home && <Link to="/comprar" style={{marginTop:18,color:"var(--marfim)"}}>Ver todas as opções de compra</Link>}
+        {!home && path !== "/" && <Link to="/comprar" style={{marginTop:18,color:"var(--marfim)"}}>Ver todas as opções de compra</Link>}
         <p className="footer-warning">
           Cosméticos de uso externo. Siga o modo de uso da embalagem.
         </p>

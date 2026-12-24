@@ -249,7 +249,7 @@ export function ProductChapter({
   );
 }
 
-function Group({
+export function Group({
   id,
   quantity,
   mini = false,

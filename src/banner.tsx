@@ -9,10 +9,10 @@ const faixa = [
   [ListChecks, "Composição completa de cada fórmula"],
 ] as const;
 
-export function BannerHero() {
+export function BannerHero({ editorial = false }: { editorial?: boolean }) {
   return (
     <section
-      className="dona-banner"
+      className={editorial ? "dona-banner dm-hero" : "dona-banner"}
       aria-labelledby="banner-title"
     >
       <div className="dona-banner-scene">
@@ -31,26 +31,55 @@ export function BannerHero() {
         </div>
         <div className="dona-banner-copy">
           <div className="dona-banner-message">
-            <h1 id="banner-title">De corpo inteiro.</h1>
-            <p className="dona-banner-description">
-              <span className="dona-banner-description-full">
-                Limpeza delicada com <strong>Balance</strong> e hidratação com{" "}
-                <strong>Hydra.</strong> Um kit com espuma de 150 ml e gel de
-                120 g para o seu cuidado íntimo.
-              </span>
-              <span className="dona-banner-description-medium">
-                Limpeza com <strong>Balance</strong> e hidratação com{" "}
-                <strong>Hydra.</strong> Um kit com espuma de 150 ml e gel de
-                120 g para sua rotina.
-              </span>
-              <span className="dona-banner-description-compact">
-                <strong>Balance</strong> para limpar e <strong>Hydra</strong>{" "}
-                para hidratar. Espuma de 150 ml e gel de 120 g.
-              </span>
-            </p>
-            <Link to="/comprar#rituais" className="cta dona-banner-cta">
-              Conhecer o kit
-            </Link>
+            {editorial ? (
+              <>
+                <h1 id="banner-title">
+                  Você escolhe a dedo o que passa no rosto.{" "}
+                  <em>E na região íntima, usa o quê?</em>
+                </h1>
+                <p className="dona-banner-description">
+                  <span className="dona-banner-description-full">
+                    Espuma, gel e desodorante para a parte externa. Três
+                    produtos para o banho, para depois do banho e para o resto
+                    do dia.
+                  </span>
+                  <span className="dona-banner-description-medium">
+                    Espuma, gel e desodorante para a parte externa. Do banho ao
+                    resto do dia.
+                  </span>
+                  <span className="dona-banner-description-compact">
+                    Espuma, gel e desodorante para a parte externa.
+                  </span>
+                </p>
+                <Link to="/#rotina" className="cta dona-banner-cta">
+                  Conhecer a linha
+                </Link>
+              </>
+            ) : (
+              <>
+                <h1 id="banner-title">De corpo inteiro.</h1>
+                <p className="dona-banner-description">
+                  <span className="dona-banner-description-full">
+                    Limpeza delicada com <strong>Balance</strong> e hidratação
+                    com <strong>Hydra.</strong> Um kit com espuma de 150 ml e
+                    gel de 120 g para o seu cuidado íntimo.
+                  </span>
+                  <span className="dona-banner-description-medium">
+                    Limpeza com <strong>Balance</strong> e hidratação com{" "}
+                    <strong>Hydra.</strong> Um kit com espuma de 150 ml e gel de
+                    120 g para sua rotina.
+                  </span>
+                  <span className="dona-banner-description-compact">
+                    <strong>Balance</strong> para limpar e{" "}
+                    <strong>Hydra</strong> para hidratar. Espuma de 150 ml e gel
+                    de 120 g.
+                  </span>
+                </p>
+                <Link to="/comprar#rituais" className="cta dona-banner-cta">
+                  Conhecer o kit
+                </Link>
+              </>
+            )}
           </div>
         </div>
       </div>
