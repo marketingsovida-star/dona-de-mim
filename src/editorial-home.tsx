@@ -1,6 +1,7 @@
 import { RitualFAQ } from "./ritual-experience";
 import { BannerHero } from "./banner";
-import { Bottle, Group, Ornament } from "./product-experience";
+import { useState } from "react";
+import { Ornament } from "./product-experience";
 import { Link } from "react-router-dom";
 import {
   ArrowRight,
@@ -9,7 +10,7 @@ import {
   Truck,
   Sun,
   Moon,
-  Leaf,
+  ChevronDown,
 } from "lucide-react";
 import { offers, formatPrice } from "./commerce";
 import { CompositionButton } from "./composition-dialog";
@@ -70,6 +71,78 @@ const questions = [
   ],
 ] as const;
 const image = (file: string) => assetUrl("images/" + file + ".webp");
+
+const scenes = {
+  balance: "intro-balance",
+  hydra: "intro-hydra",
+  fresh: "fresh-campaign",
+};
+function Routine() {
+  const [active, select] = useState(0);
+  return (
+    <section id="produtos" className="dm-routine dm-space">
+      <div className="wrap">
+        <div className="titulo">
+          <h2>
+            No banho, depois do banho <em>e antes de sair</em>
+          </h2>
+          <Ornament />
+        </div>
+        <div
+          className="dm-gallery"
+          role="group"
+          aria-label="Escolha um produto para conhecer"
+        >
+          {routine.map(([id, when], i) => (
+            <button
+              type="button"
+              key={id}
+              aria-pressed={i === active}
+              aria-controls={"about-" + id}
+              onClick={() => select(i)}
+            >
+              <img
+                src={image(scenes[id] + "-560")}
+                alt=""
+                width="560"
+                height="560"
+                loading="lazy"
+              />
+              <span>{when}</span>
+              <strong>{products[id].name}</strong>
+              <ChevronDown aria-hidden="true" size={20} />
+            </button>
+          ))}
+        </div>
+        <div aria-live="polite">
+          {routine.map(([id, , type, text], i) => (
+            <article
+              hidden={i !== active}
+              className="dm-detail"
+              id={"about-" + id}
+              key={id}
+            >
+              <div>
+                <h3>
+                  {type} · {products[id].size}
+                </h3>
+                <p>{text}</p>
+              </div>
+              <div className="dm-actions">
+                <Link to={"/" + id} className="cta">
+                  Conhecer o {products[id].name}
+                  <ArrowRight size={18} />
+                </Link>
+                <CompositionButton id={id} compact />
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export function EditorialHome() {
   return (
     <>
@@ -123,43 +196,7 @@ export function EditorialHome() {
           <p>{participation}</p>
         </div>
       </section>
-      <section id="produtos">
-        <div className="titulo dm-intro">
-          <h2>
-            No banho, depois do banho <em>e antes de sair</em>
-          </h2>
-          <Ornament />
-        </div>
-        {routine.map(([id, when, type, text], i) => (
-          <article key={id} className={"produto dm-step produto--" + id}>
-            <div className="wrap produto-grid">
-              <div className="produto-copy">
-                <p className="eyebrow">
-                  0{i + 1} · {when}
-                </p>
-                <h3>{products[id].name}</h3>
-                <strong>
-                  {type} · {products[id].size}
-                </strong>
-                <Ornament />
-                <p className="produto-text">{text}</p>
-                <div className="produto-actions">
-                  <Link to={"/" + id} className="cta">
-                    Conhecer o {products[id].name}
-                    <ArrowRight size={19} />
-                  </Link>
-                  <CompositionButton id={id} compact />
-                </div>
-              </div>
-              <div className="produto-figure">
-                <div className="halo">
-                  <Bottle id={id} />
-                </div>
-              </div>
-            </div>
-          </article>
-        ))}
-      </section>
+      <Routine />
       <section className="dm-compare dm-space">
         <div className="wrap">
           <div className="titulo">
@@ -216,37 +253,55 @@ export function EditorialHome() {
               Por onde você quer <em>começar?</em>
             </h2>
             <Ornament />
-            <p>
-              As duas opções levam a espuma e o gel. Muda a quantidade, e a de 6
-              frascos tem frete grátis.
-            </p>
           </div>
-          <div className="dm-pairs">
-            {([1, 3] as const).map((n) => (
-              <article key={n} className="joia">
-                <div className="dm-count">
-                  {n === 1 ? <Leaf size={19} /> : <Truck size={21} />}
-                  {n === 1 ? "2 frascos" : "6 frascos · Frete grátis"}
-                </div>
-                <div className="dm-stage">
-                  <Group id="kit" quantity={n} />
-                </div>
-                <h3>{n === 1 ? "Balance + Hydra" : "3 Balance + 3 Hydra"}</h3>
-                <p>
-                  {n === 1
-                    ? "A espuma do banho e o gel de depois."
-                    : "Um no box, um na mala e um de reserva."}
-                </p>
-                <div className="dm-cost">
-                  {formatPrice(offers.kit[n].priceInCents!)}{" "}
-                  <small>à vista</small>
-                </div>
-                <a className="cta" href={offers.kit[n].checkoutUrl!}>
-                  {n === 1 ? "Quero os dois" : "Quero os 6 frascos"}
-                  <ArrowRight size={19} />
-                </a>
-              </article>
-            ))}
+          <div className="dm-shop">
+            <div className="dm-pair-photo">
+              <img
+                src={image("kit-refined")}
+                alt="Balance e Hydra, a espuma e o gel do kit"
+                width="640"
+                height="640"
+                loading="lazy"
+              />
+            </div>
+            <div className="dm-options">
+              {([1, 3] as const).map((n) => {
+                const price = offers.kit[n].priceInCents!;
+                return (
+                  <article key={n}>
+                    <div className="dm-terms">
+                      <span>
+                        {n === 1 ? "1 kit · 2 frascos" : "3 kits · 6 frascos"}
+                      </span>
+                      <span>
+                        <Truck size={18} strokeWidth={1.5} />
+                        {n === 1 ? "Frete por CEP" : "Frete grátis"}
+                      </span>
+                    </div>
+                    <h3>
+                      {n === 1 ? "Balance + Hydra" : "3 Balance + 3 Hydra"}
+                    </h3>
+                    <p>
+                      {n === 1
+                        ? "A espuma do banho e o gel de depois."
+                        : "Um no box, um na mala e um de reserva."}
+                    </p>
+                    <div className="dm-buy">
+                      <div>
+                        <strong>{formatPrice(price)}</strong> à vista
+                        {n === 3 && (
+                          <small>{formatPrice(price / n)} por kit</small>
+                        )}
+                      </div>
+                      <a className="cta" href={offers.kit[n].checkoutUrl!}>
+                        {n === 1 ? "Quero os dois" : "Quero os 6 frascos"}{" "}
+                        <ArrowRight size={18} />
+                      </a>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
           </div>
           <div className="dm-single">
             Prefere levar só um?{" "}
